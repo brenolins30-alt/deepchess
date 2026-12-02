@@ -1,0 +1,188 @@
+Noite	Night	Noche
+Seguir dispositivo	Follow device	Seguir el dispositivo
+Claro	Light	Claro
+Escuro	Dark	Oscuro
+Peça pousando no tabuleiro	Piece landing on the board	Pieza posándose en el tablero
+Madeira forte	Strong wood	Madera fuerte
+Batida mais firme	Firmer knock	Golpe más firme
+Toque suave de interface	Soft interface tap	Toque suave de interfaz
+Desligar som	Turn off sound	Apagar sonido
+Ligar o som	Turn on sound	Activar sonido
+Silenciar tudo	Mute everything	Silenciar todo
+Batalhar	Battle	Batallar
+Analisar	Analyze	Analizar
+Desafio concluído!	Puzzle solved!	¡Problema resuelto!
+Lição concluída!	Lesson complete!	¡Clase completada!
+Você completou o desafio. Como houve erro ou ajuda, o rating não sobe nesta vez — tente o próximo!	You solved the puzzle. Since there was a mistake or help, your rating doesn't go up this time — try the next one!	Resolviste el problema. Como hubo un error o ayuda, el rating no sube esta vez: ¡prueba el siguiente!
+Continuar	Continue	Continuar
+Próximo desafio	Next puzzle	Siguiente problema
+Você percorreu a linha da aula	You went through the lesson line	Recorriste la línea de la clase
+tentativa errada	wrong try	intento fallido
+tentativas erradas	wrong tries	intentos fallidos
+Praticar do outro lado	Practice the other side	Practicar el otro lado
+Próxima aula	Next lesson	Siguiente clase
+Treino concluído	Training complete	Entrenamiento completado
+Professor	Teacher	Profesor
+Batalha contra desafiante	Battle against a challenger	Batalla contra un retador
+Você	You	Tú
+Vitória	Win	Victoria
+Derrota	Loss	Derrota
+Empate	Draw	Tablas
+Seu histórico começa quando você termina uma batalha contra um desafiante. Ele fica salvo apenas neste navegador.	Your history starts when you finish a battle against a challenger. It's saved only in this browser.	Tu historial empieza cuando terminas una batalla contra un retador. Se guarda solo en este navegador.
+· rating	· rating	· rating
+Aprenda aberturas e defesas jogando, lance a lance.	Learn openings and defenses by playing, move by move.	Aprende aperturas y defensas jugando, jugada a jugada.
+Resolva táticas e suba seu rating tático.	Solve tactics and raise your puzzle rating.	Resuelve tácticas y sube tu rating de problemas.
+Vença cada desafiante para desbloquear o próximo.	Beat each challenger to unlock the next one.	Vence a cada retador para desbloquear el siguiente.
+Cole um PGN ou revise suas partidas recentes.	Paste a PGN or review your recent games.	Pega un PGN o revisa tus partidas recientes.
+Monte uma posição e peça a dica do Stockfish.	Set up a position and ask Stockfish for a hint.	Monta una posición y pide una pista a Stockfish.
+Seu clube de xadrez	Your chess club	Tu club de ajedrez
+Treine. Jogue. Evolua.	Train. Play. Improve.	Entrena. Juega. Mejora.
+Pratique táticas, aprenda aberturas jogando e acompanhe suas partidas, no seu ritmo.	Practice tactics, learn openings by playing and follow your games, at your own pace.	Practica tácticas, aprende aperturas jugando y sigue tus partidas, a tu ritmo.
+Continuar aprendendo	Keep learning	Seguir aprendiendo
+Resolver um desafio	Solve a puzzle	Resolver un problema
+Partidas jogadas	Games played	Partidas jugadas
+Vitórias · empates · derrotas	Wins · draws · losses	Victorias · tablas · derrotas
+Rating nas batalhas ·	Battle rating ·	Rating en batallas ·
+% vitórias	% wins	% victorias
+Rating de desafios · sequência	Puzzle rating · streak	Rating de problemas · racha
+Partidas recentes	Recent games	Partidas recientes
+Jogar agora	Play now	Jugar ahora
+Escolha seu próximo passo	Choose your next step	Elige tu próximo paso
+Aulas concluídas:	Lessons completed:	Clases completadas:
+· Desafios resolvidos:	· Puzzles solved:	· Problemas resueltos:
+Seu histórico, rating, progresso e preferências ficam salvos neste navegador. Eles não são enviados nem sincronizados entre dispositivos — use Configurações → Dados para fazer backup.	Your history, rating, progress and preferences are saved in this browser (and in your account, when you're signed in to the cloud). Use Settings → Data to make a backup.	Tu historial, rating, progreso y preferencias se guardan en este navegador (y en tu cuenta, cuando inicias sesión en la nube). Usa Ajustes → Datos para hacer una copia de seguridad.
+Personalizado	Custom	Personalizado
+Personalização	Personalization	Personalización
+As escolhas abaixo ficam salvas neste navegador e valem para o tabuleiro de todos os modos.	The choices below are saved in this browser and apply to the board in every mode.	Las opciones de abajo se guardan en este navegador y valen para el tablero en todos los modos.
+Cores do tabuleiro	Board colors	Colores del tablero
+Casas claras	Light squares	Casillas claras
+Casas escuras	Dark squares	Casillas oscuras
+Modelo das peças	Piece set	Juego de piezas
+Aparência do site	Site appearance	Apariencia del sitio
+Som e música	Sound and music	Sonido y música
+Menu	Menu	Menú
+Batalhas	Battles	Batallas
+(ordem aleatória durante as partidas)	(random order during games)	(orden aleatorio durante las partidas)
+Som das peças	Piece sound	Sonido de las piezas
+Toque numa opção para ouvir e escolher o som dos lances.	Tap an option to hear and choose the move sound.	Toca una opción para escuchar y elegir el sonido de las jugadas.
+Tabuleiro	Board	Tablero
+Pré-visualização	Preview	Vista previa
+Dados deste dispositivo	Data on this device	Datos de este dispositivo
+Rating, histórico, aulas e desafios ficam neste navegador. Faça um backup para levar para outro aparelho.	Rating, history, lessons and puzzles are kept in this browser. Make a backup to take them to another device.	El rating, el historial, las clases y los problemas quedan en este navegador. Haz una copia de seguridad para llevarlos a otro dispositivo.
+⬇ Exportar backup	⬇ Export backup	⬇ Exportar copia
+⬆ Importar backup	⬆ Import backup	⬆ Importar copia
+Apagar meu progresso	Erase my progress	Borrar mi progreso
+Sobre e créditos	About and credits	Acerca de y créditos
+DeepChess é um projeto independente, sem vínculo com o Chess.com, a Lichess ou qualquer marca de xadrez. “Cagnus Marlsen” é um personagem fictício, feito de brincadeira: as falas e características são inventadas.	DeepChess is an independent project, not affiliated with Chess.com, Lichess or any chess brand. “Cagnus Marlsen” is a fictional character, made as a joke: his lines and traits are invented.	DeepChess es un proyecto independiente, sin vínculo con Chess.com, Lichess ni ninguna marca de ajedrez. “Cagnus Marlsen” es un personaje ficticio, hecho en broma: sus frases y rasgos son inventados.
+(GPLv3) e	(GPLv3) and	(GPLv3) y
+Desafios: base aberta de problemas da	Puzzles: open puzzle database from	Problemas: base abierta de problemas de
+(CC0), recorte de 600.000 problemas.	(CC0), a selection of 600,000 puzzles.	(CC0), una selección de 600.000 problemas.
+Peças:	Pieces:	Piezas:
+Voltar ao início	Back to home	Volver al inicio
+Restaurar aparência padrão	Restore default look	Restaurar apariencia predeterminada
+🎓 Rever tutorial do Cagnus	🎓 Replay Cagnus's tutorial	🎓 Repetir el tutorial de Cagnus
+Backup exportado.	Backup exported.	Copia exportada.
+arquivo inválido	invalid file	archivo inválido
+Backup importado. Recarregando…	Backup imported. Reloading…	Copia importada. Recargando…
+Não consegui ler esse arquivo de backup.	I couldn't read this backup file.	No pude leer este archivo de copia.
+Tem certeza? Toque de novo	Are you sure? Tap again	¿Seguro? Toca otra vez
+Progresso apagado. Recarregando…	Progress erased. Reloading…	Progreso borrado. Recargando…
+peça	piece	pieza
+Desenvolve	Develops	Desarrolla
+: tire as peças de casa cedo.	: get your pieces out early.	: saca tus piezas pronto.
+Avança o peão para	Pushes the pawn to	Avanza el peón a
+e ganha espaço no centro.	and gains space in the center.	y gana espacio en el centro.
+, preparando o resto da estrutura.	, preparing the rest of the structure.	, preparando el resto de la estructura.
+Leva	Brings	Lleva
+, melhorando a posição.	, improving its position.	, mejorando la posición.
+Todas	All	Todas
+Abertura	Opening	Apertura
+Aberturas	Openings	Aperturas
+Defesa	Defense	Defensa
+Defesas	Defenses	Defensas
+Iniciante	Beginner	Principiante
+Intermediário	Intermediate	Intermedio
+Avançado	Advanced	Avanzado
+Estudar de	Study as	Estudiar con
+Para quem está começando: aberturas clássicas e ideias simples.	For those just starting: classic openings and simple ideas.	Para quien está empezando: aperturas clásicas e ideas simples.
+Sistemas mais ricos, com planos de meio-jogo.	Richer systems, with middlegame plans.	Sistemas más ricos, con planes de medio juego.
+Linhas afiadas e teoria mais profunda.	Sharp lines and deeper theory.	Líneas afiladas y teoría más profunda.
+aulas ·	lessons ·	clases ·
+concluídas	completed	completadas
+Aulas interativas	Interactive lessons	Clases interactivas
+Aprenda jogando	Learn by playing	Aprende jugando
+Escolha uma abertura ou defesa. Você joga os lances no tabuleiro; o professor responde e explica a ideia de cada um.	Choose an opening or defense. You play the moves on the board; the teacher replies and explains the idea behind each one.	Elige una apertura o defensa. Tú juegas las jugadas en el tablero; el profesor responde y explica la idea de cada una.
+Professor Cagnus	Teacher Cagnus	Profesor Cagnus
+Professor único · nível máximo. Aqui não há seletor de dificuldade: a linha é sempre a melhor teoria.	Single teacher · max level. There's no difficulty selector here: the line is always the best theory.	Profesor único · nivel máximo. Aquí no hay selector de dificultad: la línea siempre es la mejor teoría.
+⭐ Com seu rating	⭐ With your rating	⭐ Con tu rating
+, as aulas sugeridas são as de nível	, the suggested lessons are the ones at level	, las clases sugeridas son las de nivel
+Seu progresso nas aulas fica salvo neste navegador. Cada aula pode ser estudada dos dois lados.	Your lesson progress is saved in this browser. Each lesson can be studied from both sides.	Tu progreso en las clases se guarda en este navegador. Cada clase se puede estudiar desde los dos lados.
+Linha completa!	Line complete!	¡Línea completa!
+Você percorreu toda a linha. Repita sem ajuda para fixar, ou escolha outra aula.	You went through the whole line. Repeat it without help to lock it in, or choose another lesson.	Recorriste toda la línea. Repítela sin ayuda para fijarla, o elige otra clase.
+O professor está respondendo…	The teacher is replying…	El profesor está respondiendo…
+Lance	Move	Jugada
+— sua vez	— your turn	— tu turno
+é um lance	it's a move with	es una jugada de
+Qual é o próximo lance da linha? Pense no plano e jogue no tabuleiro.	What's the next move in the line? Think about the plan and play it on the board.	¿Cuál es la siguiente jugada de la línea? Piensa en el plan y juégala en el tablero.
+Aula ·	Lesson ·	Clase ·
+Trocar aula	Change lesson	Cambiar clase
+Professor Cagnus explica	Teacher Cagnus explains	El profesor Cagnus explica
+% da linha · você de	% of the line · you play	% de la línea · juegas con
+👁 Mostrar lances	👁 Show moves	👁 Mostrar jugadas
+↺ Recomeçar	↺ Start over	↺ Empezar de nuevo
+⇄ Outro lado	⇄ Other side	⇄ Otro lado
+Linha estudada	Line studied	Línea estudiada
+Plano da abertura	Opening plan	Plan de la apertura
+Não foi possível carregar esta aula.	This lesson couldn't be loaded.	No se pudo cargar esta clase.
+Olá! Vamos estudar	Hi! Let's study	¡Hola! Vamos a estudiar
+Eu começo com	I start with	Empiezo con
+Minha resposta:	My reply:	Mi respuesta:
+Esse lance não faz parte da linha. Tente outra vez.	That move isn't part of the line. Try again.	Esa jugada no es parte de la línea. Inténtalo otra vez.
+Boa tentativa, mas esse não é o lance da linha.	Nice try, but that's not the move in the line.	Buen intento, pero esa no es la jugada de la línea.
+Dica: o lance é feito com	Hint: the move is made with	Pista: la jugada se hace con
+A linha pede	The line calls for	La línea pide
+Sem problema! A linha pede	No problem! The line calls for	¡Sin problema! La línea pide
+: mova	: move	: mueve
+— correto!	— correct!	— ¡correcto!
+Isso mesmo!	That's it!	¡Eso es!
+Agora tente de novo sem ajuda ou estude o outro lado.	Now try again without help or study the other side.	Ahora inténtalo de nuevo sin ayuda o estudia el otro lado.
+Aula concluída!	Lesson complete!	¡Clase completada!
+Dica: o próximo lance é feito com	Hint: the next move is made with	Pista: la siguiente jugada se hace con
+Peão avançado	Advanced pawn	Peón avanzado
+Vantagem	Advantage	Ventaja
+Mate de Anastasia	Anastasia's mate	Mate de Anastasia
+Mate árabe	Arabian mate	Mate árabe
+Ataque a f2/f7	Attack on f2/f7	Ataque a f2/f7
+Atração	Attraction	Atracción
+Mate do corredor	Back-rank mate	Mate del pasillo
+Final de bispos	Bishop endgame	Final de alfiles
+Mate de Boden	Boden's mate	Mate de Boden
+Capturar o defensor	Capture the defender	Capturar al defensor
+Roque	Castling	Enroque
+Liberação	Clearance	Despeje
+Vantagem esmagadora	Crushing advantage	Ventaja aplastante
+Lance defensivo	Defensive move	Jugada defensiva
+Desvio	Deflection	Desviación
+Ataque descoberto	Discovered attack	Ataque a la descubierta
+Mate de dois bispos	Double bishop mate	Mate de dos alfiles
+Xeque duplo	Double check	Jaque doble
+Mate cauda de andorinha	Dovetail mate	Mate de la cola de golondrina
+Final	Endgame	Final
+Igualdade	Equality	Igualdad
+Rei exposto	Exposed king	Rey expuesto
+Garfo	Fork	Horquilla
+Peça sem defesa	Hanging piece	Pieza colgada
+Mate gancho	Hook mate	Mate del gancho
+Interferência	Interference	Interferencia
+Lance intermediário	Intermezzo	Jugada intermedia
+Ataque no flanco do rei	Kingside attack	Ataque en el flanco de rey
+Final de cavalos	Knight endgame	Final de caballos
+Longo	Long	Largo
+Partida de mestre	Master game	Partida de maestro
+Mestre contra mestre	Master vs master	Maestro contra maestro
+Mate em 5	Mate in 5	Mate en 5
+Mate	Mate	Mate
+Mate em 1	Mate in 1	Mate en 1
+Mate em 2	Mate in 2	Mate en 2
+Mate em 3	Mate in 3	Mate en 3
+Mate em 4	Mate in 4	Mate en 4

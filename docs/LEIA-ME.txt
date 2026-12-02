@@ -48,6 +48,11 @@ O QUE TEM CADA ARQUIVO (pasta public)
   profile.js     Cadastro/login (nick, usuário, senha) e escolha de personagem com o Cagnus.
                  Com o servidor no ar, a conta é da nuvem; sem ele, o perfil fica neste
                  aparelho (localStorage "xr_profile", senha só como hash SHA-256 com sal).
+  i18n.js + i18n/  Idiomas (Português, English, Español). A tela de título tem a escolha de
+                 idioma; também dá para trocar em Configurações. O site é escrito em português e
+                 o i18n.js traduz a página na hora usando os dicionários i18n/en.js e i18n/es.js
+                 (frase em português → tradução; números viram "#"; nomes e chat não são
+                 traduzidos). Os dicionários são gerados a partir de work/i18n (tr/*.tsv + rules.js).
   cloud.js       Conexão com o Supabase: contas, sincronização do progresso, amizades,
                  partidas e tempo real (window.DCCloud). vendor/supabase.js = supabase-js.
   online.js      Tela "Online": procurar partida (junta quem está procurando com o mesmo tempo

@@ -197,14 +197,14 @@
     const p = view.p;
     if (view.loading) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button><h1>Perfil</h1></div><div class="subtle-box">Carregando…</div>`;
     if (!p) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button><h1>Perfil</h1></div><div class="subtle-box">Jogador não encontrado.</div>`;
-    const since = p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : '';
+    const since = p.created_at ? new Date(p.created_at).toLocaleDateString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR', { month: 'long', year: 'numeric' }) : '';
     const r = relation(p);
     const games = view.games || [];
     const gameRow = g => {
       const mine = g.white === p.id ? 'w' : 'b', opp = who(mine === 'w' ? g.black : g.white);
       const res = g.result === '1/2-1/2' ? 'draw' : (g.result === '1-0') === (mine === 'w') ? 'win' : 'loss';
       const [lab, cls] = { win: ['Vitória', 'win'], loss: ['Derrota', 'loss'], draw: ['Empate', 'draw'] }[res];
-      return `<div class="history-row"><div class="history-main"><div class="history-title">vs ${esc(opp ? opp.nick : '?')} · ${mine === 'w' ? 'de brancas' : 'de pretas'}</div><div class="history-meta">${esc(new Date(g.updated_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }))} · ${Math.ceil((g.moves || []).length / 2)} lances · ${esc(g.reason || '')}</div></div><div class="history-side"><span class="history-result ${cls}">${lab}</span><button class="feature-link" data-ol="review" data-g="${g.id}">Revisar</button></div></div>`;
+      return `<div class="history-row"><div class="history-main"><div class="history-title">vs ${esc(opp ? opp.nick : '?')} · ${mine === 'w' ? 'de brancas' : 'de pretas'}</div><div class="history-meta">${esc(new Date(g.updated_at).toLocaleDateString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR', { day: '2-digit', month: 'short' }))} · ${Math.ceil((g.moves || []).length / 2)} lances · ${esc(g.reason || '')}</div></div><div class="history-side"><span class="history-result ${cls}">${lab}</span><button class="feature-link" data-ol="review" data-g="${g.id}">Revisar</button></div></div>`;
     };
     return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button></div>
       <section class="feature-section ol-profile">
@@ -328,7 +328,7 @@
   function chatHtml() {
     const g = game;
     const line = m => { const p = who(m.col === 'w' ? g.row.white : g.row.black); return `<div class="ol-msg${m.col === g.color ? ' mine' : ''}"><b>${esc(p ? p.nick : '')}</b>${m.sticker ? face(p, m.sticker, 'stk') : `<span>${esc(m.text)}</span>`}</div>`; };
-    return g.chat.length ? g.chat.map(line).join('') : `<small>${g.color ? 'Mande uma mensagem ou uma figurinha: ela aparece no balão do seu personagem.' : 'As mensagens dos jogadores aparecem aqui.'}</small>`;
+    return g.chat.length ? g.chat.map(line).join('') : `<small translate="yes">${g.color ? 'Mande uma mensagem ou uma figurinha: ela aparece no balão do seu personagem.' : 'As mensagens dos jogadores aparecem aqui.'}</small>`;
   }
   function paintChat() {
     if (!game || !root) return;
@@ -450,7 +450,7 @@
     const v = clockLeft(col), say = g.say[col];
     const caps = capturedBy(col);
     return `<div class="ol-bar${t ? ' turn' : ''}">${face(p, exprOf(p, g.faces[col]), 'bar')}<div class="ol-bar-id"><b>${esc(p ? p.nick : '…')}</b> <small>${p ? esc(p.online_rating) : ''}</small><div class="ol-caps">${caps}</div></div>
-      ${say ? (say.sticker ? `<div class="ol-say-stk" data-n="${say.n}">${face(p, say.sticker, 'stk-big')}</div>` : `<div class="pb-say ol-say" data-n="${say.n}"><b>${esc(p ? p.nick : '')}</b><span>${esc(say.text)}</span></div>`) : ''}
+      ${say ? (say.sticker ? `<div class="ol-say-stk" data-n="${say.n}">${face(p, say.sticker, 'stk-big')}</div>` : `<div class="pb-say ol-say" data-n="${say.n}" translate="no"><b>${esc(p ? p.nick : '')}</b><span>${esc(say.text)}</span></div>`) : ''}
       ${v != null ? `<div class="ck ol-ck${t ? ' act' : ''}${v < 20000 ? ' low' : ''}" data-c="${col}">${fmt(v)}</div>` : ''}</div>`;
   }
   function capturedBy(col) {
@@ -488,7 +488,7 @@
     const g = game, top = g.flip ? 'w' : 'b', bot = g.flip ? 'b' : 'w', active = g.row.status === 'active';
     if (full || !root.querySelector('.ol-game')) {
       root.innerHTML = `<div class="ol-game"><div class="ol-col"><div class="ol-bar-wrap" data-side="top"></div><div class="ol-bx"><div class="ol-board" id="ol-bd" role="grid" aria-label="Tabuleiro da partida online"></div><div class="ol-end-wrap"></div></div><div class="ol-bar-wrap" data-side="bot"></div></div>
-        <aside class="ol-side"><div class="ol-status" id="ol-st" aria-live="polite"></div><div class="ol-offer"></div><div class="card ol-chat"><div class="lbl">Conversa</div><div class="ol-chat-log" aria-live="polite"></div>${g.color ? `<form class="ol-chat-form" data-ol-form="chat"><button type="button" class="ol-stk-btn" data-ol="picker" aria-label="Figurinhas" title="Figurinhas">${face(who(meId()), 'piscadinha', 'stk')}</button><input name="msg" maxlength="140" autocomplete="off" placeholder="Escreva para o seu adversário…" aria-label="Mensagem"><button class="pri" type="submit">Enviar</button></form><div class="ol-stickers" hidden></div>` : ''}</div><div class="card ol-moves"><div class="lbl">Lances</div><div class="ol-mv"></div></div><div class="ol-ctl row"></div></aside></div>` + dialogHtml();
+        <aside class="ol-side"><div class="ol-status" id="ol-st" aria-live="polite"></div><div class="ol-offer"></div><div class="card ol-chat"><div class="lbl">Conversa</div><div class="ol-chat-log" aria-live="polite" translate="no"></div>${g.color ? `<form class="ol-chat-form" data-ol-form="chat"><button type="button" class="ol-stk-btn" data-ol="picker" aria-label="Figurinhas" title="Figurinhas">${face(who(meId()), 'piscadinha', 'stk')}</button><input name="msg" maxlength="140" autocomplete="off" placeholder="Escreva para o seu adversário…" aria-label="Mensagem"><button class="pri" type="submit">Enviar</button></form><div class="ol-stickers" hidden></div>` : ''}</div><div class="card ol-moves"><div class="lbl">Lances</div><div class="ol-mv"></div></div><div class="ol-ctl row"></div></aside></div>` + dialogHtml();
       const keep = g.draft; if (keep) { const i = root.querySelector('.ol-chat-form input'); if (i) i.value = keep; }
       paintChat();
     }

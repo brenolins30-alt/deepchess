@@ -1,0 +1,201 @@
+DeepChess: aulas de aberturas, desafios táticos, batalhas contra desafiantes, revisão e análise de partidas.	DeepChess: opening lessons, tactical puzzles, battles against challengers, game review and analysis.	DeepChess: clases de aperturas, problemas tácticos, batallas contra retadores, revisión y análisis de partidas.
+Som	Sound	Sonido
+Navegação principal	Main navigation	Navegación principal
+Configurações	Settings	Ajustes
+Avaliação do Stockfish	Stockfish evaluation	Evaluación de Stockfish
+Tabuleiro de xadrez	Chess board	Tablero de ajedrez
+Cole aqui o PGN de qualquer partida (chess.com, Lichess…)	Paste the PGN of any game here (chess.com, Lichess…)	Pega aquí el PGN de cualquier partida (chess.com, Lichess…)
+Cole aqui o PGN da partida	Paste the game PGN here	Pega aquí el PGN de la partida
+Colar posição (FEN)	Paste position (FEN)	Pegar posición (FEN)
+Iniciante total: olha só 1 lance à frente e erra bastante.	Total beginner: looks only 1 move ahead and makes lots of mistakes.	Principiante total: mira solo 1 jugada adelante y se equivoca bastante.
+Iniciante: pensa 2 lances, mas deixa peças soltas.	Beginner: thinks 2 moves ahead, but leaves pieces hanging.	Principiante: piensa 2 jugadas, pero deja piezas sueltas.
+Acha táticas simples e xeque-mate em 1 lance.	Finds simple tactics and mate in 1.	Encuentra tácticas simples y mate en 1.
+Jogador de clube: calcula 3 lances com um plano.	Club player: calculates 3 moves ahead with a plan.	Jugador de club: calcula 3 jugadas con un plan.
+Mestre de clube: poucas falhas táticas.	Club master: few tactical slips.	Maestro de club: pocos fallos tácticos.
+Mestre internacional: cálculo profundo.	International master: deep calculation.	Maestro internacional: cálculo profundo.
+Cagnus Marlsen: Stockfish em força máxima (até 2,5 s por lance).	Cagnus Marlsen: Stockfish at full strength (up to 2.5 s per move).	Cagnus Marlsen: Stockfish a máxima potencia (hasta 2,5 s por jugada).
+o peão	the pawn	el peón
+o cavalo	the knight	el caballo
+o bispo	the bishop	el alfil
+a torre	the rook	la torre
+a dama	the queen	la dama
+o rei	the king	el rey
+Esse lance inicia uma combinação tática.	This move starts a tactical combination.	Esta jugada inicia una combinación táctica.
+Isso dá xeque-mate!	That's checkmate!	¡Eso es jaque mate!
+Roque: coloca o rei em segurança e ativa a torre.	Castling: puts the king in safety and activates the rook.	Enroque: pone al rey a salvo y activa la torre.
+O peão chega ao fim do tabuleiro e vira dama.	The pawn reaches the end of the board and becomes a queen.	El peón llega al final del tablero y se convierte en dama.
+Captura	Captures	Captura
+e ainda dá xeque.	and gives check too.	y además da jaque.
+Dá xeque e obriga o adversário a responder.	Gives check and forces the opponent to respond.	Da jaque y obliga al rival a responder.
+Desenvolve uma peça: tire cavalos e bispos de casa cedo.	Develops a piece: get knights and bishops out early.	Desarrolla una pieza: saca pronto caballos y alfiles.
+Ocupa o centro, que dá mais espaço às suas peças.	Takes the center, which gives your pieces more space.	Ocupa el centro, que da más espacio a tus piezas.
+Melhora a posição das suas peças.	Improves the position of your pieces.	Mejora la posición de tus piezas.
+Você venceu!	You won!	¡Ganaste!
+Você perdeu.	You lost.	Perdiste.
+pontos. Rating:	points. Rating:	puntos. Rating:
+material insuficiente	insufficient material	material insuficiente
+repetição	repetition	repetición
+regra dos 50 lances	50-move rule	regla de las 50 jugadas
+Revisão: lance	Review: move	Revisión: jugada
+Revisão: fim da partida	Review: end of game	Revisión: fin de la partida
+Editando: escolha uma peça e toque nas casas (ou use Mover).	Editing: pick a piece and tap the squares (or use Move).	Editando: elige una pieza y toca las casillas (o usa Mover).
+Revendo a partida: lance	Replaying the game: move	Repasando la partida: jugada
+Escolha um desafiante.	Choose a challenger.	Elige un retador.
+Pretas	Black	Negras
+Brancas	White	Blancas
+Vez das brancas	White to move	Turno de las blancas
+Vez das pretas	Black to move	Turno de las negras
+— xeque!	— check!	— ¡jaque!
+peça branca	white piece	pieza blanca
+peça preta	black piece	pieza negra
+peão	pawn	peón
+casa vazia	empty square	casilla vacía
+, casa	, square	, casilla
+Professor te ajudando agora	Helping you now	Te está ayudando ahora
+Toque em outro professor acima para trocar.	Tap another teacher above to switch.	Toca otro profesor arriba para cambiar.
+(nível travado durante a partida)	(level locked during the game)	(nivel bloqueado durante la partida)
+está pensando…	is thinking…	está pensando…
+Mova	Move	Mueve
+Toque ou arraste essa peça no tabuleiro para fazer o lance.	Tap or drag this piece on the board to make the move.	Toca o arrastra esta pieza en el tablero para hacer la jugada.
+Avaliação:	Evaluation:	Evaluación:
+xeque-mate à vista	checkmate in sight	jaque mate a la vista
+Termine a edição para ver a dica.	Finish editing to see the hint.	Termina de editar para ver la pista.
+Toque numa peça para explorar os lances. As dicas de	Tap a piece to explore the moves. Hints from	Toca una pieza para explorar las jugadas. Las pistas de
+aparecem aqui.	show up here.	aparecen aquí.
+Toque em Dica para pedir ajuda (a vitória vale menos estrelas).	Tap Hint to ask for help (the win is worth fewer stars).	Toca Pista para pedir ayuda (la victoria vale menos estrellas).
+Seu rating:	Your rating:	Tu rating:
+partidas ·	games ·	partidas ·
+Coloque os dois reis para o professor analisar.	Place both kings for the teacher to analyze.	Coloca los dos reyes para que el profesor analice.
+🔒 Vença	🔒 Beat	🔒 Vence a
+em "Encontre um desafiante" para liberar esse professor na análise.	in "Find a challenger" to unlock this teacher in analysis.	en "Encuentra un retador" para desbloquear a este profesor en el análisis.
+PGN carregado:	PGN loaded:	PGN cargado:
+lances. Use ▶ para ver a partida lance a lance.	moves. Use ▶ to step through the game move by move.	jugadas. Usa ▶ para ver la partida jugada a jugada.
+Não consegui ler esse PGN.	I couldn't read this PGN.	No pude leer este PGN.
+Posição (FEN) inválida.	Invalid position (FEN).	Posición (FEN) inválida.
+desistência	resignation	abandono
+Cole um PGN primeiro.	Paste a PGN first.	Pega un PGN primero.
+Jogue ou carregue uma partida para revisar.	Play or load a game to review it.	Juega o carga una partida para revisarla.
+🗑 Apagar	🗑 Erase	🗑 Borrar
+↔ Mover	↔ Move	↔ Mover
+Peão não fica na 1ª nem na 8ª fileira.	A pawn can't stand on the 1st or 8th rank.	Un peón no puede estar en la 1.ª ni en la 8.ª fila.
+Só pode haver um rei de cada cor.	There can be only one king of each color.	Solo puede haber un rey de cada color.
+📷 Seu print	📷 Your screenshot	📷 Tu captura
+📊 Revisão da partida	📊 Game review	📊 Revisión de la partida
+Revanche	Rematch	Revancha
+Nova partida	New game	Nueva partida
+Rever partida	Review game	Revisar partida
+Os lances aparecem aqui.	Moves show up here.	Las jugadas aparecen aquí.
+Novo desafiante desbloqueado:	New challenger unlocked:	Nuevo retador desbloqueado:
+Enfrentar	Face them	Enfrentar
+Encontre um desafiante	Find a challenger	Encuentra un retador
+Vença cada desafiante para desbloquear o próximo. Sem dicas e sem voltar lances valem 3 estrelas.	Beat each challenger to unlock the next one. No hints and no takebacks are worth 3 stars.	Vence a cada retador para desbloquear el siguiente. Sin pistas y sin deshacer jugadas valen 3 estrellas.
+/21 estrelas	/21 stars	/21 estrellas
+para desbloquear.')+'	to unlock.	para desbloquear.
+Com quais peças você quer jogar?	Which pieces do you want to play with?	¿Con qué piezas quieres jugar?
+Você começa	You start	Empiezas tú
+começa	starts	empieza
+∞ Sem limite de tempo	∞ No time limit	∞ Sin límite de tiempo
+Brilhante	Brilliant	Brillante
+Excelente	Excellent	Excelente
+Melhor	Best	Mejor
+Ótimo	Great	Genial
+Bom	Good	Buena
+Teoria	Book	Teoría
+Imprecisão	Inaccuracy	Imprecisión
+Erro	Mistake	Error
+Chance perdida	Missed chance	Oportunidad perdida
+Capivarada	Blunder	Garrafal
+Carregando o Stockfish…	Loading Stockfish…	Cargando Stockfish…
+Não consegui carregar o Stockfish. Confira a conexão e recarregue a página.	I couldn't load Stockfish. Check your connection and reload the page.	No pude cargar Stockfish. Revisa la conexión y recarga la página.
+Não há lances para revisar.	There are no moves to review.	No hay jugadas para revisar.
+Cole o PGN de qualquer partida abaixo, ou termine uma batalha contra um desafiante, para receber a revisão com a precisão e o comentário de cada lance.	Paste the PGN of any game below, or finish a battle against a challenger, to get a review with the accuracy and a comment on every move.	Pega abajo el PGN de cualquier partida, o termina una batalla contra un retador, para recibir la revisión con la precisión y un comentario de cada jugada.
+Verificando os lances críticos…	Checking the critical moves…	Revisando las jugadas críticas…
+Analisando posição	Analyzing position	Analizando posición
+Precisão	Accuracy	Precisión
+Rating estimado:	Estimated rating:	Rating estimado:
+é um lance brilhante!	is a brilliant move!	¡es una jugada brillante!
+é um lance excelente	is an excellent move	es una jugada excelente
+é o melhor lance	is the best move	es la mejor jugada
+é um ótimo lance	is a great move	es una gran jugada
+é um bom lance	is a good move	es una buena jugada
+é um lance de teoria	is a book move	es una jugada de teoría
+é uma imprecisão	is an inaccuracy	es una imprecisión
+é um erro	is a mistake	es un error
+perdeu uma chance	missed a chance	perdió una oportunidad
+é uma capivarada	is a blunder	es un error garrafal
+O melhor era	The best was	Lo mejor era
+Faz parte da teoria da abertura.	It's part of opening theory.	Forma parte de la teoría de la apertura.
+Era o único lance que mantinha a vantagem.	It was the only move that kept the advantage.	Era la única jugada que mantenía la ventaja.
+Um sacrifício que o motor aprova.	A sacrifice the engine approves.	Un sacrificio que el motor aprueba.
+Mostrar melhor	Show best	Mostrar la mejor
+Tentar de novo	Try again	Intentar de nuevo
+Posição inicial. Use ▶ para ver cada lance comentado.	Starting position. Use ▶ to see each move with comments.	Posición inicial. Usa ▶ para ver cada jugada comentada.
+Início	Home	Inicio
+Aulas	Lessons	Clases
+Desafios	Puzzles	Problemas
+Revisão	Review	Revisión
+Analisar posição	Analyze position	Analizar posición
+⚙ Configurações	⚙ Settings	⚙ Ajustes
+📊 Revisão	📊 Review	📊 Revisión
+Importar PGN	Import PGN	Importar PGN
+Analisar partida	Analyze game	Analizar partida
+Qualidade da análise	Analysis quality	Calidad del análisis
+Padrão leva cerca de 1 minuto numa partida de 40 lances; Rápida, uns 20 s; Profunda, alguns minutos. A análise roda no seu próprio aparelho.	Standard takes about 1 minute for a 40-move game; Fast, about 20 s; Deep, a few minutes. The analysis runs on your own device.	Estándar tarda cerca de 1 minuto en una partida de 40 jugadas; Rápida, unos 20 s; Profunda, algunos minutos. El análisis se hace en tu propio dispositivo.
+Tempo	Time	Tiempo
+Jogar de	Play as	Jugar con
+Aleatório	Random	Aleatorio
+💡 Dica	💡 Hint	💡 Pista
+↩ Desfazer lance	↩ Take back	↩ Deshacer jugada
+🏳 Desistir	🏳 Resign	🏳 Rendirse
+✏️ Editar posição	✏️ Edit position	✏️ Editar posición
+📥 PGN	📥 PGN	📥 PGN
+📷 Print	📷 Screenshot	📷 Captura
+📊 Revisar	📊 Review	📊 Revisar
+Posição inicial	Starting position	Posición inicial
+Limpar	Clear	Limpiar
+Concluir ✔	Done ✔	Listo ✔
+Carregar PGN	Load PGN	Cargar PGN
+⇅ Virar	⇅ Flip	⇅ Girar
+Reiniciar	Restart	Reiniciar
+Carregar	Load	Cargar
+Este site precisa de JavaScript para funcionar.	This site needs JavaScript to work.	Este sitio necesita JavaScript para funcionar.
+Criado por Breno Lins	Created by Breno Lins	Creado por Breno Lins
+Clube Clássico	Classic Club	Club Clásico
+Clássico	Classic	Clásico
+Bosque dos Ventos	Windwood Grove	Bosque de los Vientos
+Fantasia pastoral	Pastoral fantasy	Fantasía pastoral
+Dojo Celeste	Celestial Dojo	Dojo Celestial
+Magia Lunar	Moon Magic	Magia Lunar
+Mecha 90	Mecha 90s	Mecha 90
+Guilda dos Dados	Dice Guild	Gremio de los Dados
+Órbita Zero	Orbit Zero	Órbita Cero
+Ficção científica	Science fiction	Ciencia ficción
+Tecnologia	Technology	Tecnología
+Jazz da Madrugada	Late-Night Jazz	Jazz de Madrugada
+Música	Music	Música
+Disco de Vinil	Vinyl Record	Disco de Vinilo
+Rock de Garagem	Garage Rock	Rock de Garaje
+Cinema de Bolso	Pocket Cinema	Cine de Bolsillo
+Cultura pop	Pop culture	Cultura pop
+Quadrinhos Pop	Pop Comics	Cómics Pop
+Fantasmas de Fliperama	Arcade Ghosts	Fantasmas de Arcade
+Clube dos Gatos	Cat Club	Club de los Gatos
+Animais	Animals	Animales
+Capivaras da Lagoa	Lagoon Capybaras	Capibaras de la Laguna
+Corujas do Bosque	Forest Owls	Búhos del Bosque
+Recife de Coral	Coral Reef	Arrecife de Coral
+Oceano	Ocean	Océano
+Frevo de Recife	Recife Frevo	Frevo de Recife
+Cultura brasileira	Brazilian culture	Cultura brasileña
+Café de Tabuleiro	Board Café	Café de Tablero
+Comida	Food	Comida
+Horta Encantada	Enchanted Garden	Huerto Encantado
+Natureza	Nature	Naturaleza
+Verde clássico	Classic green	Verde clásico
+Azul	Blue	Azul
+Madeira	Wood	Madera
+Nogueira	Walnut	Nogal
+Violeta	Violet	Violeta
+Rosa	Pink	Rosa
+Água	Water	Agua
+Cinza	Gray	Gris

@@ -1,0 +1,197 @@
+Um lance	One move	Una jugada
+Final de peões	Pawn endgame	Final de peones
+Cravada	Pin	Clavada
+Promoção	Promotion	Promoción
+Final de damas	Queen endgame	Final de damas
+Final de dama e torre	Queen and rook endgame	Final de dama y torre
+Ataque no flanco da dama	Queenside attack	Ataque en el flanco de dama
+Lance silencioso	Quiet move	Jugada tranquila
+Final de torres	Rook endgame	Final de torres
+Sacrifício	Sacrifice	Sacrificio
+Curto	Short	Corto
+Espeto	Skewer	Enfilada
+Mate sufocado	Smothered mate	Mate de la coz
+Super GM	Super GM	Súper GM
+Peça presa	Trapped piece	Pieza atrapada
+Subpromoção	Underpromotion	Subpromoción
+Muito longo	Very long	Muy largo
+Raio X	X-ray	Rayos X
+Todas as dificuldades	All difficulties	Todas las dificultades
+Até 999	Up to 999	Hasta 999
+Índice de problemas indisponível (HTTP	Puzzle index unavailable (HTTP	Índice de problemas no disponible (HTTP
+O índice de desafios está incompleto.	The puzzle index is incomplete.	El índice de problemas está incompleto.
+Não consegui carregar a parte	I couldn't load part	No pude cargar la parte
+Este navegador não consegue descompactar os problemas. Atualize o navegador e tente de novo.	This browser can't unpack the puzzles. Update your browser and try again.	Este navegador no puede descomprimir los problemas. Actualiza el navegador e inténtalo de nuevo.
+Carregando problemas…	Loading puzzles…	Cargando problemas…
+Lendo uma parte do banco (	Reading part of the database (	Leyendo una parte de la base (
+na lista)…	in the list)…	en la lista)…
+Não há problemas nesta combinação de filtros. Troque o tema ou a dificuldade.	No puzzles match these filters. Change the theme or difficulty.	No hay problemas con esta combinación de filtros. Cambia el tema o la dificultad.
+Falha ao carregar os problemas.	Failed to load the puzzles.	Error al cargar los problemas.
+Procurando um problema do seu nível…	Looking for a puzzle at your level…	Buscando un problema de tu nivel…
+Não achei um problema novo com esses filtros. Troque o tema ou a dificuldade.	I couldn't find a new puzzle with these filters. Change the theme or difficulty.	No encontré un problema nuevo con estos filtros. Cambia el tema o la dificultad.
+Nível	Level	Nivel
+Tema	Theme	Tema
+Todos os temas	All themes	Todos los temas
+Tática	Tactic	Táctica
+Problema	Puzzle	Problema
+Praticar	Practice	Practicar
+Tentar novamente	Try again	Intentar de nuevo
+Você chegou ao fim desta seleção. Troque os filtros para explorar outra faixa.	You've reached the end of this selection. Change the filters to explore another range.	Llegaste al final de esta selección. Cambia los filtros para explorar otro rango.
+Treino tático	Tactics training	Entrenamiento táctico
+Resolva combinações no tabuleiro: leia as ameaças, ache o melhor lance e suba seu rating tático.	Solve combinations on the board: read the threats, find the best move and raise your puzzle rating.	Resuelve combinaciones en el tablero: lee las amenazas, encuentra la mejor jugada y sube tu rating de problemas.
+Rating tático	Puzzle rating	Rating de problemas
+Resolvidos	Solved	Resueltos
+Sequência atual	Current streak	Racha actual
+Melhor sequência	Best streak	Mejor racha
+⚡ Resolver um desafio do meu nível	⚡ Solve a puzzle at my level	⚡ Resolver un problema de mi nivel
+Escolher na lista	Pick from the list	Elegir de la lista
+Banco de	Database of	Base de
+problemas, recortado da base aberta da Lichess (licença CC0) —	puzzles, a selection from Lichess's open database (CC0 license) —	problemas, una selección de la base abierta de Lichess (licencia CC0) —
+Sua vez: encontre o melhor lance para as	Your turn: find the best move for	Tu turno: encuentra la mejor jugada para las
+mexa a peça da casa	move the piece on	mueve la pieza de la casilla
+lance seu	move of yours	jugada tuya
+lances seus	moves of yours	jugadas tuyas
+🏳 Ver solução	🏳 See solution	🏳 Ver solución
+↺ Tentar de novo	↺ Try again	↺ Intentar de nuevo
+Próximo →	Next →	Siguiente →
+Seu rating tático	Your puzzle rating	Tu rating de problemas
+Sequência	Streak	Racha
+← Voltar à lista	← Back to the list	← Volver a la lista
+· base aberta da Lichess (CC0).	· Lichess open database (CC0).	· base abierta de Lichess (CC0).
+Observe o último lance do adversário…	Watch the opponent's last move…	Observa la última jugada del rival…
+Este problema está incompleto; escolha outro.	This puzzle is incomplete; choose another.	Este problema está incompleto; elige otro.
+Este problema está incompleto; escolha outro da lista.	This puzzle is incomplete; choose another from the list.	Este problema está incompleto; elige otro de la lista.
+Acertou! Combinação encontrada.	Correct! Combination found.	¡Correcto! Combinación encontrada.
+Resolvido, mas com ajuda ou erro: o rating não sobe nesta vez.	Solved, but with help or a mistake: your rating doesn't go up this time.	Resuelto, pero con ayuda o error: el rating no sube esta vez.
+Não é esse. Procure xeques, capturas e ameaças e tente outra vez.	That's not it. Look for checks, captures and threats and try again.	No es esa. Busca jaques, capturas y amenazas e inténtalo otra vez.
+Boa! Aguarde a resposta do adversário…	Nice! Wait for the opponent's reply…	¡Bien! Espera la respuesta del rival…
+Continue: encontre o próximo lance.	Keep going: find the next move.	Sigue: encuentra la siguiente jugada.
+Dica: a peça destacada é a que deve se mexer.	Hint: the highlighted piece is the one that should move.	Pista: la pieza resaltada es la que debe moverse.
+Mostrando a solução…	Showing the solution…	Mostrando la solución…
+Essa era a solução. Tente o próximo!	That was the solution. Try the next one!	Esa era la solución. ¡Prueba la siguiente!
+Adversário	Opponent	Rival
+Abertura Italiana	Italian Game	Apertura Italiana
+Desenvolva rápido, ocupe o centro e mire o ponto fraco f7 com o bispo em c4.	Develop quickly, take the center and aim at the weak f7 point with the bishop on c4.	Desarrolla rápido, ocupa el centro y apunta al punto débil f7 con el alfil en c4.
+Desenvolva cavalos e bispos antes de mexer na dama	Develop knights and bishops before moving the queen	Desarrolla caballos y alfiles antes de mover la dama
+Role cedo para proteger o rei	Castle early to protect the king	Enroca pronto para proteger al rey
+Prepare d3 e uma reorganização calma das peças	Prepare d3 and a calm regrouping of the pieces	Prepara d3 y una reorganización tranquila de las piezas
+O peão do rei ocupa o centro e abre diagonais para a dama e o bispo.	The king's pawn takes the center and opens diagonals for the queen and bishop.	El peón de rey ocupa el centro y abre diagonales para la dama y el alfil.
+As pretas respondem na mesma moeda: ...e5 disputa o centro.	Black answers in kind: ...e5 fights for the center.	Las negras responden con la misma moneda: ...e5 disputa el centro.
+O cavalo desenvolve com ataque ao peão e5 — duas ideias em um lance.	The knight develops while attacking the e5 pawn — two ideas in one move.	El caballo se desarrolla atacando el peón de e5: dos ideas en una jugada.
+...Cc6 defende o peão de e5 e desenvolve uma peça.	...Nc6 defends the e5 pawn and develops a piece.	...Cc6 defiende el peón de e5 y desarrolla una pieza.
+O bispo italiano mira f7, a casa mais frágil das pretas no começo.	The Italian bishop aims at f7, Black's weakest square early on.	El alfil italiano apunta a f7, la casilla más frágil de las negras al principio.
+As pretas espelham: o bispo também sai e mira f2.	Black mirrors it: the bishop also comes out and aims at f2.	Las negras imitan: el alfil también sale y apunta a f2.
+c3 prepara d4 para montar um centro forte de peões.	c3 prepares d4 to build a strong pawn center.	c3 prepara d4 para montar un centro fuerte de peones.
+O cavalo ataca o peão de e4 e se desenvolve.	The knight attacks the e4 pawn and develops.	El caballo ataca el peón de e4 y se desarrolla.
+d3 é a versão tranquila: protege e4 e libera o bispo de c1.	d3 is the quiet version: it protects e4 and frees the c1 bishop.	d3 es la versión tranquila: protege e4 y libera el alfil de c1.
+Hora de rocar: rei seguro e torre pronta para o centro.	Time to castle: king safe and rook ready for the center.	Hora de enrocar: rey seguro y torre lista para el centro.
+O bispo recua para b3 e mantém a pressão sobre f7 sem ser incomodado.	The bishop drops back to b3 and keeps the pressure on f7 without being bothered.	El alfil se retira a b3 y mantiene la presión sobre f7 sin ser molestado.
+Abertura Espanhola (Ruy López)	Spanish Opening (Ruy Lopez)	Apertura Española (Ruy López)
+O bispo em b5 pressiona o cavalo que defende e5. Um jogo estratégico clássico, jogado por campeões há séculos.	The bishop on b5 pressures the knight that defends e5. A classic strategic game, played by champions for centuries.	El alfil en b5 presiona al caballo que defiende e5. Un juego estratégico clásico, jugado por campeones desde hace siglos.
+Pressione o cavalo c6 e, indiretamente, o peão e5	Pressure the c6 knight and, indirectly, the e5 pawn	Presiona el caballo de c6 y, de forma indirecta, el peón de e5
+Role e reforce o centro com Te1 e c3	Castle and reinforce the center with Re1 and c3	Enroca y refuerza el centro con Te1 y c3
+Mantenha o bispo na diagonal com Bb3	Keep the bishop on the diagonal with Bb3	Mantén el alfil en la diagonal con Ab3
+Bb5 ataca o cavalo que defende e5 — a ideia central da Espanhola.	Bb5 attacks the knight that defends e5 — the core idea of the Spanish.	Ab5 ataca al caballo que defiende e5: la idea central de la Española.
+...a6 pergunta ao bispo o que ele pretende fazer (a Variante Morphy).	...a6 asks the bishop what it intends to do (the Morphy Variation).	...a6 le pregunta al alfil qué piensa hacer (la Variante Morphy).
+Bispo recua para a4 e mantém a cravada; trocar em c6 também é possível.	The bishop drops back to a4 and keeps the pin; trading on c6 is also possible.	El alfil se retira a a4 y mantiene la clavada; cambiar en c6 también es posible.
+...Cf6 desenvolve e ataca e4.	...Nf6 develops and attacks e4.	...Cf6 desarrolla y ataca e4.
+Roque: o peão e4 fica protegido tacitamente (se ...Cxe4, Te1 recupera).	Castling: the e4 pawn is indirectly protected (if ...Nxe4, Re1 wins it back).	Enroque: el peón de e4 queda protegido de forma indirecta (si ...Cxe4, Te1 lo recupera).
+Te1 reforça e4 e prepara c3 e d4.	Re1 reinforces e4 and prepares c3 and d4.	Te1 refuerza e4 y prepara c3 y d4.
+...b5 expulsa o bispo de a4.	...b5 chases the bishop away from a4.	...b5 expulsa al alfil de a4.
+O bispo vai para b3 e continua apontando para f7.	The bishop goes to b3 and keeps pointing at f7.	El alfil va a b3 y sigue apuntando a f7.
+c3 prepara d4 e cria uma casa de retirada para o bispo.	c3 prepares d4 and creates a retreat square for the bishop.	c3 prepara d4 y crea una casilla de retirada para el alfil.
+h3 evita ...Bg4 e dá ar ao rei.	h3 prevents ...Bg4 and gives the king air.	h3 evita ...Ag4 y da aire al rey.
+Partida Escocesa	Scotch Game	Partida Escocesa
+As brancas abrem o centro cedo com d4 e ganham atividade para as peças.	White opens the center early with d4 and gains activity for the pieces.	Las blancas abren el centro pronto con d4 y ganan actividad para las piezas.
+Abra o centro com d4 logo no 3º lance	Open the center with d4 right on move 3	Abre el centro con d4 ya en la 3.ª jugada
+Recupere o peão com Cxd4	Win back the pawn with Nxd4	Recupera el peón con Cxd4
+Jogue com atividade e desenvolvimento rápido	Play actively with quick development	Juega con actividad y desarrollo rápido
+d4 ataca o centro: se as pretas capturarem, as brancas recuperam o peão com o cavalo.	d4 strikes the center: if Black captures, White wins the pawn back with the knight.	d4 ataca el centro: si las negras capturan, las blancas recuperan el peón con el caballo.
+Cxd4 recupera o peão e coloca o cavalo no centro, bem ativo.	Nxd4 wins back the pawn and puts the knight in the center, very active.	Cxd4 recupera el peón y coloca el caballo en el centro, muy activo.
+...Cf6 ataca e4 e desenvolve.	...Nf6 attacks e4 and develops.	...Cf6 ataca e4 y desarrolla.
+Cxc6 troca o cavalo ativo e estraga a estrutura de peões pretos.	Nxc6 trades off the active knight and damages Black's pawn structure.	Cxc6 cambia el caballo activo y estropea la estructura de peones negra.
+e5 ataca o cavalo f6 e ganha espaço.	e5 attacks the f6 knight and gains space.	e5 ataca al caballo de f6 y gana espacio.
+...De7 ataca e5 e ameaça o cavalo ficar sem apoio.	...Qe7 attacks e5 and threatens to leave the knight without support.	...De7 ataca e5 y amenaza con dejar al caballo sin apoyo.
+De2 defende o peão de e5 e propõe a troca de damas.	Qe2 defends the e5 pawn and offers a queen trade.	De2 defiende el peón de e5 y propone el cambio de damas.
+c4 ataca o cavalo central e impede que ele se firme em d5.	c4 attacks the central knight and stops it from settling on d5.	c4 ataca al caballo central e impide que se asiente en d5.
+Gambito do Rei	King's Gambit	Gambito de Rey
+Sacrifique o peão f4 para abrir a coluna f e atacar com rapidez. Estilo romântico e agressivo.	Sacrifice the f4 pawn to open the f-file and attack quickly. A romantic, aggressive style.	Sacrifica el peón de f4 para abrir la columna f y atacar rápido. Estilo romántico y agresivo.
+Ofereça o peão f4 para abrir linhas	Offer the f4 pawn to open lines	Ofrece el peón de f4 para abrir líneas
+Desenvolva rápido e mire f7	Develop quickly and aim at f7	Desarrolla rápido y apunta a f7
+Cuidado com o próprio rei: ele fica exposto	Watch your own king: it gets exposed	Cuidado con tu propio rey: queda expuesto
+f4! oferece um peão em troca de linhas abertas e ataque. É o espírito do gambito.	f4! offers a pawn in exchange for open lines and attack. That's the spirit of the gambit.	¡f4! ofrece un peón a cambio de líneas abiertas y ataque. Es el espíritu del gambito.
+As pretas aceitam o gambito e ficam com um peão a mais.	Black accepts the gambit and is a pawn up.	Las negras aceptan el gambito y quedan con un peón de más.
+Cf3 impede ...Dh4+ e desenvolve a peça.	Nf3 stops ...Qh4+ and develops the piece.	Cf3 impide ...Dh4+ y desarrolla la pieza.
+...g5 defende o peão f4 e ganha espaço — a linha mais ambiciosa.	...g5 defends the f4 pawn and gains space — the most ambitious line.	...g5 defiende el peón de f4 y gana espacio: la línea más ambiciosa.
+h4 ataca a cadeia de peões pretos no flanco do rei.	h4 attacks Black's kingside pawn chain.	h4 ataca la cadena de peones negros en el flanco de rey.
+O cavalo salta para e5 (Variante Kieseritzky) e mira g4 e f7.	The knight jumps to e5 (Kieseritzky Variation) and eyes g4 and f7.	El caballo salta a e5 (Variante Kieseritzky) y apunta a g4 y f7.
+O bispo mira f7 e aumenta a pressão.	The bishop aims at f7 and increases the pressure.	El alfil apunta a f7 y aumenta la presión.
+d4 conquista o centro e abre a diagonal do bispo de c1.	d4 takes the center and opens the c1 bishop's diagonal.	d4 conquista el centro y abre la diagonal del alfil de c1.
+Partida dos Quatro Cavalos	Four Knights Game	Partida de los Cuatro Caballos
+Desenvolvimento simples e simétrico: quatro cavalos nas casas naturais.	Simple, symmetrical development: four knights on their natural squares.	Desarrollo simple y simétrico: cuatro caballos en sus casillas naturales.
+Desenvolva os cavalos antes dos bispos	Develop the knights before the bishops	Desarrolla los caballos antes que los alfiles
+Cravar o cavalo com Bb5 é um bom plano	Pinning the knight with Bb5 is a good plan	Clavar el caballo con Ab5 es un buen plan
+Role e mantenha o centro firme	Castle and keep the center firm	Enroca y mantén el centro firme
+Cc3 desenvolve a segunda peça e controla o centro (d5 e e4).	Nc3 develops the second piece and controls the center (d5 and e4).	Cc3 desarrolla la segunda pieza y controla el centro (d5 y e4).
+Bb5 crava o cavalo de c6, como na Espanhola.	Bb5 pins the c6 knight, as in the Spanish.	Ab5 clava el caballo de c6, como en la Española.
+O espelho: ...Bb4 crava o cavalo de c3.	The mirror: ...Bb4 pins the c3 knight.	El espejo: ...Ab4 clava el caballo de c3.
+Roque: rei seguro cedo é regra de ouro.	Castling: an early safe king is a golden rule.	Enroque: el rey seguro pronto es regla de oro.
+Bg5 crava o cavalo f6 e aumenta a pressão.	Bg5 pins the f6 knight and increases the pressure.	Ag5 clava el caballo de f6 y aumenta la presión.
+As pretas trocam o bispo pelo cavalo para ganhar o par de bispos.	Black trades the bishop for the knight to get the bishop pair.	Las negras cambian el alfil por el caballo para quedarse con la pareja de alfiles.
+d4 abre o centro agora que as peças estão desenvolvidas.	d4 opens the center now that the pieces are developed.	d4 abre el centro ahora que las piezas están desarrolladas.
+Partida Vienense	Vienna Game	Partida Vienesa
+Cc3 reforça e4 e prepara f4. Combina desenvolvimento rápido com ataque no centro.	Nc3 reinforces e4 and prepares f4. It combines quick development with a central attack.	Cc3 refuerza e4 y prepara f4. Combina desarrollo rápido con ataque en el centro.
+Prepare o avanço f4	Prepare the f4 push	Prepara el avance f4
+Controle o centro com Cc3 e d3 ou d4	Control the center with Nc3 and d3 or d4	Controla el centro con Cc3 y d3 o d4
+Escolha entre jogo calmo e ataque no flanco do rei	Choose between quiet play and a kingside attack	Elige entre juego tranquilo y ataque en el flanco de rey
+Cc3 defende e4 e prepara o avanço f4.	Nc3 defends e4 and prepares the f4 push.	Cc3 defiende e4 y prepara el avance f4.
+f4 desafia o centro das pretas e abre a coluna f.	f4 challenges Black's center and opens the f-file.	f4 desafía el centro negro y abre la columna f.
+As pretas respondem com um contra-ataque central: ...d5.	Black replies with a central counterattack: ...d5.	Las negras responden con un contraataque central: ...d5.
+Cf3 desenvolve e protege o centro.	Nf3 develops and protects the center.	Cf3 desarrolla y protege el centro.
+d4 ocupa o centro com peões, ganhando espaço.	d4 occupies the center with pawns, gaining space.	d4 ocupa el centro con peones y gana espacio.
+Gambito Evans	Evans Gambit	Gambito Evans
+Sacrifique o peão b4 para ganhar tempo, ocupar o centro e atacar com as peças em diagonais abertas.	Sacrifice the b4 pawn to gain time, take the center and attack with the pieces on open diagonals.	Sacrifica el peón de b4 para ganar tiempo, ocupar el centro y atacar con las piezas en diagonales abiertas.
+Ganhe tempos com ataques ao bispo	Gain tempi by attacking the bishop	Gana tiempos atacando al alfil
+Construa um centro grande com c3 e d4	Build a big center with c3 and d4	Construye un gran centro con c3 y d4
+Use a vantagem de desenvolvimento	Use your lead in development	Aprovecha la ventaja de desarrollo
+b4! oferece um peão para ganhar tempo atacando o bispo.	b4! offers a pawn to gain time by attacking the bishop.	¡b4! ofrece un peón para ganar tiempo atacando al alfil.
+c3 ataca o bispo de novo e prepara o centro com d4.	c3 attacks the bishop again and prepares the center with d4.	c3 vuelve a atacar al alfil y prepara el centro con d4.
+d4 abre o jogo; as brancas têm o centro e desenvolvimento superior.	d4 opens the game; White has the center and better development.	d4 abre el juego; las blancas tienen el centro y mejor desarrollo.
+Roque: tire o rei do centro antes de abrir mais linhas.	Castling: get the king out of the center before opening more lines.	Enroque: saca al rey del centro antes de abrir más líneas.
+O centro de peões está formado e as brancas estão bem mais ativas.	The pawn center is built and White is much more active.	El centro de peones está formado y las blancas están mucho más activas.
+Gambito da Dama	Queen's Gambit	Gambito de Dama
+O peão c4 desafia o centro das pretas. Se capturado, as brancas recuperam o peão com atividade.	The c4 pawn challenges Black's center. If it's taken, White wins the pawn back with activity.	El peón de c4 desafía el centro negro. Si lo capturan, las blancas recuperan el peón con actividad.
+Ataque o centro preto com c4	Attack Black's center with c4	Ataca el centro negro con c4
+Desenvolva Cc3, Cf3 e Bg5	Develop Nc3, Nf3 and Bg5	Desarrolla Cc3, Cf3 y Ag5
+Role e prepare e4 mais tarde	Castle and prepare e4 later	Enroca y prepara e4 más adelante
+O peão da dama avança duas casas: espaço no centro e diagonal para o bispo.	The queen's pawn moves two squares: space in the center and a diagonal for the bishop.	El peón de dama avanza dos casillas: espacio en el centro y diagonal para el alfil.
+c4! O gambito: oferece um peão para desviar o peão preto do centro.	c4! The gambit: it offers a pawn to pull Black's pawn away from the center.	¡c4! El gambito: ofrece un peón para desviar el peón negro del centro.
+...e6 recusa o peão e mantém um centro sólido.	...e6 declines the pawn and keeps a solid center.	...e6 rechaza el peón y mantiene un centro sólido.
+Bg5 crava o cavalo de f6, que defende o centro.	Bg5 pins the f6 knight, which defends the center.	Ag5 clava el caballo de f6, que defiende el centro.
+e3 protege d4 e abre o bispo de f1.	e3 protects d4 and opens the f1 bishop.	e3 protege d4 y abre el alfil de f1.
+Cf3 desenvolve a última peça menor e protege d4.	Nf3 develops the last minor piece and protects d4.	Cf3 desarrolla la última pieza menor y protege d4.
+Tc1 coloca a torre na coluna aberta e prepara a luta em c4.	Rc1 puts the rook on the open file and prepares the fight on c4.	Tc1 coloca la torre en la columna abierta y prepara la lucha en c4.
+Quando as pretas capturam, as brancas recuperam o peão com o bispo.	When Black captures, White wins the pawn back with the bishop.	Cuando las negras capturan, las blancas recuperan el peón con el alfil.
+Sistema London	London System	Sistema Londres
+Um sistema fácil de aprender: peões d4, e3, c3 e Bf4 em qualquer resposta das pretas.	An easy system to learn: pawns on d4, e3, c3 and Bf4 against any Black reply.	Un sistema fácil de aprender: peones en d4, e3, c3 y Af4 contra cualquier respuesta negra.
+Tire o bispo de c1 antes de e3	Get the c1 bishop out before e3	Saca el alfil de c1 antes de e3
+Monte a estrutura d4–e3–c3	Build the d4–e3–c3 structure	Monta la estructura d4–e3–c3
+Desenvolva Cf3 e Cbd2 e role	Develop Nf3 and Nbd2 and castle	Desarrolla Cf3 y Cbd2 y enroca
+O bispo sai antes de e3 fechar a sua diagonal — é a ideia do London.	The bishop comes out before e3 closes its diagonal — that's the London idea.	El alfil sale antes de que e3 cierre su diagonal: es la idea del Londres.
+e3 protege d4 e libera o bispo de f1.	e3 protects d4 and frees the f1 bishop.	e3 protege d4 y libera el alfil de f1.
+Cf3 desenvolve e mantém o controle do centro.	Nf3 develops and keeps control of the center.	Cf3 desarrolla y mantiene el control del centro.
+c3 sustenta d4 e dá solidez à estrutura.	c3 supports d4 and makes the structure solid.	c3 sostiene d4 y da solidez a la estructura.
+Cbd2 desenvolve o cavalo sem bloquear nenhum peão.	Nbd2 develops the knight without blocking any pawn.	Cbd2 desarrolla el caballo sin bloquear ningún peón.
+O bispo recua para g3 e evita a troca por ...Bxf4.	The bishop drops back to g3 and avoids a trade with ...Bxf4.	El alfil se retira a g3 y evita el cambio con ...Axf4.
+Bd3 mira a diagonal b1–h7 e prepara o roque.	Bd3 aims down the b1–h7 diagonal and prepares castling.	Ad3 apunta a la diagonal b1–h7 y prepara el enroque.
+Ce5 coloca o cavalo no melhor posto do centro.	Ne5 puts the knight on the best central outpost.	Ce5 coloca el caballo en el mejor puesto del centro.
+Sistema Colle	Colle System	Sistema Colle
+Estrutura sólida com d4, e3, Bd3 e Cf3; prepara e4 no momento certo.	Solid structure with d4, e3, Bd3 and Nf3; prepares e4 at the right moment.	Estructura sólida con d4, e3, Ad3 y Cf3; prepara e4 en el momento justo.
+Monte d4, e3, Bd3, Cf3	Set up d4, e3, Bd3, Nf3	Monta d4, e3, Ad3, Cf3
+Role cedo	Castle early	Enroca pronto
+Prepare o avanço e4 ou um ataque no flanco do rei	Prepare the e4 push or a kingside attack	Prepara el avance e4 o un ataque en el flanco de rey
+e3 protege d4 e abre o bispo de f1 para d3.	e3 protects d4 and opens the f1 bishop toward d3.	e3 protege d4 y abre el alfil de f1 hacia d3.
+Bd3 mira a diagonal do rei preto.	Bd3 aims at the black king's diagonal.	Ad3 apunta a la diagonal del rey negro.
+b3 prepara Bb2 no longo diagonal.	b3 prepares Bb2 on the long diagonal.	b3 prepara Ab2 en la gran diagonal.
+Roque: rei seguro e torre central.	Castling: king safe and rook in the center.	Enroque: rey seguro y torre en el centro.
+Bb2 pressiona o centro e o flanco da dama preta.	Bb2 pressures the center and Black's queenside.	Ab2 presiona el centro y el flanco de dama negro.

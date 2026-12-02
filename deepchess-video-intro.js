@@ -56,11 +56,16 @@
       background: rgba(10,18,64,.86); color: #ffd23f; font: 700 clamp(18px, 3vw, 28px)/1.2 "Pixelify Sans", "Press Start 2P", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: 2px 2px 0 #172151;
       box-shadow: 0 0 0 2px #0a1240, inset 0 0 0 2px #eef1ff, 6px 6px 0 2px rgba(8,12,40,.45); animation: dcv-blink 1.1s steps(2, end) infinite; user-select: none; -webkit-user-select: none; }
     #dc-video .dcv-start:hover { animation-play-state: paused; }
+    #dc-video .dcv-langs { position: absolute; left: 50%; bottom: max(calc(12vh + 84px), 150px); transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100vw - 24px); }
+    #dc-video .dcv-lang { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; cursor: pointer; background: rgba(10,18,64,.78); color: #eef1ff; font: 600 15px/1.2 "Pixelify Sans", system-ui, sans-serif; box-shadow: 0 0 0 2px #0a1240, inset 0 0 0 2px rgba(238,241,255,.35); user-select: none; -webkit-user-select: none; }
+    #dc-video .dcv-lang span { font-size: 18px; }
+    #dc-video .dcv-lang.on { background: #ffd23f; color: #172151; box-shadow: 0 0 0 2px #0a1240, inset 0 0 0 2px #fff7d6; }
+    #dc-video .dcv-lang:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
     @keyframes dcv-blink { 50% { color: #fff7d6; text-shadow: 2px 2px 0 #c2185b; } }
     #dc-video.out { animation: dcv-out .35s steps(6, end) forwards; }
     @keyframes dcv-out { to { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { #dc-video .dcv-start { animation: none; } }
-    @media (orientation: portrait) { #dc-video.title { background-size: 100% auto; background-position: center 38%; background-color: #1b2160; } #dc-video .dcv-start { bottom: max(22vh, 90px); } }
+    @media (orientation: portrait) { #dc-video.title { background-size: 100% auto; background-position: center 38%; background-color: #1b2160; } #dc-video .dcv-start { bottom: max(22vh, 90px); } #dc-video .dcv-langs { bottom: max(calc(22vh + 84px), 174px); } }
   `;
   document.head.append(css);
 
@@ -116,6 +121,23 @@
       v.play().catch(() => { v.muted = true; v.play().catch(toLogo); });
     };
 
+    // escolha de idioma, antes de começar
+    const I = window.DCI18N;
+    if (I) {
+      if (!I.chosen()) { const nav = (navigator.language || 'pt').slice(0, 2).toLowerCase(); I.set(I.LANGS[nav] ? nav : 'pt'); }
+      const langs = document.createElement('div'); langs.className = 'dcv-langs'; langs.setAttribute('role', 'radiogroup'); langs.setAttribute('aria-label', 'Idioma / Language'); langs.setAttribute('translate', 'no');
+      const flags = { pt: '🇧🇷', en: '🇺🇸', es: '🇪🇸' };
+      const paint = () => langs.querySelectorAll('[data-l]').forEach(b => { const on = b.dataset.l === I.lang; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+      Object.entries(I.LANGS).forEach(([id, label]) => {
+        const b = document.createElement('div'); b.className = 'dcv-lang'; b.dataset.l = id; b.setAttribute('role', 'radio'); b.tabIndex = 0;
+        b.innerHTML = `<span aria-hidden="true">${flags[id] || ''}</span>${label}`;
+        const pick = e => { e.stopPropagation(); window.dcClickSound(); I.set(id).then(paint); paint(); };
+        b.addEventListener('click', pick);
+        b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+        langs.append(b);
+      });
+      paint(); box.append(langs);
+    }
     box.append(startButton('Pressione para iniciar', playVideo));
     setTimeout(() => { const b = box.querySelector('.dcv-start'); if (b) b.focus({ preventScroll: true }); }, 50);
     addEventListener('keydown', e => { if (!done && e.key === 'Escape' && !box.classList.contains('title')) { e.preventDefault(); toLogo(); } }, true);

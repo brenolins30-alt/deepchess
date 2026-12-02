@@ -387,7 +387,7 @@
     if (!rows.length) return '<div class="subtle-box">Seu histórico começa quando você termina uma batalha contra um desafiante. Ele fica salvo apenas neste navegador.</div>';
     return rows.map(game => {
       const [label, cls] = RESULT[game.result] || RESULT.draw;
-      const date = game.date ? new Date(game.date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : '';
+      const date = game.date ? new Date(game.date).toLocaleDateString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR', { day: '2-digit', month: 'short' }) : '';
       const delta = Number(game.ratingDelta) || 0;
       return `<div class="history-row"><div class="history-main"><div class="history-title">${esc(game.opponent || 'Desafiante')} · ${game.color === 'w' ? 'de brancas' : 'de pretas'}</div><div class="history-meta">${esc(date)} · ${esc(game.moves || '?')} lances${game.time && game.time !== '∞' ? ' · ' + esc(game.time) : ''} · rating ${esc(game.ratingAfter ?? '')}${delta ? ` (${delta > 0 ? '+' : ''}${delta})` : ''}</div></div><div class="history-side"><span class="history-result ${cls}">${label}</span>${withReview && game.pgn ? `<button class="feature-link" data-fx="review-game" data-game-id="${esc(game.id)}">Revisar</button>` : ''}</div></div>`;
     }).join('');
@@ -457,6 +457,7 @@
       <div class="settings-layout"><div class="settings-main">
         <div class="settings-block"><h2>Cores do tabuleiro</h2><div class="swatch-row">${boardButtons}</div><div class="custom-colors ${p.board === 'custom' ? 'on' : ''}"><label>Casas claras <input type="color" data-fx-color="customLight" value="${esc(p.customLight)}"></label><label>Casas escuras <input type="color" data-fx-color="customDark" value="${esc(p.customDark)}"></label></div></div>
         <div class="settings-block"><h2>Modelo das peças</h2><div class="swatch-row">${pieceButtons}</div></div>
+        <div class="settings-block"><h2>Idioma · Language · Idioma</h2><div class="swatch-row" translate="no">${Object.entries((window.DCI18N && DCI18N.LANGS) || { pt: 'Português' }).map(([id, label]) => `<button class="swatch ${(window.DCI18N ? DCI18N.lang : 'pt') === id ? 'selected' : ''}" data-fx="set-lang" data-value="${id}" aria-pressed="${(window.DCI18N ? DCI18N.lang : 'pt') === id}">${{ pt: '🇧🇷', en: '🇺🇸', es: '🇪🇸' }[id] || ''} ${label}</button>`).join('')}</div></div>
         <div class="settings-block"><h2>Aparência do site</h2><div class="swatch-row">${THEMES.map(([id, label]) => `<button class="swatch ${p.theme === id ? 'selected' : ''}" data-fx="set-theme" data-value="${id}" aria-pressed="${p.theme === id}">${label}</button>`).join('')}</div></div>
         <div class="settings-block" id="fx-music"><h2>Som e música</h2>${toggleRow('muteAll', 'Silenciar tudo', 'Desliga música e efeitos de uma vez (o mesmo do alto-falante no topo).')}
           ${toggleRow('music', 'Música de fundo', '')}${rangeRow('musicVol', 'Volume da música')}
@@ -832,9 +833,9 @@
     return `<section class="feature-page puzzles-page"><p class="eyebrow">Treino tático</p><h1>Desafios</h1><p>Resolva combinações no tabuleiro: leia as ameaças, ache o melhor lance e suba seu rating tático.</p>
       <div class="feature-stats"><div class="feature-stat"><span class="stat-value">${esc(pz.rating)}</span><span class="stat-label">Rating tático</span></div><div class="feature-stat"><span class="stat-value">${esc(pz.solved)}</span><span class="stat-label">Resolvidos</span></div><div class="feature-stat"><span class="stat-value">${esc(pz.streak)}</span><span class="stat-label">Sequência atual</span></div><div class="feature-stat"><span class="stat-value">${esc(pz.bestStreak)}</span><span class="stat-label">Melhor sequência</span></div></div>
       <div class="puzzle-cta"><button class="pri big" data-fx="quick-puzzle" ${puzzleLoading ? 'disabled' : ''}>⚡ Resolver um desafio do meu nível</button></div>${puzzleFilters()}${error}${loading}
-      <div class="section-heading"><h2>Escolher na lista</h2><span class="step-chip">${Number(total).toLocaleString('pt-BR')} problemas</span></div><div class="puzzle-list">${list}</div>
+      <div class="section-heading"><h2>Escolher na lista</h2><span class="step-chip">${Number(total).toLocaleString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR')} problemas</span></div><div class="puzzle-list">${list}</div>
       <div class="row"><button data-fx="load-puzzles" ${puzzleLoading ? 'disabled' : ''}>${puzzleList.length ? 'Mostrar mais problemas' : 'Carregar problemas'}</button></div>${atEnd}
-      <p class="puzzle-credit">Banco de ${Number(total).toLocaleString('pt-BR')} problemas, recortado da base aberta da Lichess (licença CC0) — <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">database.lichess.org</a>. Não é o catálogo do Chess.com. Os problemas são carregados em partes, só quando você pede.</p></section>`;
+      <p class="puzzle-credit">Banco de ${Number(total).toLocaleString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR')} problemas, recortado da base aberta da Lichess (licença CC0) — <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">database.lichess.org</a>. Não é o catálogo do Chess.com. Os problemas são carregados em partes, só quando você pede.</p></section>`;
   }
   function renderPuzzleRun() {
     const run = puzzleRun, side = SIDE_NAME[run.side];
@@ -1180,6 +1181,7 @@
         playIn(cur(), +button.dataset.i); return renderFeature(); }
       case 'music-next': music.touched = true; playIn(cur(), nextIndex(cur())); return;
       case 'music-prev': { music.touched = true; const pl = cur(); playIn(pl, (pl.i + pl.list.length - 1) % pl.list.length); return; }
+      case 'set-lang': if (window.DCI18N) DCI18N.set(button.dataset.value).then(() => renderFeature()); return;
       case 'set-theme': state.preferences.theme = button.dataset.value; applyPreferences(); persist(); return renderFeature();
       case 'reset-prefs': state.preferences = { ...clone(DEFAULTS.preferences), levels: state.preferences.levels }; applyPreferences(); persist(); return renderFeature();
       case 'export-data': return exportData();
