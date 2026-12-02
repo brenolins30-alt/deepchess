@@ -53,6 +53,9 @@ O QUE TEM CADA ARQUIVO (pasta public)
                  o i18n.js traduz a página na hora usando os dicionários i18n/en.js e i18n/es.js
                  (frase em português → tradução; números viram "#"; nomes e chat não são
                  traduzidos). Os dicionários são gerados a partir de work/i18n (tr/*.tsv + rules.js).
+  news.js        Pop-up de novidades: aparece uma vez por pessoa (vai junto com a conta) para quem
+                 já usava o site. Para anunciar novidades novas, troque NEWS_ID e a lista ITEMS
+                 (e coloque as traduções em i18n-fonte/tr).
   cloud.js       Conexão com o Supabase: contas, sincronização do progresso, amizades,
                  partidas e tempo real (window.DCCloud). vendor/supabase.js = supabase-js.
   online.js      Tela "Online": procurar partida (junta quem está procurando com o mesmo tempo

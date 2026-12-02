@@ -1163,3 +1163,19 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 .lesson-level-sub{margin:-2px 0 10px;opacity:.8}
 .sugg-badge{display:inline-block;font-size:12px;vertical-align:middle;background:#ffe066;color:#3a2a00;border-radius:999px;padding:3px 10px;margin-left:6px;letter-spacing:.02em}
 .lesson-card.sugg .tag{color:#ffe066}
+
+/* pop-up de novidades (news.js) */
+#dc-news{position:fixed;inset:0;z-index:260;background:rgba(4,8,30,.62);display:flex;align-items:center;justify-content:center;padding:16px;animation:fxpop .25s ease}
+#dc-news .dcn-card{position:relative;width:min(560px,100%);padding:22px 22px 18px!important;margin:0}
+#dc-news .dcn-card{overflow:visible}
+#dc-news .dcn-scroll{max-height:calc(100vh - 140px);overflow:auto}
+#dc-news .dcn-cagnus{position:absolute;right:10px;top:-34px;width:100px;height:auto;pointer-events:none}
+#dc-news h2{margin:2px 0 12px;font-size:24px;padding-right:110px}
+#dc-news .eyebrow{padding-right:110px}
+#dc-news .dcn-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+#dc-news .dcn-list li{display:flex;gap:10px;align-items:flex-start;background:var(--c2);border-radius:10px;padding:8px 10px}
+#dc-news .dcn-ico{font-size:20px;line-height:1.2;width:26px;text-align:center;flex:none}
+#dc-news .dcn-list b{display:block}
+#dc-news .dcn-list small{display:block;opacity:.85;color:inherit;line-height:1.35}
+#dc-news .dcn-act{justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){#dc-news .dcn-cagnus{width:80px;top:-26px}#dc-news h2{font-size:20px;padding-right:80px}#dc-news .eyebrow{padding-right:80px}#dc-news .dcn-act button{flex:1}}

@@ -16,7 +16,7 @@
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNidGJ5Z2l1aGVmd2ZtYW1hZ2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzg3MjEsImV4cCI6MjExMTgxNDcyMX0.rhGfxvIJWleOuQfquNdFgeTEYPpgcRVqS39KNv9vPZE';
   const MAIL = u => `${u}@users.deepchess.app`;
   const OWNER = 'xr_cloud_owner';            // de qual conta é o progresso salvo neste aparelho
-  const SYNC_KEYS = ['xr1', 'xadrezpro_features_v1', 'xr_bots', 'xr_tutorial_done'];
+  const SYNC_KEYS = ['xr1', 'xadrezpro_features_v1', 'xr_bots', 'xr_tutorial_done', 'dc-news-seen'];
   const PROFILE_COLS = 'id,username,nick,char,rating,puzzle_rating,online_rating,online_wins,online_losses,online_draws,stars,created_at,last_seen';
 
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} } };
