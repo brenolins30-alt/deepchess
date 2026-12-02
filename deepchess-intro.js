@@ -280,11 +280,9 @@
     skip.type = 'button';
     skip.textContent = 'Pular abertura';
     skip.autofocus = true;
-    sound.type = 'button';
-    sound.textContent = isMuted() ? 'Som desligado' : 'Desligar som';
-    sound.disabled = isMuted();
-    sound.hidden = !AudioEngine;
-    actions.append(sound, skip);
+    // alto-falante liga/desliga (o mesmo do topo do site)
+    const spk = window.dcSpeakerButton ? window.dcSpeakerButton(m => { if (m) stopSound(); }) : null;
+    if (spk) actions.append(spk, skip); else actions.append(skip);
     dialog.append(center, actions);
 
     function finish(shown, letJingleFinish = false) {
@@ -368,13 +366,6 @@
       center.style.pointerEvents = 'auto';
       go.focus({ preventScroll: true });
     }
-    // "Desligar som": silencia a vinheta e a música do site (mesmo que "Silenciar tudo")
-    sound.addEventListener('click', () => {
-      stopSound();
-      try { const st = JSON.parse(localStorage.getItem('xadrezpro_features_v1') || '{}'); st.preferences = Object.assign({}, st.preferences, { muteAll: true }); localStorage.setItem('xadrezpro_features_v1', JSON.stringify(st)); } catch {}
-      window.dispatchEvent(new Event('deepchess:mute'));
-      sound.textContent = 'Som desligado'; sound.disabled = true;
-    });
     // tela "toque para começar": navegadores só liberam som depois de um toque
     function pressStart() {
       phase = 'press';
@@ -383,11 +374,11 @@
       const msg = document.createElement('p');
       msg.className = 'deepchess-intro__press'; msg.textContent = 'Toque para começar';
       center.replaceChildren(img, msg);
-      sound.hidden = true;
+      if (spk) spk.hidden = true;
       const go = event => {
         if (event.target === skip || (event.type === 'keydown' && !['Enter', ' ', 'Spacebar'].includes(event.key))) return;
         dialog.removeEventListener('pointerdown', go); dialog.removeEventListener('keydown', go);
-        phase = 'opening'; sound.hidden = !AudioEngine;
+        phase = 'opening'; if (spk) spk.hidden = false;
         unlockSound();
         loadOpening();
       };

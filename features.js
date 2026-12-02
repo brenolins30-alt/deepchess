@@ -172,7 +172,7 @@
     try { window.dcClickSound && window.dcClickSound(b.matches('[data-c="choose"],[data-c="pick"]') ? 'special' : 'menu'); } catch (_) {}
   }, true);
   // botão "Desligar som" da abertura
-  addEventListener('deepchess:mute', () => { state.preferences.muteAll = true; persist(); applyPreferences(); if (screen === 'settings') renderFeature(); });
+  addEventListener('deepchess:mute', e => { state.preferences.muteAll = e && e.detail ? !!e.detail.muted : true; persist(); applyPreferences(); if (screen === 'settings') renderFeature(); });
   const unlockEvents = ['pointerdown', 'mousedown', 'click', 'touchend', 'keydown'];
   const onGesture = () => { kickMusic(); setTimeout(() => { const pl = cur(); if (pl.el && !pl.el.paused) unlockEvents.forEach(ev => removeEventListener(ev, onGesture, true)); }, 300); };
   unlockEvents.forEach(ev => addEventListener(ev, onGesture, { capture: true, passive: true }));

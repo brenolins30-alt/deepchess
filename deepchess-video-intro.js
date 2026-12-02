@@ -34,6 +34,21 @@
     } catch {}
   };
 
+  /* ---------- alto-falante (o mesmo do topo do site) ---------- */
+  window.dcSpeakerIcon = on => `<svg class="spk" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" fill="none" stroke="#3d4548" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="24" width="12" height="16" rx="4" fill="#fff"/><path d="M23 24 L37 13.5 Q41 11 41 15.5 V48.5 Q41 53 37 50.5 L23 40 Z" fill="#14cfcf"/>${on ? '<path d="M47 27.5a6.5 6.5 0 0 1 0 9"/><path d="M51.5 22.5a13 13 0 0 1 0 19"/><path d="M56 17.5a20 20 0 0 1 0 29"/>' : '<path d="M48 25 L58 39M58 25 L48 39"/>'}</svg>`;
+  // liga/desliga todo o som (mesmo que "Silenciar tudo") e avisa o resto do site
+  window.dcSetMute = m => {
+    try { const st = JSON.parse(localStorage.getItem('xadrezpro_features_v1') || '{}'); st.preferences = Object.assign({}, st.preferences, { muteAll: !!m }); localStorage.setItem('xadrezpro_features_v1', JSON.stringify(st)); } catch {}
+    window.dispatchEvent(new CustomEvent('deepchess:mute', { detail: { muted: !!m } }));
+  };
+  window.dcSpeakerButton = (onToggle) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dc-spk-btn';
+    const paint = () => { const on = !muted(); b.innerHTML = window.dcSpeakerIcon(on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Silenciar tudo' : 'Ligar o som'); b.title = on ? 'Silenciar tudo' : 'Ligar o som'; };
+    b.addEventListener('click', () => { const m = !muted(); window.dcSetMute(m); paint(); onToggle && onToggle(m); });
+    paint(); b.repaint = paint;
+    return b;
+  };
+
   // testes automatizados podem desligar a abertura (window.__dcNoIntro = true)
   // depois de entrar na conta a página recarrega uma vez: nessa volta não repete a abertura
   let skipOnce = false; try { skipOnce = sessionStorage.getItem('dc-skip-intro') === '1'; sessionStorage.removeItem('dc-skip-intro'); } catch (_) {}
@@ -49,6 +64,10 @@
     #dc-video video { width: 100%; height: 100%; object-fit: contain; background: #0b1240; }
     #dc-video .dcv-actions { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 8px; }
     #dc-video .dcv-btn { min-height: 44px; padding: 8px 16px; border: 2px solid #0a1240; border-radius: 8px; background: linear-gradient(180deg, #4d70e0, #2c48b8); color: #fff; font: 600 15px/1.2 "Pixelify Sans", system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.3); }
+    .dc-spk-btn, .deepchess-intro__actions .dc-spk-btn, #dc-video .dc-spk-btn { width: 52px !important; min-width: 52px; height: 46px; padding: 0 !important; display: inline-grid; place-items: center; border: 2px solid #0a1240 !important; border-radius: 8px; cursor: pointer; background: linear-gradient(180deg, #fff7d6, #e9dfb5) !important; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(0,0,0,.18) !important; }
+    .dc-spk-btn[hidden] { display: none; }
+    .dc-spk-btn svg, .deepchess-intro__actions .dc-spk-btn svg, #dc-video .dc-spk-btn svg { width: 32px !important; height: 32px !important; display: block; }
+    .dc-spk-btn:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
     #dc-video .dcv-btn:focus-visible, #dc-video .dcv-start:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px; }
     #dc-video.title { background-image: url(${BG}); }
     #dc-video.title::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(8,12,40,.55)); }
@@ -103,19 +122,13 @@
       if (reduced) return toLogo();
       v.muted = muted();
       const actions = document.createElement('div'); actions.className = 'dcv-actions';
-      const mute = document.createElement('div'); mute.className = 'dcv-btn'; mute.setAttribute('role', 'button'); mute.tabIndex = 0;
-      mute.textContent = v.muted ? 'Som desligado' : 'Desligar som';
+      const mute = window.dcSpeakerButton(m => { v.muted = m; if (!m) v.play().catch(() => {}); });
+      mute.classList.add('dcv-spk');
       const skip = document.createElement('div'); skip.className = 'dcv-btn'; skip.setAttribute('role', 'button'); skip.tabIndex = 0; skip.textContent = 'Pular ▶▶';
       actions.append(mute, skip);
       box.append(v, actions);
-      mute.addEventListener('click', () => {
-        if (v.muted) return;
-        v.muted = true; mute.textContent = 'Som desligado';
-        try { const st = JSON.parse(localStorage.getItem('xadrezpro_features_v1') || '{}'); st.preferences = Object.assign({}, st.preferences, { muteAll: true }); localStorage.setItem('xadrezpro_features_v1', JSON.stringify(st)); } catch {}
-        window.dispatchEvent(new Event('deepchess:mute'));
-      });
       skip.addEventListener('click', () => { window.dcClickSound(); toLogo(); });
-      [mute, skip].forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }));
+      [skip].forEach(b => b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }));
       v.addEventListener('ended', toLogo);
       v.addEventListener('error', toLogo);
       v.play().catch(() => { v.muted = true; v.play().catch(toLogo); });
