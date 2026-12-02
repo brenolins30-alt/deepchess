@@ -33,3 +33,5 @@
 - [ ] Online: conversa e figurinhas são só ao vivo (quem entra depois para assistir não vê as antigas).
 - [x] **Nova logo DeepChess + abertura animada** em todo carregamento do site.
 - [x] **Abertura em vídeo (anime)** antes da abertura da logo; a música do menu entra depois do vídeo.
+
+- [ ] Idiomas: seletor na tela de título (antes de "Pressione para iniciar") + tradução do site. Combinar quais idiomas e se aulas/falas entram na primeira leva.

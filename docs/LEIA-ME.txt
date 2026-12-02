@@ -12,7 +12,7 @@ CONTAS NA NUVEM (SUPABASE)
 - Projeto: https://cbtbygiuhefwfmamaglk.supabase.co (URL e chave pública em cloud.js).
 - Banco: supabase/deepchess-schema.sql e depois supabase/deepchess-v2-online.sql (área
   Online: fila de "procurar partida" e lista de jogadores online). Os dois podem rodar de novo.
-- Site oficial: https://brenolins30-alt.github.io/deepchess/ (GitHub Pages, repositório
+- Site oficial: https://playdeepchess.com/ (GitHub Pages, repositório
   brenolins30-alt/deepchess; a raiz do repositório é o conteúdo da pasta public).
 - Em Authentication → Email, "Confirm email" precisa ficar DESLIGADO (login é só usuário
   e senha; por baixo, cada conta usa o e-mail interno <usuario>@users.deepchess.app).

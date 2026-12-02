@@ -111,6 +111,8 @@
     get me() { return me; }, get client() { return sb; },
     subscribe(f) { listeners.add(f); return () => listeners.delete(f); },
     errText: err,
+    // recarrega para aplicar o progresso da conta, sem repetir a abertura e ficando na mesma tela
+    reload() { try { sessionStorage.setItem('dc-skip-intro', '1'); } catch (_) {} location.reload(); },
 
     async signUp(username, pass, nick) {
       const u = String(username).trim().toLowerCase();
@@ -251,7 +253,7 @@
       if (session) {
         try { await loadMe(); } catch (_) { /* sem rede agora: usa o perfil guardado */ }
         if (me) {
-          if (ls.get(OWNER) !== me.id) { try { if (await pullProgress(true)) { location.reload(); return new Promise(() => {}); } } catch (_) {} }
+          if (ls.get(OWNER) !== me.id) { try { if (await pullProgress(true)) { api.reload(); return new Promise(() => {}); } } catch (_) {} }
           startSync(); pushProgress(false);
         }
       }

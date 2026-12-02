@@ -12,7 +12,7 @@ create table if not exists public.profiles (
   char text,                                   -- personagem escolhido (definitivo)
   rating int not null default 400,             -- rating contra os desafiantes
   puzzle_rating int not null default 800,
-  online_rating int not null default 1000,     -- rating das partidas entre jogadores
+  online_rating int not null default 400,      -- rating das partidas entre jogadores
   online_wins int not null default 0,
   online_losses int not null default 0,
   online_draws int not null default 0,

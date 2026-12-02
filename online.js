@@ -86,7 +86,7 @@
     if (keep) { const el = document.getElementById(keep.id); if (el) { if (keep.v != null) el.value = keep.v; el.focus({ preventScroll: true }); try { el.setSelectionRange(keep.a, keep.b); } catch (_) {} } }
     const inp = root.querySelector('#ol-q'); if (inp && view.focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); view.focusSearch = false; }
   }
-  const offlineHtml = () => `<div class="ol-head"><h1>Online</h1></div><section class="feature-section ol-off"><img src="assets/cagnus/explicando.webp" alt="" width="160" height="160"><div><h2>Modo local</h2><p>Jogadores online, amigos, ranking e partidas online precisam do servidor de contas, e ele não respondeu aqui.</p><p>Na página de teste dentro do Claude isso é esperado: ela não pode acessar servidores externos. No site oficial (brenolins30-alt.github.io/deepchess) tudo funciona. Se você está nele, confira a internet e tente de novo.</p><button class="pri" data-ol="retry">Tentar de novo</button></div></section>`;
+  const offlineHtml = () => `<div class="ol-head"><h1>Online</h1></div><section class="feature-section ol-off"><img src="assets/cagnus/explicando.webp" alt="" width="160" height="160"><div><h2>Modo local</h2><p>Jogadores online, amigos, ranking e partidas online precisam do servidor de contas, e ele não respondeu aqui.</p><p>Na página de teste dentro do Claude isso é esperado: ela não pode acessar servidores externos. No site oficial (playdeepchess.com) tudo funciona. Se você está nele, confira a internet e tente de novo.</p><button class="pri" data-ol="retry">Tentar de novo</button></div></section>`;
 
   function statChips(p) {
     const games = (p.online_wins || 0) + (p.online_losses || 0) + (p.online_draws || 0);

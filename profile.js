@@ -120,7 +120,7 @@
       const r = await c.signUp(user, pass, nick);
       if (r.error) return again(r.error);
       if (migrate && old) await c.setChar(old.char);
-      if (r.reload) return location.reload();
+      if (r.reload) return c.reload();
       if (c.me && c.me.char) { hideGate(); refreshChip(); rerender(); try { window.XadrezFeature && XadrezFeature.go('home'); } catch (_) {} return; }
       return openCast();
     }
@@ -128,7 +128,7 @@
       busy(true);
       const r = await c.signIn(user, pass);
       if (r.error) return formLogin(r.error, user);
-      if (r.reload) return location.reload();
+      if (r.reload) return c.reload();
       if (!c.me.char) return openCast();
       hideGate(); refreshChip(); rerender();
     }

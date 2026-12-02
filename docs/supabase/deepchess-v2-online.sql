@@ -10,7 +10,7 @@ alter table public.games add column if not exists kind text not null default 'in
 create table if not exists public.match_queue (
   user_id uuid primary key references public.profiles(id) on delete cascade,
   clock_ms int,                               -- null = sem relógio
-  rating int not null default 1000,
+  rating int not null default 400,
   updated_at timestamptz not null default now()
 );
 alter table public.match_queue enable row level security;

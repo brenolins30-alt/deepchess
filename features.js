@@ -551,16 +551,26 @@
     const done = new Set(state.lessons.completedIds || []);
     const cats = [['all', 'Todas'], ['Abertura', 'Aberturas'], ['Defesa', 'Defesas']];
     const shown = LESSONS.filter(l => lessonFilter === 'all' || l.c === lessonFilter);
-    const cards = shown.map(l => {
+    // aulas sugeridas pelo rating (online, se tiver conta na nuvem; senão o dos desafiantes)
+    let myR = 400; try { const c = window.DCCloud; myR = c && c.on && c.me ? +c.me.online_rating : +P.rating; } catch (_) {}
+    const sugg = myR < 900 ? 'Iniciante' : myR < 1500 ? 'Intermediário' : 'Avançado';
+    const card = l => {
       const side = chosenSide(l);
       const marks = ['w', 'b'].map(s => `<span class="mark ${sideDone(l.id, s) ? 'on' : ''}" title="${sideDone(l.id, s) ? 'Concluída' : 'Ainda não'} de ${SIDE_NAME[s]}">${s === 'w' ? '♙' : '♟'}</span>`).join('');
-      return `<button class="lesson-card ${done.has(l.id) ? 'done' : ''}" data-fx="start-lesson" data-lesson-id="${esc(l.id)}"><span class="lesson-top"><span class="tag">${esc(l.c)} · ${esc(l.lv)}</span><span class="marks">${marks}</span></span><strong>${esc(l.t)}</strong><p>${esc(l.i)}</p><span class="lesson-go">Estudar de ${SIDE_NAME[side]} →</span></button>`;
+      return `<button class="lesson-card ${done.has(l.id) ? 'done' : ''}${l.lv === sugg ? ' sugg' : ''}" data-fx="start-lesson" data-lesson-id="${esc(l.id)}"><span class="lesson-top"><span class="tag">${esc(l.c)}${l.lv === sugg ? ' · ⭐ sugerida' : ''}</span><span class="marks">${marks}</span></span><strong>${esc(l.t)}</strong><p>${esc(l.i)}</p><span class="lesson-go">Estudar de ${SIDE_NAME[side]} →</span></button>`;
+    };
+    const LEVELS = [['Iniciante', 'Iniciante', 'Para quem está começando: aberturas clássicas e ideias simples.'], ['Intermediário', 'Intermediário', 'Sistemas mais ricos, com planos de meio-jogo.'], ['Avançado', 'Avançado', 'Linhas afiadas e teoria mais profunda.']];
+    const cards = LEVELS.map(([lv, title, sub]) => {
+      const list = shown.filter(l => l.lv === lv); if (!list.length) return '';
+      const nDone = list.filter(l => done.has(l.id)).length, is = lv === sugg;
+      return `<div class="lesson-level${is ? ' sugg' : ''}" id="nivel-${lv === 'Intermediário' ? 'intermediario' : lv === 'Avançado' ? 'avancado' : 'iniciante'}"><div class="section-heading"><h2>${title}${is ? ' <span class="sugg-badge">⭐ Sugerido para você</span>' : ''}</h2><span class="step-chip">${list.length} aulas · ${nDone} concluídas</span></div><p class="lesson-level-sub">${sub}</p><div class="lesson-grid">${list.map(card).join('')}</div></div>`;
     }).join('');
     return `<section class="feature-page lessons-page"><p class="eyebrow">Aulas interativas</p><h1>Aprenda jogando</h1><p>Escolha uma abertura ou defesa. Você joga os lances no tabuleiro; o professor responde e explica a ideia de cada um.</p>
       <div class="teacher-banner">${teacherAvatar()}<div><b>Professor Cagnus</b><small>Professor único · nível máximo. Aqui não há seletor de dificuldade: a linha é sempre a melhor teoria.</small></div></div>
       <div class="lesson-controls"><div class="chips-row" role="group" aria-label="Tipo de aula">${cats.map(([id, label]) => `<button class="chip-btn ${lessonFilter === id ? 'selected' : ''}" data-fx="lesson-filter" data-value="${id}" aria-pressed="${lessonFilter === id}">${label}</button>`).join('')}</div>
       <div class="chips-row" role="group" aria-label="Lado para estudar"><span class="ctl-label">Estudar de</span>${[['auto', 'Lado sugerido'], ['w', '♙ Brancas'], ['b', '♟ Pretas']].map(([id, label]) => `<button class="chip-btn ${lessonSideChoice === id ? 'selected' : ''}" data-fx="lesson-side" data-value="${id}" aria-pressed="${lessonSideChoice === id}">${label}</button>`).join('')}</div></div>
-      <div class="section-heading"><h2>Aberturas e defesas</h2><span class="step-chip">${shown.length} aulas · ${done.size} concluídas</span></div><div class="lesson-grid">${cards}</div>
+      <div class="sugg-banner">⭐ Com seu rating <b>${esc(myR)}</b>, as aulas sugeridas são as de nível <b>${sugg}</b>. Elas estão destacadas abaixo.</div>
+      ${cards}
       <p class="privacy-note">Seu progresso nas aulas fica salvo neste navegador. Cada aula pode ser estudada dos dois lados.</p></section>`;
   }
 
@@ -592,7 +602,7 @@
       <div class="teacher-dialogue">${lessonPoseImg()}<div class="teacher-bubble" role="status" aria-live="polite"><span class="teacher-caption">Professor Cagnus explica</span>${paragraphs || '<p>Vamos começar!</p>'}</div></div>
       <div class="lesson-progress" aria-label="Progresso da aula"><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}% da linha · você de ${SIDE_NAME[run.side]}</span></div></div>`;
     const body = `<div class="fx-body"><div class="instruction-box">${lessonInstruction(run)}</div>${fb}
-      <div class="row lesson-actions"><button data-fx="lesson-hint" ${run.done ? 'disabled' : ''}>💡 Dica</button><button data-fx="lesson-guide" aria-pressed="${run.guided}">${run.guided ? '👁 Lances visíveis' : '🙈 Sem ajuda'}</button><button data-fx="lesson-restart">↺ Recomeçar</button><button data-fx="lesson-other-side">⇄ Outro lado</button></div>
+      <div class="row lesson-actions"><button data-fx="lesson-hint" ${run.done ? 'disabled' : ''}>💡 Dica</button><button class="toggle-btn" data-fx="lesson-guide" role="switch" aria-checked="${run.guided}" aria-pressed="${run.guided}">👁 Mostrar lances <span class="sw ${run.guided ? 'on' : ''}" aria-hidden="true"><i></i></span><span class="sw-l">${run.guided ? 'ligado' : 'desligado'}</span></button><button data-fx="lesson-restart">↺ Recomeçar</button><button data-fx="lesson-other-side">⇄ Outro lado</button></div>
       <div class="lesson-line"><h3>Linha estudada</h3><div>${chips || '<span class="subtle">Os lances aparecem conforme você joga.</span>'}</div></div>
       <div class="lesson-plan"><h3>Plano da abertura</h3><p>${esc(lesson.i)}</p><ul>${plan}</ul></div></div>`;
     return `<section class="feature-page training lesson-run">${head}${body}</section>`;

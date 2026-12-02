@@ -35,7 +35,9 @@
   };
 
   // testes automatizados podem desligar a abertura (window.__dcNoIntro = true)
-  if (window.__dcNoIntro) { window.DeepChessVideoIntro = { skipped: true }; return; }
+  // depois de entrar na conta a página recarrega uma vez: nessa volta não repete a abertura
+  let skipOnce = false; try { skipOnce = sessionStorage.getItem('dc-skip-intro') === '1'; sessionStorage.removeItem('dc-skip-intro'); } catch (_) {}
+  if (window.__dcNoIntro || skipOnce) { window.DeepChessVideoIntro = { skipped: true }; return; }
   const logoIntro = () => { try { if (window.DeepChessIntro) return window.DeepChessIntro.play(); } catch {} return Promise.resolve(false); };
 
   root.classList.add('deepchess-video-active');
