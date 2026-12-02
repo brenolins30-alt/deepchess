@@ -193,6 +193,12 @@
     async move(gid, uci, fen, ply, wms, bms) { return must(await sb.rpc('play_move', { g: gid, uci, new_fen: fen, ply, w_ms: wms, b_ms: bms })); },
     async finish(gid, res, why) { return must(await sb.rpc('finish_game', { g: gid, res, why })); },
 
+    /* área online: quem está online e procurar partida */
+    async onlinePlayers() { return must(await sb.rpc('online_players')) || []; },
+    async findMatch(clockMin) { const r = must(await sb.rpc('find_match', { clock_min: clockMin || 0 })); return r && r.id ? r : null; },
+    async leaveQueue() { try { must(await sb.rpc('leave_queue')); } catch (_) {} },
+    heartbeat,
+
     /* tempo real */
     watchGame(gid, onRow, onMsg) {
       const ch = sb.channel('game-' + gid, { config: { broadcast: { self: false } } })
@@ -218,12 +224,19 @@
   function startSync() {
     stopSync();
     let n = 0;
+    heartbeat();
     syncTimer = setInterval(() => {
+      // a cada 40 s avisa que está online (aparece na área Online)
+      if (++n % 2 === 0 && document.visibilityState === 'visible') heartbeat();
       pushProgress(false);
-      // a cada minuto avisa que está online (bolinha verde para os amigos)
-      if (++n % 3 === 0 && me && document.visibilityState === 'visible') sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', me.id).then(() => {}, () => {});
     }, 20000);
   }
+  function heartbeat() {
+    if (!api.on || !me) return Promise.resolve();
+    return sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', me.id).select(PROFILE_COLS).maybeSingle()
+      .then(({ data }) => { if (data) { me = data; emit(); } }, () => {});
+  }
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') heartbeat(); });
   function stopSync() { clearInterval(syncTimer); syncTimer = 0; }
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pushProgress(false); });
   addEventListener('pagehide', () => pushProgress(false));

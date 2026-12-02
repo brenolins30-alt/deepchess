@@ -23,7 +23,9 @@
 
   let root = null;
   let view = { name: 'hub' };
-  const data = { fs: { friends: [], incoming: [], outgoing: [] }, games: [], people: {}, q: '', results: null, rankBy: 'online_rating', loaded: false, busy: false };
+  const data = { fs: { friends: [], incoming: [], outgoing: [] }, games: [], people: {}, online: [], q: '', results: null, rankBy: 'online_rating', loaded: false, busy: false };
+  // procurar partida (fila do servidor)
+  const search = { on: false, clock: 10, since: 0, timer: 0, tick: 0, busy: false };
   let game = null;          // partida aberta (jogando ou assistindo)
   let dialog = null;        // { kind:'challenge', friend } | { kind:'confirm', ... }
   let unwatchMine = null;
@@ -42,14 +44,15 @@
   async function refresh() {
     const c = C(); if (!c || !c.on || !c.me) return;
     try {
-      const [fs, waiting, live] = await Promise.all([c.friendships(), c.pending(), c.live()]);
+      const [fs, waiting, live, online] = await Promise.all([c.friendships(), c.pending(), c.live(), c.onlinePlayers().catch(() => data.online)]);
+      data.online = (online || []).filter(p => p && p.id); remember(data.online);
       data.fs = fs; remember([c.me, ...fs.friends, ...fs.incoming, ...fs.outgoing]);
       data.games = [...waiting, ...live];
       const missing = data.games.flatMap(g => [g.white, g.black, g.created_by, g.invited]).filter(id => id && !data.people[id]);
       if (missing.length) remember(await c.profilesById(missing));
       data.loaded = true;
     } catch (e) { console.warn('DeepChess online:', e); data.err = c.errText(e); }
-    badge();
+    badge(); header();
     if (onScreen() && view.name !== 'game') paint();
   }
   const myInvites = () => data.games.filter(g => g.status === 'waiting' && g.invited === meId());
@@ -73,14 +76,17 @@
     const c = C();
     let html;
     if (!c || !c.on) html = offlineHtml();
-    else if (!c.me) html = `<div class="ol-head"><h1>Amigos</h1><p>Entre na sua conta para ver seus amigos.</p></div>`;
+    else if (!c.me) html = `<div class="ol-head"><h1>Online</h1><p>Entre na sua conta para jogar online.</p></div>`;
     else if (view.name === 'game' && game) return paintGame(true);
     else if (view.name === 'profile') html = profileHtml();
     else html = hubHtml();
+    // repintar sem atrapalhar quem está digitando
+    const ae = document.activeElement, keep = ae && root.contains(ae) && ae.id ? { id: ae.id, v: ae.value, a: ae.selectionStart, b: ae.selectionEnd } : null;
     root.innerHTML = html + dialogHtml();
+    if (keep) { const el = document.getElementById(keep.id); if (el) { if (keep.v != null) el.value = keep.v; el.focus({ preventScroll: true }); try { el.setSelectionRange(keep.a, keep.b); } catch (_) {} } }
     const inp = root.querySelector('#ol-q'); if (inp && view.focusSearch) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); view.focusSearch = false; }
   }
-  const offlineHtml = () => `<div class="ol-head"><h1>Amigos</h1></div><section class="feature-section ol-off"><img src="assets/cagnus/explicando.webp" alt="" width="160" height="160"><div><h2>Modo local</h2><p>Amigos, ranking e partidas online precisam do servidor de contas, e ele não respondeu aqui.</p><p>Na versão de teste dentro do Claude isso é esperado: ela não pode acessar servidores externos. No site publicado (Manus) tudo funciona. Se você está no site publicado, confira a internet e tente de novo.</p><button class="pri" data-ol="retry">Tentar de novo</button></div></section>`;
+  const offlineHtml = () => `<div class="ol-head"><h1>Online</h1></div><section class="feature-section ol-off"><img src="assets/cagnus/explicando.webp" alt="" width="160" height="160"><div><h2>Modo local</h2><p>Jogadores online, amigos, ranking e partidas online precisam do servidor de contas, e ele não respondeu aqui.</p><p>Na página de teste dentro do Claude isso é esperado: ela não pode acessar servidores externos. No site oficial (brenolins30-alt.github.io/deepchess) tudo funciona. Se você está nele, confira a internet e tente de novo.</p><button class="pri" data-ol="retry">Tentar de novo</button></div></section>`;
 
   function statChips(p) {
     const games = (p.online_wins || 0) + (p.online_losses || 0) + (p.online_draws || 0);
@@ -105,8 +111,9 @@
       ...fs.incoming.map(p => personRow(p, `<button class="pri" data-ol="accept-friend" data-f="${p.fid}">Aceitar</button><button data-ol="remove-friend" data-f="${p.fid}">Recusar</button>`, '<span class="ol-tag">Pedido de amizade</span>')),
       ...sent.map(g => { const p = who(g.invited); return `<div class="ol-row">${face(p, 'nervosismo')}<span class="ol-txt">Aguardando <b>${esc(p ? p.nick : '?')}</b> aceitar o desafio…</span><span class="ol-act"><button data-ol="decline-game" data-g="${g.id}">Cancelar</button></span></div>`; })
     ].join('');
-    return `<div class="ol-head"><p class="eyebrow">Seu clube</p><h1>Amigos</h1><p>Adicione amigos, desafie, assista às partidas ao vivo e veja quem está no topo.</p></div>
+    return `<div class="ol-head"><p class="eyebrow">Arena DeepChess</p><h1>Online</h1><p>Procure uma partida, desafie quem estiver online, jogue com os amigos e assista às partidas ao vivo.</p></div>
       ${mine ? `<button class="ol-resume" data-ol="open-game" data-g="${mine.id}">♟ Você tem uma partida em andamento: ${gameLine(mine)} <span>Voltar à partida ▶</span></button>` : ''}
+      <div class="ol-top">${matchHtml()}${onlineHtml(playingIds)}</div>
       <div class="ol-grid">
         <section class="feature-section ol-me"><div class="ol-me-top"><img src="${cast() ? cast().avatarUrl(me.char) : ''}" alt="" width="96" height="96"><div><h2>${esc(me.nick)}</h2><small>@${esc(me.username)} · ${esc(charName(me))}</small><button class="feature-link" data-ol="profile" data-u="${esc(me.username)}">Ver meu perfil</button></div></div>${statChips(me)}</section>
         ${notices ? `<section class="feature-section ol-notices"><div class="section-heading"><h2>Convites</h2></div>${notices}</section>` : ''}
@@ -121,6 +128,53 @@
         </section>
       </div>`;
   }
+  function matchHtml() {
+    const others = data.online.filter(p => p.id !== meId());
+    const searching = others.filter(p => p.searching).length;
+    if (search.on) {
+      const secs = Math.floor((Date.now() - search.since) / 1000), lonely = secs >= 15;
+      return `<section class="feature-section ol-match on" aria-live="polite"><div class="ol-radar" aria-hidden="true"><i></i><i></i>${face(C().me, 'nervosismo')}</div>
+        <h2>Procurando adversário…</h2><p class="mu"><span class="ol-timer">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span> · ${search.clock ? search.clock + ' min' : 'sem relógio'}${searching ? ` · ${searching} ${searching > 1 ? 'pessoas procurando' : 'pessoa procurando'}` : ''}</p>
+        ${lonely ? `<div class="subtle-box ol-lonely">${others.length ? 'Ninguém procurando partida com esse tempo agora. Enquanto isso, desafie alguém que está online aqui do lado!' : 'Só você está online agora. Chame os amigos pelo link do site!'}</div>` : ''}
+        <button data-ol="match-cancel">Cancelar busca</button></section>`;
+    }
+    return `<section class="feature-section ol-match"><h2>⚔ Procurar partida</h2><p class="mu">O DeepChess encontra alguém que também está procurando, com rating parecido.${searching ? ` <b>${searching} ${searching > 1 ? 'pessoas procurando' : 'pessoa procurando'} agora.</b>` : ''}</p>
+      <div class="lbl">Tempo de cada jogador</div><div class="ol-choice">${CLOCKS.map(([m, l]) => `<button class="${search.clock === m ? 'on' : ''}" aria-pressed="${search.clock === m}" data-ol="match-clock" data-k="${m}">${l}</button>`).join('')}</div>
+      <button class="pri big ol-go" data-ol="match-go">Procurar partida</button></section>`;
+  }
+  function onlineHtml(playingIds) {
+    const others = data.online.filter(p => p.id !== meId());
+    const rows = others.map(p => {
+      const busy = p.playing || playingIds.has(p.id), friendGame = relation(p) === 'friend' && liveGames().find(g => g.white === p.id || g.black === p.id);
+      const tag = busy ? '<span class="ol-state play">em partida</span>' : p.searching ? '<span class="ol-state seek">procurando</span>' : '<span class="ol-state free">livre</span>';
+      const act = friendGame ? `<button data-ol="open-game" data-g="${friendGame.id}">Assistir</button>` : busy ? '' : `<button class="pri" data-ol="challenge" data-u="${p.id}">Desafiar</button>`;
+      return personRow(p, act, '').replace('<span class="ol-act">', `<span class="ol-val">${esc(p.online_rating)}</span>${tag}<span class="ol-act">`);
+    }).join('');
+    return `<section class="feature-section ol-online"><div class="section-heading"><h2>Jogadores online <span class="ol-count">${others.length}</span></h2><button class="feature-link" data-ol="reload">Atualizar</button></div>
+      ${rows || '<div class="subtle-box">Ninguém online agora além de você. Mande o link do DeepChess para os amigos!</div>'}</section>`;
+  }
+  async function startSearch() {
+    const c = C(); if (search.on || !c || !c.me) return;
+    if (game && game.color && game.row.status === 'active') { toast('Termine a partida atual antes de procurar outra.'); return; }
+    search.on = true; search.since = Date.now(); click('special');
+    const poll = async () => {
+      if (!search.on || search.busy) return; search.busy = true;
+      try { const g = await c.findMatch(search.clock); if (g && search.on) { stopSearch(true); toast('Partida encontrada!'); click('special'); await openGame(g.id); } }
+      catch (e) { stopSearch(); toast(c.errText(e)); }
+      finally { search.busy = false; }
+    };
+    poll(); search.timer = setInterval(poll, 3000);
+    search.tick = setInterval(() => { if (!search.on) return; const t = root && root.querySelector('.ol-timer'); if (t) { const s2 = Math.floor((Date.now() - search.since) / 1000); t.textContent = Math.floor(s2 / 60) + ':' + String(s2 % 60).padStart(2, '0'); if (s2 === 15 && onScreen() && view.name === 'hub') paint(); } }, 1000);
+    if (onScreen() && view.name === 'hub') paint();
+  }
+  function stopSearch(found) {
+    if (!search.on) return;
+    search.on = false; clearInterval(search.timer); clearInterval(search.tick);
+    if (!found) { const c = C(); if (c) c.leaveQueue(); }
+    if (onScreen() && view.name === 'hub') paint();
+  }
+  addEventListener('pagehide', () => { if (search.on) stopSearch(); });
+
   function relation(p) {
     if (!p) return 'none';
     if (p.id === meId()) return 'me';
@@ -343,7 +397,7 @@
         if (!silent) { react(g.color, [s === 1 ? 'vitoria' : s === 0 ? 'derrota' : 'empate'], true); setTimeout(() => react(other, [s === 0 ? 'vitoria' : s === 1 ? 'derrota' : 'empate'], true), 500); }
         const before = C().me ? C().me.online_rating : null;
         // busca o rating novo dos dois
-        C().profilesById([r.white, r.black]).then(ps => { remember(ps); const m = ps.find(p => p.id === meId()); if (m && before != null) { g.delta = m.online_rating - before; } paintGame(); recordGame(s, before, m ? m.online_rating : before); }).catch(() => recordGame(s, before, before));
+        C().profilesById([r.white, r.black]).then(ps => { remember(ps); header(); const m = ps.find(p => p.id === meId()); if (m && before != null) { g.delta = m.online_rating - before; } paintGame(); recordGame(s, before, m ? m.online_rating : before); }).catch(() => recordGame(s, before, before));
       }
       FX().refreshMusic();
     }
@@ -458,6 +512,10 @@
         case 'retry': location.reload(); return;
         case 'hub': view = { name: 'hub' }; paint(); return refresh();
         case 'rank': data.rankBy = b.dataset.k; return paint();
+        case 'match-clock': search.clock = +b.dataset.k; return paint();
+        case 'match-go': return startSearch();
+        case 'match-cancel': return stopSearch();
+        case 'reload': b.disabled = true; return refresh();
         case 'profile': return openProfile(b.dataset.u);
         case 'add-friend': b.disabled = true; await c.requestFriend(b.dataset.u); toast('Pedido de amizade enviado!'); await refresh(); return view.name === 'profile' ? paint() : null;
         case 'accept-friend': b.disabled = true; await c.acceptFriend(+b.dataset.f); toast('Agora vocês são amigos!'); await refresh(); return paint();
@@ -471,10 +529,10 @@
         case 'close': dialog = null; return repaintDialog();
         case 'send-challenge': {
           const d = dialog; d.sending = true; repaintDialog();
-          try { await c.invite(d.friend.id, d.color, d.clock); dialog = null; toast('Desafio enviado para ' + d.friend.nick + '!'); await refresh(); return paint(); }
+          try { stopSearch(); await c.invite(d.friend.id, d.color, d.clock); dialog = null; toast('Desafio enviado para ' + d.friend.nick + '!'); await refresh(); return paint(); }
           catch (e) { d.sending = false; d.err = c.errText(e); return repaintDialog(); }
         }
-        case 'accept-game': b.disabled = true; { const r = await c.acceptInvite(b.dataset.g); hideNotice(); return openGame(r.id || b.dataset.g); }
+        case 'accept-game': b.disabled = true; stopSearch(); { const r = await c.acceptInvite(b.dataset.g); hideNotice(); return openGame(r.id || b.dataset.g); }
         case 'decline-game': b.disabled = true; await c.declineInvite(b.dataset.g); hideNotice(); await refresh(); return paint();
         case 'open-game': return openGame(b.dataset.g);
         case 'watch': { const g = liveGames().find(x => x.white === b.dataset.u || x.black === b.dataset.u); if (g) return openGame(g.id); return; }
@@ -602,7 +660,9 @@
           notice(`${face(p, 'travessura')}<div><b>${esc(p ? p.nick : 'Um amigo')}</b> te desafiou! <small>${row.clock_ms ? row.clock_ms / 60000 + ' min' : 'Sem relógio'}</small><div class="row"><button class="pri" data-ol="accept-game" data-g="${row.id}">Aceitar</button><button data-ol="decline-game" data-g="${row.id}">Recusar</button></div></div>`);
         }
       }
-      if (row.created_by === meId() && row.status === 'active' && (!game || game.id !== row.id) && row.moves && !row.moves.length) {
+      if (row.kind === 'match' && row.status === 'active' && (!game || game.id !== row.id) && row.moves && !row.moves.length && [row.white, row.black].includes(meId())) {
+        stopSearch(true); toast('Partida encontrada!'); click('special'); openGame(row.id);
+      } else if (row.created_by === meId() && row.status === 'active' && (!game || game.id !== row.id) && row.moves && !row.moves.length) {
         const p = who(row.invited); toast((p ? p.nick : 'Seu amigo') + ' aceitou o desafio!'); click('special');
         if (!game || game.row.status === 'finished') openGame(row.id);
       }
@@ -627,14 +687,28 @@
   }
   let lastUser = null;
   function onCloud() {
+    header();
     const id = meId();
     if (id === lastUser) return; lastUser = id;
     data.fs = { friends: [], incoming: [], outgoing: [] }; data.games = []; data.results = null;
-    if (!id) { closeGame(); if (unwatchMine) { unwatchMine(); unwatchMine = null; } badge(); return; }
+    if (!id) { stopSearch(); closeGame(); if (unwatchMine) { unwatchMine(); unwatchMine = null; } badge(); return; }
     startWatching();
   }
-  setInterval(() => { if (meId() && (onScreen() || document.visibilityState === 'visible')) refresh(); }, onScreenInterval());
-  function onScreenInterval() { return 20000; }
+  let ticks = 0;
+  setInterval(() => { ticks++; if (!meId() || document.visibilityState !== 'visible') return; if ((onScreen() && view.name === 'hub') || ticks % 3 === 0) refresh(); }, 8000);
+
+  /* ------------------------------------------------------------------ cabeçalho: rating online em destaque */
+  function header() {
+    const el = document.getElementById('rt'); if (!el) return;
+    const c = C(), me = c && c.on && c.me ? (who(c.me.id) || c.me) : null;
+    const P0 = (typeof P !== 'undefined' && P) || { rating: 400 };
+    let pz = 800; try { pz = Math.round(FX().state.puzzles.rating) || 800; } catch (_) {}
+    const html = me
+      ? `<span class="rt-l">Rating online: </span><small class="rt-m">online</small><b>${esc(me.online_rating)}</b><br><small class="rt-g">Desafiantes ${esc(P0.rating)} · Desafios ${esc(pz)}</small>`
+      : `<span class="rt-l">Rating desafiantes: </span><small class="rt-m">rating</small><b>${esc(P0.rating)}</b><br><small class="rt-g">Desafios ${esc(pz)}</small>`;
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.title = me ? `Rating online ${me.online_rating} · contra desafiantes ${P0.rating} · desafios ${pz}` : '';
+  }
 
   window.DCOnline = {
     mount(el) {
@@ -644,6 +718,7 @@
       if (C() && C().on && C().me) refresh();
     },
     playing: () => !!(game && game.color && game.row.status === 'active'),
+    header,
     openGame, openProfile: u => { FX().go('friends'); return openProfile(u); },
     get game() { return game; }
   };

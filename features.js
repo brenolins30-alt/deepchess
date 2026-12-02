@@ -99,12 +99,12 @@
     ['batalha-chopin-preludio-op28-n4', 'Prelude Op. 28 No. 4', 'Kashido · Chopin']];
   const shuffled = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const music = { ctx: 'menu', touched: false, started: false,
-    menu: { el: null, i: 0, list: TRACKS, fails: 0 },
+    menu: { el: null, i: 0, list: TRACKS, fails: 0, order: [], pos: 0 },
     battle: { el: null, i: 0, list: BATTLE, fails: 0, order: [], pos: 0 } };
   const cur = () => music[music.ctx];
   const musicVolume = () => { const p = state.preferences; return p.muteAll || !p.music ? 0 : Math.pow(Math.max(0, Math.min(100, +p.musicVol || 0)) / 100, 1.5); };
   function nextIndex(pl) {
-    if (pl !== music.battle) return (pl.i + 1) % pl.list.length;
+    // menu e batalha: ordem aleatória, sem repetir até tocar todas
     if (++pl.pos >= pl.order.length) { let o = shuffled(pl.list.length); if (o[0] === pl.i && o.length > 1) o.push(o.shift()); pl.order = o; pl.pos = 0; }
     return pl.order[pl.pos];
   }
@@ -160,7 +160,7 @@
     if (document.documentElement.classList.contains('deepchess-video-active')) return; // o vídeo de abertura tem a própria música
     if (musicVolume() <= 0) return;
     const pl = cur();
-    if (!pl.el || !pl.el.dataset.loaded) { playIn(pl, pl.i); return; }
+    if (!pl.el || !pl.el.dataset.loaded) { playIn(pl, pl === music.menu && !introOn() ? randomMenu() : pl.i); return; }
     if (pl.el.paused) pl.el.play().catch(() => {});
   }
   // som dos botões: "especial" na escolha de personagem, clique comum nos demais
@@ -180,7 +180,18 @@
   // a música do menu já começa durante a abertura
   const introOn = () => /deepchess-intro-(active|pending)/.test(document.documentElement.className);
   const videoOn = () => document.documentElement.classList.contains('deepchess-video-active');
-  const firstMusic = () => { if (videoOn()) return setTimeout(firstMusic, 200);  if (battleNow()) music.ctx = 'battle'; if (musicVolume() > 0) playIn(cur(), music.ctx === 'battle' ? (music.battle.order = shuffled(BATTLE.length))[0] : 0); };
+  // menu: na abertura da logo toca The Box (como sempre); quando o jogo começa de fato, as faixas do menu vão em ordem aleatória
+  const randomMenu = () => { const pl = music.menu; pl.order = shuffled(TRACKS.length); pl.pos = 0; return pl.order[0]; };
+  let introTrack = false;
+  const firstMusic = () => { if (videoOn()) return setTimeout(firstMusic, 200); if (battleNow()) music.ctx = 'battle';
+    if (musicVolume() > 0) { if (music.ctx === 'battle') playIn(cur(), (music.battle.order = shuffled(BATTLE.length))[0]); else { introTrack = introOn(); playIn(cur(), introTrack ? 0 : randomMenu()); } } };
+  new MutationObserver(() => {
+    if (!introTrack || introOn() || videoOn()) return;
+    introTrack = false;
+    const k = randomMenu();
+    // se o sorteio cair na mesma faixa que já está tocando, ela continua sem recomeçar
+    if (music.ctx === 'menu' && musicVolume() > 0 && k !== music.menu.i) playIn(music.menu, k);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   setTimeout(firstMusic, 0);
   function renderNowPlaying() {
     const box = byId('fx-music'); if (!box) return;
@@ -231,9 +242,9 @@
     ['play', 'Encontre um desafiante', 'Batalhar'],
     ['review', 'Revisão', 'Revisão'],
     ['analyze', 'Analisar posição', 'Analisar'],
-    ['friends', 'Amigos', 'Amigos']
+    ['friends', 'Online', 'Online']
   ];
-  const ROUTES = { home: 'inicio', lessons: 'aulas', challenges: 'desafios', play: 'jogar', review: 'revisao', analyze: 'analise', settings: 'config', friends: 'amigos' };
+  const ROUTES = { home: 'inicio', lessons: 'aulas', challenges: 'desafios', play: 'jogar', review: 'revisao', analyze: 'analise', settings: 'config', friends: 'online' };
 
   function buildChrome() {
     const nav = byId('appnav');
@@ -1031,6 +1042,7 @@
     if (screen === 'puzzle') highlightPuzzleHint();
     if (isTraining()) decorateTraining();
     if (screen === 'core' && curMode() === 'r') refreshRecent();
+    try { window.DCOnline && window.DCOnline.header(); } catch (_) {}
     return result;
   };
   const originalPlay = play;
@@ -1076,7 +1088,7 @@
     updateNav();
   }
   let navigating = false;
-  const routeTarget = hash => Object.keys(ROUTES).find(k => '#' + ROUTES[k] === hash);
+  const routeTarget = hash => hash === '#amigos' ? 'friends' : Object.keys(ROUTES).find(k => '#' + ROUTES[k] === hash);
   function go(target, opts = {}) {
     const push = opts.push !== false;
     navigating = true;

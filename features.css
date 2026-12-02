@@ -1108,3 +1108,34 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 
 /* 6 itens no menu: em telas médias usa os nomes curtos */
 @media(min-width:760px) and (max-width:960px){#appnav .lbl-long{display:none}#appnav .lbl-short{display:inline}}
+
+/* área Online: procurar partida + jogadores online */
+.ol-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin:0 0 14px;align-items:start}
+@media(max-width:900px){.ol-top{grid-template-columns:minmax(0,1fr)}}
+.ol-match{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ol-match h2{font-size:22px}
+.ol-match p{margin:0}
+.ol-match .ol-go{width:100%;max-width:340px;min-height:54px;font-size:18px;margin-top:6px}
+.ol-radar{position:relative;width:110px;height:110px;display:grid;place-items:center;margin:4px 0}
+.ol-radar .ol-face{width:72px;height:72px;border-radius:50%;position:relative;z-index:1}
+.ol-radar i{position:absolute;inset:0;border-radius:50%;border:3px solid #ffe066;animation:olradar 1.8s ease-out infinite;opacity:0}
+.ol-radar i+i{animation-delay:.9s}
+@keyframes olradar{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ol-radar i{animation:none;opacity:.5}}
+.ol-timer{font:800 18px/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ol-lonely{text-align:left;margin:4px 0}
+.ol-count{display:inline-block;min-width:26px;padding:2px 8px;border-radius:999px;background:#3ddc6b;color:#0a2a12;font:800 14px/1.2 Nunito,system-ui,sans-serif;vertical-align:middle;margin-left:4px}
+.ol-online{max-height:520px;overflow:auto}
+.ol-online .ol-val{order:0;min-width:2.6em}
+.ol-state{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.ol-state.free{background:rgba(61,220,107,.2);color:#3ddc6b}
+.ol-state.play{background:rgba(224,36,94,.2);color:#ff7aa2}
+.ol-state.seek{background:rgba(255,224,102,.22);color:#ffe066}
+
+/* análise: professores ainda não vencidos */
+.pl.lk{opacity:.55;filter:grayscale(.7);cursor:not-allowed}
+.pl.lk:hover{transform:none}
+
+/* rodapé */
+.dc-credit{text-align:center;margin:28px 0 8px;font-size:13px;opacity:.75;letter-spacing:.04em}
+@media(max-width:759px){.dc-credit{margin-bottom:84px}}

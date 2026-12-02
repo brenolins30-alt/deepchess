@@ -10,7 +10,10 @@ modo local, como antes. Em Configurações → Dados há exportar/importar backu
 
 CONTAS NA NUVEM (SUPABASE)
 - Projeto: https://cbtbygiuhefwfmamaglk.supabase.co (URL e chave pública em cloud.js).
-- Banco: supabase/deepchess-schema.sql (rodar uma vez no SQL Editor; pode rodar de novo).
+- Banco: supabase/deepchess-schema.sql e depois supabase/deepchess-v2-online.sql (área
+  Online: fila de "procurar partida" e lista de jogadores online). Os dois podem rodar de novo.
+- Site oficial: https://brenolins30-alt.github.io/deepchess/ (GitHub Pages, repositório
+  brenolins30-alt/deepchess; a raiz do repositório é o conteúdo da pasta public).
 - Em Authentication → Email, "Confirm email" precisa ficar DESLIGADO (login é só usuário
   e senha; por baixo, cada conta usa o e-mail interno <usuario>@users.deepchess.app).
 - Quem já tinha perfil só no aparelho vê "Leve seu perfil para a nuvem": cria uma senha
@@ -47,7 +50,9 @@ O QUE TEM CADA ARQUIVO (pasta public)
                  aparelho (localStorage "xr_profile", senha só como hash SHA-256 com sal).
   cloud.js       Conexão com o Supabase: contas, sincronização do progresso, amizades,
                  partidas e tempo real (window.DCCloud). vendor/supabase.js = supabase-js.
-  online.js      Tela "Amigos": seu cartão, convites, ranking entre amigos (online,
+  online.js      Tela "Online": procurar partida (junta quem está procurando com o mesmo tempo
+                 e rating parecido; sem ninguém, sugere desafiar quem está online), lista de
+                 jogadores online (livre / em partida / procurando), seu cartão, convites, ranking entre amigos (online,
                  desafiantes, desafios), busca por usuário, perfil de cada jogador, partida
                  online ao vivo (relógio opcional, desistir, empate, revanche, revisão),
                  espectadores, conversa e figurinhas. No online os personagens não falam
@@ -62,10 +67,10 @@ O QUE TEM CADA ARQUIVO (pasta public)
                  arquivos .json.gz por faixa de rating + manifest.json. São carregados
                  por partes, só quando você abre Desafios.
   pieces/        22 kits de peças em WebP (pieces/<kit>/wK.webp …). Padrão: clube-classico.
-  music/         8 faixas de menu + 3 de batalha (batalha-*.mp3, tocam em ordem aleatória
+  music/         8 faixas de menu (na abertura da logo toca The Box; depois que o jogo começa,
+                 as de menu vão em ordem aleatória) + 3 de batalha (batalha-*.mp3, tocam em ordem aleatória
                  durante as partidas contra desafiantes; ao terminar, volta a do menu).
-                 Menu: The Box (Renser) abre o jogo no primeiro toque na página
-                 e as outras seguem em sequência. Volume, troca de faixa e "Silenciar tudo"
+                 Volume, troca de faixa e "Silenciar tudo"
                  ficam em Configurações → Som e música.
   sounds/        Sons dos lances (3 opções: Madeira, Madeira forte, Digital). A escolha fica em
                  Configurações → Jogo → "Som das peças". Para trocar um som, substitua o .wav
@@ -95,6 +100,10 @@ COMO O SITE FUNCIONA (resumo técnico)
   desafiante libera o próximo. Estrelas por vitória: 3 sem dica e sem voltar lance,
   2 se voltou lance, 1 se usou dica (fica guardada a melhor). Progresso em
   localStorage "xr_bots" (entra no backup).
+- Cabeçalho: o rating principal é o ONLINE (partidas entre jogadores); embaixo aparecem o dos
+  desafiantes e o dos desafios. Sem conta na nuvem, mostra o dos desafiantes.
+- Analisar posição: cada professor só fica disponível depois de vencido em "Encontre um
+  desafiante" (a Dona Neide já começa liberada).
 - Níveis dos desafiantes limitam profundidade/tempo e sorteiam
   lances entre as melhores linhas; o nível máximo é Stockfish pleno.
 - Revisão: o motor avalia todas as posições; lances suspeitos são verificados mais a
