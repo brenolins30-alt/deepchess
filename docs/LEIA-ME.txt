@@ -1,0 +1,123 @@
+DEEPCHESS (DeepChess) — arquivos do site
+============================
+
+Site estático + contas na nuvem (Supabase). O jogo roda no navegador; as contas,
+amizades, ranking e partidas online usam o projeto Supabase configurado em cloud.js.
+Rating, histórico, aulas, desafios e preferências ficam no navegador (localStorage) e
+são copiados para a conta na nuvem a cada ~20 s, ao sair da página e ao sair da conta.
+Sem acesso ao servidor (ex.: versão de teste dentro do Claude), o site funciona no
+modo local, como antes. Em Configurações → Dados há exportar/importar backup.
+
+CONTAS NA NUVEM (SUPABASE)
+- Projeto: https://cbtbygiuhefwfmamaglk.supabase.co (URL e chave pública em cloud.js).
+- Banco: supabase/deepchess-schema.sql (rodar uma vez no SQL Editor; pode rodar de novo).
+- Em Authentication → Email, "Confirm email" precisa ficar DESLIGADO (login é só usuário
+  e senha; por baixo, cada conta usa o e-mail interno <usuario>@users.deepchess.app).
+- Quem já tinha perfil só no aparelho vê "Leve seu perfil para a nuvem": cria uma senha
+  e o perfil, o personagem e o progresso vão para a conta.
+- Entrar em outro aparelho traz o progresso da conta (a página recarrega uma vez).
+
+COMO TESTAR NO SEU COMPUTADOR
+1. Abra um terminal dentro da pasta "public".
+2. Execute:  python3 -m http.server 8000
+3. Acesse:   http://localhost:8000
+Use sempre um servidor local (não abra o HTML com duplo clique): os desafios e o
+Stockfish são carregados por requisições do navegador.
+
+COMO PUBLICAR
+Envie o conteúdo da pasta "public" inteiro (inclusive as subpastas puzzles, pieces e
+vendor) para a hospedagem estática. Na Manus, publique o projeto como está: o arquivo
+manus-routes.json mantém a rota "/". Todos os caminhos do site são relativos, então
+ele também funciona em subpasta (ex.: https://usuario.github.io/xadrez/).
+
+O QUE TEM CADA ARQUIVO (pasta public)
+  index.html     Núcleo do app: tabuleiro, jogar contra o professor, análise, revisão da
+                 partida, importação de PGN/FEN/print, relógios, avatares e falas.
+  features.js    Início, navegação, Aulas, Desafios, Configurações, histórico, backup.
+  features.css   Visual das telas novas, tema claro/escuro, menu inferior no celular,
+                 paletas do tabuleiro e conjuntos de peças.
+  theme-snes.css Tema visual 16 bits (janelas de RPG, céu, fonte pixelada). Para voltar ao
+                 visual antigo, apague o <link> de theme-snes.css no index.html.
+  fonts/         Fontes do tema (OFL), servidas junto do site.
+  tutorial.js    Tutorial de boas-vindas com o Cagnus (primeira visita). Textos e poses ficam
+                 em STEPS; para rever: Configurações → "Rever tutorial do Cagnus".
+  assets/cagnus/ 12 poses do Cagnus usadas no tutorial e nas aulas.
+  profile.js     Cadastro/login (nick, usuário, senha) e escolha de personagem com o Cagnus.
+                 Com o servidor no ar, a conta é da nuvem; sem ele, o perfil fica neste
+                 aparelho (localStorage "xr_profile", senha só como hash SHA-256 com sal).
+  cloud.js       Conexão com o Supabase: contas, sincronização do progresso, amizades,
+                 partidas e tempo real (window.DCCloud). vendor/supabase.js = supabase-js.
+  online.js      Tela "Amigos": seu cartão, convites, ranking entre amigos (online,
+                 desafiantes, desafios), busca por usuário, perfil de cada jogador, partida
+                 online ao vivo (relógio opcional, desistir, empate, revanche, revisão),
+                 espectadores, conversa e figurinhas. No online os personagens não falam
+                 sozinhos: o que o jogador escreve aparece no balão do personagem, e as 12
+                 expressões viram figurinhas. Conversa e figurinhas não ficam guardadas.
+  assets/cast/   13 personagens do jogador: avatar/ (retratos) e sheet/ (12 expressões
+                 em cartela 4×3). Falas e reações ficam dentro do profile.js.
+  lessons.js     35 aulas de aberturas e defesas (linha em PGN + explicações). Para
+                 incluir uma aula nova, copie uma linha "L(...)" e troque os dados;
+                 o site valida o PGN ao abrir a aula.
+  puzzles/       600.000 problemas táticos (base aberta da Lichess, CC0), divididos em
+                 arquivos .json.gz por faixa de rating + manifest.json. São carregados
+                 por partes, só quando você abre Desafios.
+  pieces/        22 kits de peças em WebP (pieces/<kit>/wK.webp …). Padrão: clube-classico.
+  music/         8 faixas de menu + 3 de batalha (batalha-*.mp3, tocam em ordem aleatória
+                 durante as partidas contra desafiantes; ao terminar, volta a do menu).
+                 Menu: The Box (Renser) abre o jogo no primeiro toque na página
+                 e as outras seguem em sequência. Volume, troca de faixa e "Silenciar tudo"
+                 ficam em Configurações → Som e música.
+  sounds/        Sons dos lances (3 opções: Madeira, Madeira forte, Digital). A escolha fica em
+                 Configurações → Jogo → "Som das peças". Para trocar um som, substitua o .wav
+                 com o mesmo nome (de preferência curto, até ~1 s).
+  vendor/        chess.js (regras) e Stockfish 11 (motor, versão JavaScript). Ficam
+                 junto do site para funcionar sem depender de CDN; se falharem, o site
+                 tenta o CDN automaticamente.
+  assets/bots/    Arte dos professores: retro/ (retratos da tela de escolha) e chibi/<nome>/
+                 (12 expressões usadas durante a partida). A regra evento → expressão de cada
+                 professor está em BOT_REACT, no index.html (veio do catálogo do kit).
+  deepchess-video-intro.js + abertura/  Tela de título ("Pressione para iniciar") → vídeo das
+                 cenas (com música; "Desligar som" e "Pular") → abertura da logo, que termina
+                 em "Pressione para prosseguir" → site. Também define os sons dos botões:
+                 sounds/botao-especial.mp3 (iniciar, prosseguir, escolha de personagem) e
+                 sounds/botao.mp3 (demais menus). Respeitam Silenciar tudo e o volume dos efeitos.
+  deepchess-intro.js  Abertura animada da logo com vinheta sonora (toca sempre ao abrir o site;
+                 sem som se "Silenciar tudo" estiver ligado; se o navegador bloquear o áudio
+                 antes do primeiro toque, mostra "Toque para começar"; "Desligar som" silencia; "Pular" ou Esc
+                 fecham; respeita movimento reduzido). Tutorial e perfil esperam ela acabar.
+  deepchess-logo.png, deepchess-icone.png, favicon.ico   Logo e ícones.
+  manus-routes.json    Marca e configuração da hospedagem.
+
+COMO O SITE FUNCIONA (resumo técnico)
+- Stockfish só é carregado quando você entra em Jogar, Revisão ou Analisar (o início,
+  aulas e desafios abrem leves). Ele roda em um Web Worker, então a tela não trava.
+- Desafiantes (400 → Cagnus Marlsen): começa só a Dona Neide liberada; vencer um
+  desafiante libera o próximo. Estrelas por vitória: 3 sem dica e sem voltar lance,
+  2 se voltou lance, 1 se usou dica (fica guardada a melhor). Progresso em
+  localStorage "xr_bots" (entra no backup).
+- Níveis dos desafiantes limitam profundidade/tempo e sorteiam
+  lances entre as melhores linhas; o nível máximo é Stockfish pleno.
+- Revisão: o motor avalia todas as posições; lances suspeitos são verificados mais a
+  fundo. Precisão, classificação (Brilhante … Capivarada) e rating estimado são uma
+  APROXIMAÇÃO independente: o algoritmo do Chess.com é proprietário e os números
+  não serão idênticos. A fórmula de precisão foi calibrada com uma partida real de
+  referência (chess.com 80,3 / 61,6; o site dá cerca de 79 / 63). Para ajustar, mude
+  ACC_K em public/index.html (maior = notas mais baixas). Qualidade "Padrão" leva
+  cerca de 1 minuto numa partida de 40 lances; "Rápida" ~20 s; "Profunda" alguns minutos.
+- Desafios: o 1º lance do problema é do adversário (como na base da Lichess) e o
+  site o joga sozinho. Dica, ver solução ou errar impedem ganho de rating naquele
+  problema; cada problema só altera o rating uma vez.
+- Print de tabuleiro: a leitura automática da imagem só existe quando o site roda
+  DENTRO do Claude (versão em artefato). Em outras hospedagens, o botão "Print"
+  abre a imagem ao lado do tabuleiro, para você montar a posição olhando para ela.
+  A imagem fica só no seu aparelho; nada é enviado.
+- Retrato do professor nas aulas: usa a foto hospedada na Manus (/manus-storage/...);
+  se ela não existir (ex.: teste local), aparece o avatar desenhado.
+
+CRÉDITOS E LICENÇAS (detalhes em public/LICENSES.txt)
+- Stockfish.js (GPLv3) e chess.js (BSD-2-Clause).
+- Problemas: base aberta de puzzles da Lichess (CC0) — database.lichess.org
+- Peças: cburnett e Mérida (GPLv2+), Chessnut (Apache-2.0), Rhosgfx (CC0),
+  Fantasia/Celta/Espacial (MIT).
+- Projeto independente, sem vínculo com Chess.com, Lichess ou qualquer marca de
+  xadrez. "Cagnus Marlsen" é um personagem fictício, feito de brincadeira.

@@ -1,0 +1,61 @@
+Deepchess — componentes de terceiros
+====================================
+
+Este site inclui os componentes abaixo, com os arquivos-fonte disponíveis junto do
+próprio site (JavaScript não minificado ou com fonte indicada). Os textos das licenças
+valem para cada componente; o restante do site (index.html, features.js, features.css,
+lessons.js) é código do projeto.
+
+1) Stockfish.js — vendor/stockfish.asm.js (versão 11.0.0)
+   Porte para JavaScript do motor Stockfish, por Nathan Rugg e colaboradores.
+   Licença: GNU GPL v3 (texto completo em vendor/stockfish-COPYING.txt).
+   Código-fonte: https://github.com/nmrugg/stockfish.js
+   Stockfish original: https://stockfishchess.org (GPLv3).
+
+2) chess.js — vendor/chess.js (versão 0.10.3)
+   Copyright (c) 2020, Jeff Hlywa. Licença BSD-2-Clause (texto no cabeçalho do arquivo).
+   https://github.com/jhlywa/chess.js
+
+2b) supabase-js — vendor/supabase.js (versão 2.120.0, build UMD)
+   Copyright (c) 2020 Supabase. Licença MIT (texto em vendor/supabase-LICENSE.txt).
+   https://github.com/supabase/supabase-js
+
+3) Banco de problemas — public/puzzles/
+   Recorte de 600.000 problemas da base aberta de puzzles da Lichess.
+   Licença: CC0 1.0 (domínio público). https://database.lichess.org/#puzzles
+
+4) Conjuntos de peças — public/pieces/
+   22 kits temáticos (Clube Clássico é o padrão) enviados pelo dono do projeto, convertidos
+   de PNG para WebP. O conjunto cburnett (Colin M. L. Burnett, GPLv2+) segue embutido no
+   index.html só como reserva, caso alguma imagem não carregue.
+
+5) Sons dos lances — public/sounds/
+   Três arquivos de áudio enviados pelo dono do projeto, convertidos de AAC para WAV (com o
+   silêncio inicial cortado):
+     peca-madeira.wav        "CB Sounddesign - Board Games - Chess Piece Putting Down on Board"
+     peca-madeira-forte.wav  "CB Sounddesign - Board Games - Chess Piece Putting Down on Board Hard"
+     peca-digital.wav        "Ni Sound - SciTech Game - Interface Button Request Processed"
+   Direitos de uso: valem as condições da fonte de onde os arquivos foram obtidos. Confirme que a
+   licença permite publicá-los em um site antes de divulgar o projeto.
+
+5b) Músicas — public/music/
+   Faixas enviadas pelo dono do projeto (recodificadas em MP3 128 kbps): Renser – The Box;
+   Samurai Royal – F to West 4; Benno Eden Ladin – Cookie; Novembers – Come Over; Aves – Level Up;
+   Danny Shields – Just Landed; Amit Dagan – Snailbit; Tunki – Mr Pixel.
+   Batalhas: Kashido – J. S. Bach: Minuet in G Major; Kashido – Tchaikovsky: Swan Lake Theme;
+   Kashido – Chopin: Prelude Op. 28 No. 4.
+   Som especial (iniciar, prosseguir, escolha de personagem, sounds/botao-especial.mp3):
+   Alberto Sueri – Tonal Transitions – Crystal Swirl Magical Chime Whoosh.
+   Clique dos menus (sounds/botao.mp3): Eytan Krief – Slick UI – Mechanical Button Press.
+   Vídeo de abertura: criado pelo dono do projeto.
+   Direitos de uso: valem as condições da fonte de onde as faixas foram obtidas (confirme que a
+   licença cobre uso em site/jogo publicado).
+
+6) Arte dos personagens — public/assets/bots/, public/assets/cagnus/ e public/assets/cast/
+   Retratos, expressões e poses do tutorial criados pelo dono do projeto (convertidos para WebP).
+
+7) Fontes e ícones — public/fonts/
+   Pixelify Sans, Press Start 2P e Nunito: SIL Open Font License 1.1 (textos em fonts/OFL-*.txt).
+   Ícones SVG próprios desenhados para o projeto.
+
+Aviso: projeto independente, sem vínculo com Chess.com, Lichess ou outras marcas.

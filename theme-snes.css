@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Tema "16 bits": interface inspirada em RPGs de Super Nintendo e anime dos
+   anos 90. Janelas azuis com moldura branca, sombras duras, fonte pixelada
+   nos títulos e botões, céu de dia (ou noite estrelada) ao fundo.
+   Carrega por último e só muda a interface: tabuleiro, peças e personagens
+   continuam como estão. Para voltar ao visual antigo, remova o <link> deste
+   arquivo no index.html.
+   ========================================================================== */
+
+@font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Pixelify Sans";font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+
+/* ---------- paleta (vale para claro e escuro; só o céu muda) ---------- */
+:root{
+  --px:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --px2:"Press Start 2P","Pixelify Sans",monospace;
+  --tx:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --win-top:#4b70e2;--win-mid:#2a44b8;--win-bot:#1a2a84;
+  --win-edge:#eef1ff;--win-ink:#0a1240;--gold:#ffd23f;--gold-ink:#3a2500;
+  --snes-r:#e4002b;--snes-y:#ffcd00;--snes-g:#00a650;--snes-b:#0072ce;
+  --bg:#5f9fe6!important;--cd:#23399f!important;--c2:rgba(255,255,255,.1)!important;
+  --fg:#fff!important;--mu:#c9d4ff!important;--ln:rgba(255,255,255,.22)!important;
+  --ac:#2fb44a!important;--ac2:#9cf58a!important;--acs:rgba(255,210,63,.16)!important;--acb:rgba(255,210,63,.65)!important;
+  --bt:#3556cc!important;--hdr:#14144a!important;
+  --ok:#8cf59a!important;--bad:#ff7a7a!important;--warn:#ffd23f!important;
+  --okbg:rgba(80,220,110,.16)!important;--badbg:rgba(255,90,90,.16)!important;--infobg:rgba(120,190,255,.16)!important;
+  --sh1:5px 5px 0 rgba(8,12,40,.38)!important;--sh2:6px 6px 0 rgba(8,12,40,.45)!important;
+  color-scheme:dark!important;
+}
+
+/* ---------- céu ---------- */
+html{background:#5f9fe6}
+body{
+  font-family:var(--tx)!important;color:var(--fg);
+  background:
+    radial-gradient(ellipse 160px 46px at 14% 16%,rgba(255,255,255,.95) 55%,transparent 57%),
+    radial-gradient(ellipse 90px 40px at 19% 12%,rgba(255,255,255,.95) 55%,transparent 57%),
+    radial-gradient(ellipse 200px 52px at 82% 26%,rgba(255,255,255,.9) 55%,transparent 57%),
+    radial-gradient(ellipse 110px 48px at 77% 21%,rgba(255,255,255,.9) 55%,transparent 57%),
+    radial-gradient(ellipse 130px 34px at 52% 58%,rgba(255,255,255,.55) 55%,transparent 57%),
+    linear-gradient(180deg,#2f7fd8 0%,#5fa9ef 38%,#a6dcf8 70%,#e2f6ee 100%)!important;
+  background-attachment:fixed!important;min-height:100vh;
+}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 120px at 18% 100%,#5fae4b 98%,transparent 100%),
+    radial-gradient(ellipse 55% 95px at 78% 100%,#4c9a3c 98%,transparent 100%),
+    radial-gradient(ellipse 40% 70px at 50% 100%,#3f8a33 98%,transparent 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{
+  background:
+    radial-gradient(1.6px 1.6px at 22px 34px,#fff 60%,transparent 62%),
+    radial-gradient(1.2px 1.2px at 110px 80px,#fff 60%,transparent 62%),
+    radial-gradient(1.8px 1.8px at 160px 18px,#ffe9a8 60%,transparent 62%),
+    radial-gradient(1.2px 1.2px at 70px 140px,#cfd8ff 60%,transparent 62%),
+    radial-gradient(42px 42px at 86% 12%,#fff7d6 55%,rgba(255,247,214,.25) 62%,transparent 72%),
+    linear-gradient(180deg,#070b26 0%,#141f5c 55%,#2c3482 100%)!important;
+  background-size:180px 160px,180px 160px,180px 160px,180px 160px,100% 100%,100% 100%!important;
+  background-attachment:fixed!important}
+  :root:not([data-theme="light"]) body::after{filter:brightness(.38) saturate(.7)}}
+:root[data-theme="dark"] body{
+  background:
+    radial-gradient(1.6px 1.6px at 22px 34px,#fff 60%,transparent 62%),
+    radial-gradient(1.2px 1.2px at 110px 80px,#fff 60%,transparent 62%),
+    radial-gradient(1.8px 1.8px at 160px 18px,#ffe9a8 60%,transparent 62%),
+    radial-gradient(1.2px 1.2px at 70px 140px,#cfd8ff 60%,transparent 62%),
+    radial-gradient(42px 42px at 86% 12%,#fff7d6 55%,rgba(255,247,214,.25) 62%,transparent 72%),
+    linear-gradient(180deg,#070b26 0%,#141f5c 55%,#2c3482 100%)!important;
+  background-size:180px 160px,180px 160px,180px 160px,180px 160px,100% 100%,100% 100%!important;
+  background-attachment:fixed!important}
+:root[data-theme="dark"] body::after{filter:brightness(.38) saturate(.7)}
+
+/* ---------- janelas de RPG ---------- */
+#appnav,.card,#bc,#st,.feature-stat,.feature-section,.lesson-card,.fx-head,.fx-body,.puzzle-item,.settings-block,
+.completion-dialog,.bot-card,.bd-card,.ovc,.teacher-banner,.home-mode,#rt,
+main[data-screen="lesson"][data-training="1"] .teacher-dialogue{
+  background:linear-gradient(180deg,var(--win-top) 0%,var(--win-mid) 42%,var(--win-bot) 100%)!important;
+  color:#fff;border:0!important;border-radius:10px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge),inset 0 0 0 4px #1b2a7a,5px 5px 0 2px rgba(8,12,40,.4)!important}
+.home-mode .mode-icon{background:rgba(255,255,255,.14)!important;border-radius:8px}
+.fx-head .fx-body{box-shadow:none!important}
+main[data-screen="puzzle"] .puzzle-run .fx-head{padding:14px 16px!important}
+.feature-section .lesson-card,.feature-section .puzzle-item,.feature-section .home-mode,.settings-block .settings-block{
+  background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)!important}
+
+/* ---------- textos ---------- */
+h1,h2,h3,.eyebrow,.logo,.stat-value,.bot-meta b,.bot-rt,.bd-card h2,#st,.ck,.pn,.acc,.lbl,#appnav button,.completion-dialog h2{font-family:var(--px)!important;letter-spacing:.01em!important}
+h1,h2,h3{font-weight:700!important}
+.eyebrow{color:var(--gold)!important;letter-spacing:.12em!important}
+.stat-value{color:var(--gold)}
+#st{font-size:16px}
+/* títulos soltos sobre o céu: contorno escuro, estilo letreiro de anime */
+.feature-page>h1,.feature-page>p,.feature-page>.eyebrow,.bots-head h1,.bots-head p,.section-title,#ld,.feature-page>header h1{
+  color:#fff!important;text-shadow:2px 2px 0 var(--win-ink),-1px -1px 0 var(--win-ink),1px -1px 0 var(--win-ink),-1px 1px 0 var(--win-ink),0 2px 0 var(--win-ink)}
+.bots-head h1,.feature-page>h1{font-size:clamp(26px,4vw,38px)!important}
+.bots-head p b{color:var(--gold)}
+a{color:var(--gold)}
+
+/* ---------- cabeçalho: HUD com a faixa de 4 cores ---------- */
+header{background:linear-gradient(180deg,#26246e,#14144a)!important;border-radius:10px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px #8f8fd6,5px 5px 0 2px rgba(8,12,40,.4)!important;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--snes-r) 0 25%,var(--snes-y) 25% 50%,var(--snes-g) 50% 75%,var(--snes-b) 75%)}
+.logo span{font-family:var(--px2)!important;font-size:14px!important;letter-spacing:0!important;line-height:1.4;color:#fff;text-shadow:2px 2px 0 #c2185b,4px 4px 0 rgba(0,0,0,.35)}
+.logo-mark{border-radius:6px!important;image-rendering:auto;box-shadow:0 0 0 2px #fff,3px 3px 0 2px rgba(0,0,0,.35)!important}
+#rt{padding:4px 12px!important}
+#rt b{color:var(--gold);font-family:var(--px)}
+
+/* ---------- botões: plástico com relevo ---------- */
+button{font-family:var(--px)!important;font-weight:600!important;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(180deg,#4d70e0,#2c48b8)!important;border:0!important;border-radius:8px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.3)!important;
+  transition:transform .08s,filter .1s!important}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(2px)!important;box-shadow:0 0 0 2px var(--win-ink),inset 0 2px 0 rgba(0,0,0,.25)!important}
+.pri,button.on,button.pri{background:linear-gradient(180deg,#52d36a,#23963a)!important;color:#fff!important}
+button.danger{background:linear-gradient(180deg,#ff6a6a,#c62b2b)!important}
+button.btn-quiet{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)!important}
+button:focus-visible,.bot-card:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+/* exceções que têm visual próprio */
+#bd button,.pal button{font-family:inherit!important}
+.swatch{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)!important;color:#fff}
+.swatch.selected{background:rgba(255,210,63,.18)!important;box-shadow:inset 0 0 0 3px var(--gold)!important}
+.chips button,.pl{background:rgba(255,255,255,.1)!important}
+.chips button.on,.pl.on{background:linear-gradient(180deg,#ffe066,#f2b705)!important;color:var(--gold-ink)!important}
+
+/* ---------- menu principal: cursor dourado de RPG ---------- */
+#appnav{padding:8px!important}
+#appnav button{background:transparent!important;box-shadow:none!important;color:#dfe5ff!important;font-size:15px;padding:8px 10px!important;gap:6px!important}
+#appnav .nav-modes{flex-wrap:nowrap!important;gap:2px!important}
+@media(min-width:760px) and (max-width:1180px){#appnav button svg{display:none}#appnav button{font-size:14px}}
+#appnav button:hover{background:rgba(255,255,255,.12)!important}
+#appnav button.active{background:linear-gradient(180deg,#ffe066,#f2b705)!important;color:var(--gold-ink)!important;box-shadow:0 0 0 2px var(--win-ink),inset 0 -3px 0 rgba(0,0,0,.18)!important}
+@media(min-width:760px){#appnav .nav-modes button.active::before{content:"";width:0;height:0;border-left:7px solid var(--gold-ink);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:-2px;animation:cursorblink 1s steps(2) infinite}}
+@keyframes cursorblink{50%{opacity:.15}}
+@media(max-width:759px){
+  #appnav{border-radius:14px 14px 0 0!important;box-shadow:0 0 0 2px var(--win-ink),inset 0 2px 0 var(--win-edge),0 -4px 0 rgba(8,12,40,.25)!important}
+  #appnav button{font-size:12px}
+}
+
+/* ---------- herói da tela inicial: cena de céu ---------- */
+.home-hero{background:linear-gradient(180deg,#3d6fe0 0%,#6fb6f3 55%,#bfe7fb 100%)!important}
+.home-hero h1{font-family:var(--px2)!important;font-size:clamp(22px,3.6vw,34px)!important;line-height:1.35!important;color:#fff;text-shadow:3px 3px 0 #c2185b,6px 6px 0 rgba(10,18,64,.5)}
+.home-hero .eyebrow{color:#fff!important;text-shadow:2px 2px 0 var(--win-ink)}
+.home-hero .hero-copy>p{color:#fff!important;text-shadow:1px 1px 0 var(--win-ink),0 0 6px rgba(10,18,64,.5);font-weight:700}
+.hero-board{box-shadow:0 0 0 3px var(--win-ink),0 0 0 6px #fff,8px 8px 0 4px rgba(8,12,40,.35)!important;border-radius:6px!important}
+
+/* ---------- tabuleiro e partida ---------- */
+#bc{padding:8px 10px!important}
+.bx,#bd{border-radius:4px!important}
+#bd{box-shadow:0 0 0 3px var(--win-ink),0 0 0 5px #c9a46b!important}
+.pb .pn,.pb .pr{color:#fff}
+.ck{background:#0d1650!important;color:#9cf58a!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)!important;border-radius:6px!important}
+.ck.act{background:#ffe066!important;color:var(--gold-ink)!important}
+#eb{border-radius:4px!important;box-shadow:0 0 0 2px var(--win-ink)!important}
+/* balão de fala vira caixa de diálogo de RPG */
+.sp{background:linear-gradient(180deg,#4b70e2,#1a2a84)!important;color:#fff!important;font-family:var(--px)!important;font-size:14px!important;border-radius:8px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge),4px 4px 0 1px rgba(8,12,40,.45)!important}
+.sp b{color:var(--gold)}
+#mv .cur,#mv .mi.cur{background:var(--gold)!important;color:var(--gold-ink)!important;border-radius:4px}
+#mv{color:#fff}
+.ovc{color:#fff}
+.ovc h2,.ovc b{color:var(--gold)}
+
+/* ---------- escolha do adversário ---------- */
+.bot-card{padding:10px 10px 12px!important}
+.bot-img{border-radius:6px!important;box-shadow:0 0 0 2px var(--win-ink),0 0 0 4px #fff}
+.bot-card:hover,.bot-card:focus-visible{transform:translateY(-4px)!important}
+.bot-card:hover .bot-img{box-shadow:0 0 0 2px var(--win-ink),0 0 0 4px var(--gold)}
+.bot-rt{background:#0d1650!important;color:var(--gold)!important;border-radius:4px!important}
+.bot-card small{color:#d6deff!important}
+.bot-tag{background:var(--gold)!important;color:var(--gold-ink)!important;font-family:var(--px);border-radius:4px!important;box-shadow:0 0 0 2px var(--win-ink)}
+.bot-card.boss{background:linear-gradient(180deg,#5a3d0c 0%,#2a1a3a 55%,#140f2e 100%)!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px #ffd23f,inset 0 0 0 4px #5a3d0c,5px 5px 0 2px rgba(8,12,40,.4)!important}
+.bot-card.boss .bot-rt{background:var(--gold)!important;color:var(--gold-ink)!important}
+.bd-img{border-radius:8px!important;box-shadow:0 0 0 3px var(--win-ink),0 0 0 6px #fff!important}
+.bd-quote{color:#e3e9ff!important}
+.bd-side .bd-w{background:linear-gradient(180deg,#ffffff,#d9dcea)!important;color:#1a1a40!important}
+.bd-side .bd-w small{color:#4a4f70!important}
+.bd-side .bd-b{background:linear-gradient(180deg,#3a3a52,#16162a)!important}
+.bd-x{width:34px!important;height:34px!important;padding:0!important}
+
+/* ---------- configurações e formulários ---------- */
+input,textarea,select{font-family:var(--tx);background:#0d1650!important;color:#fff!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)!important}
+input::placeholder,textarea::placeholder{color:#9fb0f0}
+.toggle-row{border-color:rgba(255,255,255,.18)!important}
+.sound-swatch svg{color:var(--gold)!important}
+small,.er{color:var(--mu)}
+
+/* ---------- avisos e diálogos ---------- */
+#fx-toast{font-family:var(--px)!important;background:linear-gradient(180deg,#4b70e2,#1a2a84)!important;color:#fff!important;border-radius:8px!important;box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge),4px 4px 0 1px rgba(8,12,40,.45)!important}
+
+/* números: fonte arredondada (a pixelada confunde 2 com 8) */
+.bot-rt,.stat-value,#rt b,.bd-card h2 span,.ck,.pr,.bots-prog b,.ovr,.ovr b,.acc,.puzzle-item .rating,.rt-m+b{font-family:var(--tx)!important;font-weight:800!important;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+.bots-prog span{background:linear-gradient(180deg,#4b70e2,#1a2a84)!important;color:#fff;box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge)!important;border-radius:6px!important;font-family:var(--px)}
+.bots-prog b{color:var(--gold)}
+.bot-card.locked{filter:saturate(.6)}
+.bot-card.locked .bot-meta b{color:#aab4e8}
+.ov-unlock{background:rgba(255,210,63,.18)!important;box-shadow:inset 0 0 0 2px var(--gold)}
+.ov-unlock b{color:var(--gold);font-family:var(--px)}
+.stars i{color:rgba(255,255,255,.28)}
+/* som e música */
+.range-row input[type=range]{accent-color:var(--gold)}
+.range-row output{color:var(--gold);font-family:var(--tx)!important}
+.track.selected .track-n{background:var(--gold)!important;color:var(--gold-ink)!important}
+.track-n{font-family:var(--tx)}
+.now-playing{color:#e3e9ff!important;font-family:var(--px)}
+/* tutorial: caixa de diálogo de RPG */
+.tut-bubble{background:linear-gradient(180deg,var(--win-top) 0%,var(--win-mid) 42%,var(--win-bot) 100%)!important;color:#fff!important;border-radius:10px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge),inset 0 0 0 4px #1b2a7a,6px 6px 0 2px rgba(8,12,40,.45)!important}
+.tut-name{font-family:var(--px)!important;font-size:14px!important}
+.tut-text{font-family:var(--tx)!important;font-weight:700}
+.tut-count{font-family:var(--tx)}
+/* alto-falante vintage no topo */
+#bSn{display:inline-grid;place-items:center;padding:0!important;background:linear-gradient(180deg,#fdfbf3,#d9d4c4)!important}
+#bSn .spk{width:34px;height:34px;display:block}
+/* perfil e personagem */
+.gate-card,#me-menu{background:linear-gradient(180deg,var(--win-top) 0%,var(--win-mid) 42%,var(--win-bot) 100%)!important;color:#fff!important;border-radius:10px!important;
+  box-shadow:0 0 0 2px var(--win-ink),inset 0 0 0 2px var(--win-edge),inset 0 0 0 4px #1b2a7a,6px 6px 0 2px rgba(8,12,40,.45)!important}
+.gate-card h2{font-family:var(--px)!important}
+#gate{background:rgba(6,10,40,.78)!important}
+#gate.cast-mode{background:linear-gradient(180deg,#1c2a7a,#2f4fb8 60%,#4a7fe0)!important}
+.cast-name b{font-family:var(--px)!important;text-shadow:2px 2px 0 var(--win-ink)}
+.pb-say{background:linear-gradient(180deg,#ffffff,#e8ecff)!important;color:#141a44!important;border-radius:8px!important;box-shadow:0 0 0 2px var(--win-ink),4px 4px 0 1px rgba(8,12,40,.35)!important;font-family:var(--tx);font-weight:700}
+.pb-say b{font-family:var(--px);color:#2a44b8;opacity:1}
+#me-chip .me-nick{font-family:var(--px)}
+/* logo DeepChess (pixel art) */
+.logo-full{display:block;height:46px;width:auto;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
+@media(max-width:759px){.logo-full{height:30px}}
+@media(max-width:380px){.logo-full{height:26px}}
+/* rótulos soltos sobre o céu */
+.feature-page>.section-heading :is(h2,h3),.feature-page .ctl-label,.feature-page>.filter-row label,.feature-page>section>.section-heading :is(h2,h3){color:#fff!important;text-shadow:2px 2px 0 var(--win-ink),-1px -1px 0 var(--win-ink),1px -1px 0 var(--win-ink),-1px 1px 0 var(--win-ink)}
+.feature-page>.section-heading .step-chip,.feature-page .section-heading .step-chip{background:#0d1650!important;color:#fff!important;box-shadow:0 0 0 2px var(--win-ink)}
+/* textos longos dentro de cards-botão continuam legíveis */
+button small,button p,button .lesson-desc,.lesson-card p,.lesson-card small,.bot-card small,.home-mode small,.home-mode p,.puzzle-item small,.bd-side small,.sound-swatch small{font-family:var(--tx)!important;font-weight:600!important;letter-spacing:0!important}
+/* céu da tela inicial à noite */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .home-hero{background:linear-gradient(180deg,#141f5c 0%,#2c3482 60%,#4a3f8f 100%)!important}}
+:root[data-theme="dark"] .home-hero{background:linear-gradient(180deg,#141f5c 0%,#2c3482 60%,#4a3f8f 100%)!important}
+@media(max-width:759px){
+  .logo span{font-size:10px!important;white-space:normal!important;line-height:1.5!important;max-width:9.5em}
+  .home-hero h1{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){#appnav .nav-modes button.active::before{animation:none}}
+@media print{body{background:#fff!important}body::after{display:none}}
