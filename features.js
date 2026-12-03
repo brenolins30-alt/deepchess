@@ -1263,6 +1263,7 @@
   // partidas online entram no histórico (e podem ser revisadas)
   function addHistory(item) { state.history.unshift(item); state.history = state.history.slice(0, 100); persist(); }
   window.XadrezFeature = { state, persist, addHistory, reviewGame, toast, refreshMusic: () => { try { setContext(battleNow() ? 'battle' : 'menu'); } catch (_) {} }, go, startLesson, startPuzzle, describeMove, LESSONS, get screen() { return screen; }, get lessonRun() { return lessonRun; }, get puzzleRun() { return puzzleRun; }, quickPuzzle };
-  go(routeTarget(location.hash) || 'home', { push: false });
-  openBotLink(location.hash);
+  // ao abrir o jogo, sempre começa no Início (só o link direto de desafiante #jogar/<id> é respeitado)
+  if (/^#jogar\/[\w-]+$/.test(location.hash)) { go('play', { push: false }); openBotLink(location.hash); }
+  else { if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} go('home', { push: false }); }
 })();
