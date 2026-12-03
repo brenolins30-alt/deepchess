@@ -151,8 +151,10 @@
   function syncMusic() {
     const v = musicVolume(), pl = cur();
     ['menu', 'battle'].forEach(k => { if (music[k].el) music[k].el.volume = v; });
-    if (!pl.el) { if (v > 0 && music.touched) playIn(pl, pl.i); return; }
-    if (v === 0) pl.el.pause(); else if (pl.el.paused && music.started) pl.el.play().catch(() => {});
+    // durante o vídeo da abertura a música do site fica parada: o vídeo já tem a trilha dele
+    const video = document.documentElement.classList.contains('deepchess-video-active');
+    if (!pl.el) { if (v > 0 && music.touched && !video) playIn(pl, pl.i); return; }
+    if (v === 0 || video) pl.el.pause(); else if (pl.el.paused && music.started) pl.el.play().catch(() => {});
   }
   // tenta tocar assim que o site abre; se o navegador bloquear o autoplay, tenta de novo a cada toque/clique/tecla
   function kickMusic() {
