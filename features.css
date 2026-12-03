@@ -1,3 +1,4 @@
+:root{--dc-css-f:1}
 /* ==========================================================================
    Professor de Xadrez — estilos dos recursos (início, aulas, desafios,
    configurações, navegação) e personalização do tabuleiro.
@@ -1223,3 +1224,10 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 .char-row small{opacity:.75}
 .char-block .muted{margin:10px 0 0;font-size:.9em;opacity:.75}
 .home-hero+.home-arena{margin-top:24px;margin-bottom:24px}
+/* personagem secreto */
+.cast-tile{position:relative}
+.cast-tile.locked img{filter:grayscale(1) brightness(.55)}
+.cast-lock-ico{position:absolute;right:4px;bottom:2px;font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.cast-lock{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25);font-size:.92em;color:#ffe27a}
+/* celular: o início fica curto; os atalhos já estão na barra de abas */
+@media(max-width:759px){.home-mode-grid,.feature-section .progress-line{display:none}}
