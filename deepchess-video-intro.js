@@ -12,9 +12,9 @@
   'use strict';
   if (window.DeepChessVideoIntro) return;
   const root = document.documentElement;
-  const SRC = 'abertura/deepchess-abertura-cenas.mp4';
+  const SRC = 'abertura/deepchess-abertura-cenas.mp4?v=3';
   // o vídeo tem os nomes dos personagens escritos: uma versão por idioma
-  const srcFor = l => (l === 'en' || l === 'es') ? `abertura/deepchess-abertura-cenas-${l}.mp4` : SRC;
+  const srcFor = l => (l === 'en' || l === 'es') ? `abertura/deepchess-abertura-cenas-${l}.mp4?v=3` : SRC;
   const curLang = () => (window.DCI18N && window.DCI18N.lang) || 'pt';
   const BG = 'abertura/deepchess-abertura-fundo.jpg';
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
