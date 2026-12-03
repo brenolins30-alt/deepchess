@@ -668,7 +668,9 @@
   // personagem secreto: Breno Lins só libera depois de vencer os 7 desafiantes
   const SECRET = { breno: true };
   const botsWon = () => { try { const b = JSON.parse(localStorage.getItem('xr_bots') || 'null'); return (b && Array.isArray(b.best) ? b.best.slice(0, 7) : []).filter(x => +x > 0).length; } catch (_) { return 0; } };
-  const isLocked = id => !!SECRET[id] && botsWon() < 7 && !(castState && castState.from === id);
+  // e todas as aulas concluídas (o jogo não conta isso pra ninguém)
+  const lessonsDone = () => { try { const L = window.XADREZ_LESSONS || [], st = JSON.parse(localStorage.getItem('xadrezpro_features_v1') || 'null'), ids = new Set((st && st.lessons && st.lessons.completedIds) || []); return L.length > 0 && L.every(l => ids.has(l.id)); } catch (_) { return false; } };
+  const isLocked = id => !!SECRET[id] && !(botsWon() >= 7 && lessonsDone()) && !(castState && castState.from === id);
   function openCast(change) {
     const cur = change && (read() || {}).char;
     castState = { i: change ? Math.max(0, ORDER.indexOf(cur)) : -1, confirm: false, change: !!change, from: cur || null };
@@ -682,7 +684,7 @@
     const text = s.confirm
       ? (s.change ? `Trocando de visual? Então agora você vai ser <b>${esc(c.nome)}</b>?` : `Então é isso: você vai ser <b>${esc(c.nome)}</b>? Se um dia enjoar, dá pra trocar nas Configurações.`)
       : same ? `Esse é você hoje: <b>${esc(c.nome)}</b>. Passe pelos outros com as setas e escolha quem você quer ser agora.`
-      : locked ? `Esse aqui é segredo… Nem eu posso contar quem é.`
+      : locked ? `Esse aqui é segredo… Nem eu posso contar quem é. Nem como se libera.`
       : cur ? c.intro
       : `Muito prazer, <b>${esc(p.nick || 'desafiante')}</b>! Agora a parte divertida: escolher quem vai ser VOCÊ no DeepChess. São 14 personagens, cada um com seu jeito. Vou apresentar todos. Se mudar de ideia depois, dá pra trocar nas Configurações.`;
     const pose = s.confirm ? 'alerta' : cur ? c.pose : 'boas-vindas';
@@ -692,7 +694,7 @@
       <div class="cast-strip" role="listbox" aria-label="Personagens">${ORDER.map((id, k) => `<button class="cast-tile ${id === cur ? 'on' : ''} ${cur && id !== cur ? 'dim' : ''} ${isLocked(id) ? 'locked' : ''}" data-c="go" data-i="${k}" role="option" aria-selected="${id === cur}" aria-label="${isLocked(id) ? '???' : esc(CAST[id].nome)}"><img src="${avatarUrl(id)}" alt="" width="96" height="96">${isLocked(id) ? '<span class="cast-lock-ico" aria-hidden="true">🔒</span>' : ''}</button>`).join('')}</div>
       <div class="cast-stage">${cur && locked ? `<div class="cast-hero is-secret"><img src="${avatarUrl(cur)}" alt="" width="384" height="384"><div class="cast-name"><b>???</b><span>Personagem secreto</span></div></div>` : cur ? `<div class="cast-hero"><img src="${avatarUrl(cur)}" alt="${esc(c.nome)}" width="384" height="384"><div class="cast-name"><b>${esc(c.nome)}</b><span>${esc(c.tipo)}</span></div><div class="cast-faces">${['risada', 'oculos-escuros', 'travessura', 'choro'].map(x => `<span class="face-sheet" style="${faceStyle(cur, x)}"></span>`).join('')}</div></div>` : `<div class="cast-hero cast-all">${ORDER.map(id => `<img src="${avatarUrl(id)}" alt="" width="96" height="96"${isLocked(id) ? ' class="is-secret"' : ''}>`).join('')}</div>`}</div>
       <img class="cast-cagnus" src="${POSE(pose)}" alt="Cagnus Marlsen">
-      <div class="tut-bubble cast-bubble"><div class="tut-name">Cagnus Marlsen</div><div class="tut-text">${text}</div>${locked ? `<div class="cast-lock">🔒 Personagem secreto: vença os 7 desafiantes em “Encontre um desafiante” para liberar. Você já venceu ${botsWon()} de 7.</div>` : ''}
+      <div class="tut-bubble cast-bubble"><div class="tut-name">Cagnus Marlsen</div><div class="tut-text">${text}</div>
         <div class="tut-ctl">${s.confirm
           ? `<button data-c="back">Voltar</button><span class="tut-count"></span><button class="pri" data-c="pick">Sim, sou ${esc(c.nome)}!</button>`
           : `<button data-c="prev" aria-label="Anterior" ${s.i < 0 ? 'disabled' : ''}>◀</button><span class="tut-count">${s.i < 0 ? 'Apresentação' : (s.i + 1) + '/' + ORDER.length}</span>${s.change ? '<button data-c="cancel">Cancelar</button>' : ''}${same ? '<button class="pri" disabled>Personagem atual</button>' : locked ? '<button class="pri" disabled>🔒 Bloqueado</button>' : cur ? `<button class="pri" data-c="choose">Escolher ${esc(c.nome)}</button>` : ''}<button ${cur ? '' : 'class="pri"'} data-c="next" aria-label="Próximo">${cur ? '▶' : 'Conhecer o elenco ▶'}</button>`}</div></div></div>`);
