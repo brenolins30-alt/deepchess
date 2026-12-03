@@ -236,17 +236,19 @@
     review: ico('<path d="M5 20V11M12 20V4M19 20v-6.5"/>'),
     analyze: ico('<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.7 4.7"/>'),
     friends: ico('<circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3 19.5c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M14.5 14.3c.6-.2 1.3-.3 2-.3 2.6 0 4.5 1.9 4.5 4.6"/>'),
+    story: ico('<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5M9 8h5M9 11h3"/>'),
     gear: ico('<circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>')
   };
   const NAV = [
     ['friends', 'Online', 'Online'],
+    ['story', 'Modo História', 'História'],
     ['lessons', 'Aulas', 'Aulas'],
     ['challenges', 'Desafios', 'Desafios'],
     ['play', 'Encontre um desafiante', 'Batalhar'],
     ['review', 'Revisão', 'Revisão'],
     ['analyze', 'Analisar posição', 'Analisar']
   ];
-  const ROUTES = { home: 'inicio', lessons: 'aulas', challenges: 'desafios', play: 'jogar', review: 'revisao', analyze: 'analise', settings: 'config', friends: 'online' };
+  const ROUTES = { home: 'inicio', lessons: 'aulas', challenges: 'desafios', play: 'jogar', review: 'revisao', analyze: 'analise', settings: 'config', friends: 'online', story: 'historia' };
 
   function buildChrome() {
     const nav = byId('appnav');
@@ -457,6 +459,48 @@
     const me = P.read() || {}, c = C.CAST[me.char]; if (!c) return '';
     return `<div class="settings-block char-block"><h2>Personagem</h2><div class="char-row"><img src="${C.avatarUrl(me.char)}" alt="" width="72" height="72"><div><b>${esc(c.nome)}</b><small>${esc(c.tipo)}</small></div><button class="pri" data-fx="change-char">🎭 Trocar personagem</button></div><p class="muted">Pode trocar quantas vezes quiser. Seu rating e seu progresso continuam iguais.</p></div>`;
   }
+  /* ------------------------------------------------------------------ Modo História */
+  function renderStory() {
+    const S = window.DCStory;
+    if (!S) return '<section class="feature-page"><p>Carregando…</p></section>';
+    const slugs = S.slugs, total = S.total(), cnt = S.count, nx = S.next();
+    const idx = id => slugs.indexOf(id);
+    const nxt = nx >= 0 ? S.info(nx) : null, nxArea = nx >= 0 ? S.areas.find(a => a.ids.includes(slugs[nx])) : null;
+    const areas = S.areas.map((a, k) => {
+      const ii = a.ids.map(idx), won = ii.filter(i => S.won(slugs[i])).length, open = S.avail(ii[0]), all = won === ii.length;
+      const st = all ? 'won' : open ? 'open' : 'locked', label = all ? 'Vencida' : open ? 'Disponível' : 'Bloqueada';
+      const prevArea = k > 0 ? S.areas[k - 1] : null, prevBoss = prevArea ? S.info(idx(prevArea.ids[prevArea.ids.length - 1])).n : '';
+      const rows = ii.map(i => {
+        const f = S.info(i), w = S.won(f.id), av = S.avail(i), cur = i === nx;
+        const cls = w ? 'won' : av ? 'open' : 'locked', tag = w ? 'Vencido' : av ? 'Disponível' : 'Bloqueado';
+        const inner = `<span class="st-av"><img src="${esc(f.img)}" alt="" width="64" height="64" loading="lazy">${av || w ? '' : '<i aria-hidden="true">🔒</i>'}</span><span class="st-nm"><b>${esc(f.n)}</b><small>${f.boss ? '≈' : ''}${f.r} · <span class="st-tag">${tag}</span></small></span>`;
+        return av || w ? `<button class="st-bot ${cls}${cur ? ' cur' : ''}" data-a="sto" data-i="${i}" aria-label="${esc(f.n)}, ${tag}">${inner}</button>` : `<div class="st-bot ${cls}" aria-label="${esc(f.n)}, ${tag}">${inner}</div>`;
+      }).join('');
+      return `<section class="st-area ${st}" data-area="${a.id}"><div class="st-ahead"><span class="st-aico" aria-hidden="true">${a.ic}</span><div><p class="eyebrow">Área ${k + 1}</p><h2>${esc(a.n)}</h2></div><span class="st-count">${won}/${ii.length}</span><span class="st-state">${label}</span></div>
+        <p class="st-desc">${open || all ? esc(a.d) : `🔒 Vença ${esc(prevBoss)} para abrir esta área.`}</p><div class="st-bots">${rows}</div></section>`;
+    }).join('');
+    const pct = Math.round(cnt / Math.max(1, total) * 100);
+    const cta = nxt ? `<button class="pri st-go" data-a="sto" data-i="${nx}"><img src="${esc(nxt.img)}" alt="" width="48" height="48"><span><small>Continuar história · ${esc(nxArea ? nxArea.n : '')}</small><b>${esc(nxt.n)} · ${nxt.boss ? '≈' : ''}${nxt.r}</b></span><span aria-hidden="true">▶</span></button>`
+      : `<div class="st-done">🏆 Campanha concluída! Todos os desafiantes estão liberados em Encontre um desafiante. Pode rejogar qualquer partida da história.</div>`;
+    return `<section class="feature-page story-page"><div class="st-hero"><div><p class="eyebrow">Modo História</p><h1>A jornada até o Cagnus</h1>
+      <p>Do parque do bairro ao Campeonato do Coliseu: vença cada desafiante para seguir na história e liberar a revanche em Encontre um desafiante.</p>
+      <div class="st-total"><span>Desafiantes vencidos: <b>${cnt}/${total}</b></span><span class="st-bar" aria-hidden="true"><i style="width:${pct}%"></i></span></div></div>${cta}</div>${areas}</section>`;
+  }
+  function storyEnd() {
+    if (document.getElementById('dc-story-end')) return;
+    const box = document.createElement('div');
+    box.id = 'dc-story-end';
+    box.innerHTML = `<div class="dcn-card card" role="dialog" aria-modal="true" aria-labelledby="dse-t"><img class="dcn-cagnus" src="assets/cagnus/aprovando.webp" alt="" width="150" height="150">
+      <p class="eyebrow">Modo História</p><h2 id="dse-t">Campanha concluída!</h2>
+      <p>Você saiu do parque do bairro, passou pela biblioteca e pelo torneio universitário e venceu o Campeonato do Coliseu. Até o Cagnus Marlsen caiu.</p>
+      <p>Agora os 22 desafiantes estão liberados em Encontre um desafiante. Quer revanche? É só escolher.</p>
+      <div class="row dcn-act"><button data-se="close">Fechar</button><button class="pri" data-se="play">Encontre um desafiante ▶</button></div></div>`;
+    document.body.appendChild(box);
+    try { window.DCCloud && window.DCCloud.pushProgress && window.DCCloud.pushProgress(); } catch (_) {}
+    box.addEventListener('click', e => { const b = e.target.closest('[data-se]'); if (!b && e.target !== box) return; box.remove(); if (b && b.dataset.se === 'play') go('play'); });
+  }
+  addEventListener('dc-story-end', storyEnd);
+
   function renderSettings() {
     const p = state.preferences;
     queueMicrotask(renderNowPlaying);
@@ -484,7 +528,7 @@
   }
 
   function exportData() {
-    const data = { app: 'professor-de-xadrez', version: 2, exportedAt: new Date().toISOString(), rating: coreRating(), features: state, bots: (() => { try { return JSON.parse(localStorage.getItem('xr_bots') || 'null'); } catch (_) { return null; } })() };
+    const data = { app: 'professor-de-xadrez', version: 2, exportedAt: new Date().toISOString(), rating: coreRating(), features: state, bots: (() => { try { return JSON.parse(localStorage.getItem('xr_bots') || 'null'); } catch (_) { return null; } })(), story: (() => { try { return JSON.parse(localStorage.getItem('xr_story') || 'null'); } catch (_) { return null; } })() };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -500,6 +544,7 @@
       if (data.rating && Number.isFinite(+data.rating.rating)) localStorage.setItem('xr1', JSON.stringify({ rating: +data.rating.rating, games: +data.rating.games || 0, w: +data.rating.w || 0, d: +data.rating.d || 0, l: +data.rating.l || 0 }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data.features));
       if (data.bots && Array.isArray(data.bots.best)) localStorage.setItem('xr_bots', JSON.stringify({ best: data.bots.best, v: data.bots.v }));
+      if (data.story && data.story.won) localStorage.setItem('xr_story', JSON.stringify(data.story));
       toast('Backup importado. Recarregando…');
       setTimeout(() => location.reload(), 700);
     } catch (_) { toast('Não consegui ler esse arquivo de backup.'); }
@@ -512,7 +557,7 @@
       return;
     }
     clearTimeout(eraseArmed); eraseArmed = 0;
-    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem('xr1'); localStorage.removeItem('xr_bots'); localStorage.removeItem('xr_tutorial_done'); } catch (_) {}
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem('xr1'); localStorage.removeItem('xr_bots'); localStorage.removeItem('xr_story'); localStorage.removeItem('xr_tutorial_done'); } catch (_) {}
     toast('Progresso apagado. Recarregando…');
     setTimeout(() => location.reload(), 600);
   }
@@ -1027,6 +1072,7 @@
     else if (screen === 'lesson') html = lessonRun ? renderLessonRun() : renderLessonList();
     else if (screen === 'puzzle') html = puzzleRun ? renderPuzzleRun() : renderChallenges();
     else if (screen === 'settings') html = renderSettings();
+    else if (screen === 'story') html = renderStory();
     else if (screen === 'friends') {
       // a tela de amigos é desenhada pelo online.js dentro de #ol-root
       if (!byId('ol-root')) featureView.innerHTML = '<section class="feature-page ol-page" id="ol-root"></section>';
@@ -1093,6 +1139,7 @@
   function showHome() { leaveTraining(); setScreen('home'); renderFeature(); }
   function showLessons() { leaveTraining(); setScreen('lesson'); renderFeature(); }
   function showSettings() { leaveTraining(); setScreen('settings'); renderFeature(); }
+  function showStory() { leaveTraining(); setScreen('story'); renderFeature(); }
   function showFriends() { leaveTraining(); featureView.innerHTML = ''; setScreen('friends'); renderFeature(); }
   function openChallenges() {
     leaveTraining(); setScreen('puzzle'); renderFeature();
@@ -1102,7 +1149,7 @@
     leaveTraining();
     setScreen('core');
     if (stash) { gA = stash.g; flipA = stash.flip; fut = stash.fut || []; editing = 0; stash = null; sel = null; legal = []; hint = null; view = null; vg = null; last = []; }
-    if (m === 'a' || (m === 'p' && !active)) lv = Number.isInteger(state.preferences.levels[m]) ? state.preferences.levels[m] : (m === 'a' ? 6 : 1);
+    if (m === 'a' || (m === 'p' && !active)) { const S = typeof BOT_SLUG !== 'undefined' ? BOT_SLUG : [], pl = state.preferences.levelIds || (state.preferences.levelIds = {}); const id = pl[m] || (m === 'a' ? 'cagnus-marlsen' : 'tavinho'); lv = Math.max(0, S.indexOf(id)); }
     main.dataset.mode = m;
     featureView.innerHTML = '';
     if (typeof ensureStockfish === 'function') ensureStockfish();
@@ -1110,17 +1157,19 @@
     updateNav();
   }
   let navigating = false;
-  const routeTarget = hash => hash === '#amigos' ? 'friends' : Object.keys(ROUTES).find(k => '#' + ROUTES[k] === hash);
+  const routeTarget = hash => hash === '#amigos' ? 'friends' : /^#jogar\/[\w-]+$/.test(hash) ? 'play' : Object.keys(ROUTES).find(k => '#' + ROUTES[k] === hash);
+  // link direto para um desafiante (#jogar/<id>): respeita o bloqueio do Modo História
+  function openBotLink(hash) { const m = /^#jogar\/([\w-]+)$/.exec(hash || ''); if (!m) return; setTimeout(() => { try { window.dcOpenBotSlug && window.dcOpenBotSlug(m[1]); } catch (_) {} }, 80); }
   function go(target, opts = {}) {
     const push = opts.push !== false;
     navigating = true;
-    const fn = { home: showHome, lessons: showLessons, challenges: openChallenges, play: () => openCore('p'), review: () => openCore('r'), analyze: () => openCore('a'), settings: showSettings, friends: showFriends }[target];
+    const fn = { home: showHome, lessons: showLessons, challenges: openChallenges, play: () => openCore('p'), review: () => openCore('r'), analyze: () => openCore('a'), settings: showSettings, friends: showFriends, story: showStory }[target];
     if (!fn) { navigating = false; return; }
     try { fn(); } finally { navigating = false; }
     if (push) { const h = '#' + ROUTES[target]; if (location.hash !== h) { try { history.pushState({ t: target }, '', h); } catch (_) {} } }
     window.scrollTo(0, 0);
   }
-  window.addEventListener('popstate', () => go(routeTarget(location.hash) || 'home', { push: false }));
+  window.addEventListener('popstate', () => { go(routeTarget(location.hash) || 'home', { push: false }); openBotLink(location.hash); });
 
   function reviewGame(id) {
     const game = state.history.find(item => item.id === id);
@@ -1157,7 +1206,7 @@
   document.addEventListener('click', event => {
     if (event.target.closest && event.target.closest('#bSn')) { state.preferences.muteAll = !state.preferences.muteAll; persist(); applyPreferences(); if (screen === 'settings') renderFeature(); return; }
     const lvButton = event.target.closest && event.target.closest('[data-a="lv"],[data-a="bot"]');
-    if (lvButton && screen === 'core' && (curMode() === 'a' || curMode() === 'p')) { state.preferences.levels[curMode()] = lv; persist(); }
+    if (lvButton && screen === 'core' && (curMode() === 'a' || curMode() === 'p')) { state.preferences.levels[curMode()] = lv; (state.preferences.levelIds || (state.preferences.levelIds = {}))[curMode()] = (typeof BOT_SLUG !== 'undefined' ? BOT_SLUG[lv] : ''); persist(); }
     if (event.target.matches && event.target.matches('[data-completion-backdrop]')) { dismissCompletion(); return; }
     const button = event.target.closest && event.target.closest('[data-fx]');
     if (!button) return;
@@ -1232,4 +1281,5 @@
   function addHistory(item) { state.history.unshift(item); state.history = state.history.slice(0, 100); persist(); }
   window.XadrezFeature = { state, persist, addHistory, reviewGame, toast, refreshMusic: () => { try { setContext(battleNow() ? 'battle' : 'menu'); } catch (_) {} }, go, startLesson, startPuzzle, describeMove, LESSONS, get screen() { return screen; }, get lessonRun() { return lessonRun; }, get puzzleRun() { return puzzleRun; }, quickPuzzle };
   go(routeTarget(location.hash) || 'home', { push: false });
+  openBotLink(location.hash);
 })();

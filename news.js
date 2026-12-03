@@ -7,9 +7,10 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const NEWS_ID = '2026-12-desafiantes';
+  const NEWS_ID = '2026-12-historia';
   const KEY = 'dc-news-seen';
   const ITEMS = [
+    ['📖', 'Modo História', 'Uma jornada em 4 áreas, do Parque do Bairro ao Campeonato do Coliseu, até a final contra o Cagnus. Cada desafiante vencido na história fica liberado em Encontre um desafiante.'],
     ['⚔', '15 novos desafiantes', 'De Pingo (200) até Áurea Xeque (2775): agora são 22 adversários, cada um com seu jeito de jogar, falas e expressões. O Cagnus continua sendo o chefe final.'],
     ['🎬', 'Nova abertura animada', 'Uma abertura novinha, com música, pra começar o jogo em grande estilo.'],
     ['🎭', 'Troque de personagem', 'Enjoou do seu visual? Agora dá pra trocar quantas vezes quiser em Configurações.'],
@@ -40,7 +41,7 @@
       <img class="dcn-cagnus" src="assets/cagnus/demonstrando.webp" alt="" width="150" height="150">
       <p class="eyebrow">Novidades no DeepChess</p><h2 id="dcn-t">Grande atualização!</h2>
       <div class="dcn-scroll"><ul class="dcn-list">${ITEMS.map(([i, t, d]) => `<li><span class="dcn-ico" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('')}</ul></div>
-      <div class="row dcn-act"><button data-n="close">Fechar</button><button class="pri" data-n="online">Ver os desafiantes ▶</button></div></div>`;
+      <div class="row dcn-act"><button data-n="close">Fechar</button><button class="pri" data-n="online">Começar o Modo História ▶</button></div></div>`;
     document.body.appendChild(box);
     const done = to => {
       set(KEY, NEWS_ID);
@@ -52,7 +53,7 @@
     addEventListener('keydown', onKey, true);
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-n]');
-      if (b) return done(b.dataset.n === 'online' ? 'play' : null);
+      if (b) return done(b.dataset.n === 'online' ? 'story' : null);
       if (e.target === box) done();
     });
     setTimeout(() => { const b = box.querySelector('.pri'); if (b) b.focus({ preventScroll: true }); }, 50);
