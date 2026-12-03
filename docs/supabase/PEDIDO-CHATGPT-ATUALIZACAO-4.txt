@@ -1,0 +1,37 @@
+=====================================================================
+PEDIDO PARA O CHATGPT — atualização 4 do Supabase do DeepChess (nomes únicos)
+(copie TUDO e cole no ChatGPT que tem acesso ao Supabase)
+=====================================================================
+
+Pode aplicar agora, sem me perguntar de novo: no projeto Supabase
+cbtbygiuhefwfmamaglk, rode o SQL abaixo inteiro, exatamente como está.
+Ele só ADICIONA a função check_names (diz se um nickname ou usuário já
+está em uso; liberada para anon e authenticated). Não apaga nada.
+Pode rodar mais de uma vez. Não mude nomes: o site depende deles.
+
+Se a atualização 3 (rating online em 400) ainda não foi aplicada,
+aplique ela também.
+
+No final o SQL faz uma conferência. Me mostre o resultado (deve vir "true")
+e qualquer erro com a mensagem completa.
+
+=====================================================================
+SQL
+=====================================================================
+-- =====================================================================
+-- DeepChess — atualização 4: nomes únicos
+-- check_names(nick, usuario) diz se o nickname ou o usuário já estão em uso,
+-- inclusive para quem ainda está se cadastrando (antes de ter conta).
+-- Rodar depois das atualizações anteriores. Pode rodar mais de uma vez.
+-- =====================================================================
+create or replace function public.check_names(n text default null, u text default null) returns text
+language sql stable security definer set search_path = public as $$
+  select case
+    when u is not null and exists (select 1 from profiles where username = lower(trim(u)) and (auth.uid() is null or id <> auth.uid())) then 'user'
+    when n is not null and exists (select 1 from profiles where lower(nick) = lower(trim(n)) and (auth.uid() is null or id <> auth.uid())) then 'nick'
+    else null end;
+$$;
+grant execute on function public.check_names(text, text) to anon, authenticated;
+
+-- conferência (deve vir true)
+select 'check_names' as item, exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname = 'check_names') as ok;

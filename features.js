@@ -237,12 +237,12 @@
     gear: ico('<circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>')
   };
   const NAV = [
+    ['friends', 'Online', 'Online'],
     ['lessons', 'Aulas', 'Aulas'],
     ['challenges', 'Desafios', 'Desafios'],
     ['play', 'Encontre um desafiante', 'Batalhar'],
     ['review', 'Revisão', 'Revisão'],
-    ['analyze', 'Analisar posição', 'Analisar'],
-    ['friends', 'Online', 'Online']
+    ['analyze', 'Analisar posição', 'Analisar']
   ];
   const ROUTES = { home: 'inicio', lessons: 'aulas', challenges: 'desafios', play: 'jogar', review: 'revisao', analyze: 'analise', settings: 'config', friends: 'online' };
 
@@ -250,7 +250,7 @@
     const nav = byId('appnav');
     if (nav) {
       nav.innerHTML = `<button class="nav-home" data-fx="nav-home" data-nav="home">${ICON.home}<span>Início</span></button>
-        <div class="nav-modes">${NAV.map(([id, long, short]) => `<button data-fx="nav-${id}" data-nav="${id}">${ICON[id]}<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span></button>`).join('')}</div>
+        <div class="nav-modes">${NAV.map(([id, long, short]) => `<button data-fx="nav-${id}" data-nav="${id}"${id === 'friends' ? ' class="nav-online"' : ''}>${ICON[id]}<span class="lbl-long">${long}</span><span class="lbl-short">${short}</span></button>`).join('')}</div>
         <button class="nav-settings" data-fx="nav-settings" data-nav="settings" title="Configurações">${ICON.gear}<span>Configurações</span></button>`;
     }
     const hr = document.querySelector('header .hr');
@@ -425,7 +425,9 @@
       ['Revisão', 'review', 'Cole um PGN ou revise suas partidas recentes.'],
       ['Analisar posição', 'analyze', 'Monte uma posição e peça a dica do Stockfish.']
     ];
-    return `<section class="feature-page home-hero"><div class="hero-copy"><p class="eyebrow">Seu clube de xadrez</p><h1>Treine. Jogue. Evolua.</h1><p>Pratique táticas, aprenda aberturas jogando e acompanhe suas partidas, no seu ritmo.</p><div class="row hero-actions"><button class="pri" data-fx="nav-lessons">Continuar aprendendo</button><button data-fx="nav-challenges">Resolver um desafio</button></div></div>${heroBoard()}</section>
+    // chamada da Arena online no topo do início (desenhada pelo online.js)
+    let arena = ''; try { arena = window.DCOnline && window.DCOnline.arenaHtml ? window.DCOnline.arenaHtml() : ''; } catch (_) {}
+    return arena + `<section class="feature-page home-hero"><div class="hero-copy"><p class="eyebrow">Seu clube de xadrez</p><h1>Treine. Jogue. Evolua.</h1><p>Pratique táticas, aprenda aberturas jogando e acompanhe suas partidas, no seu ritmo.</p><div class="row hero-actions"><button class="pri" data-fx="nav-lessons">Continuar aprendendo</button><button data-fx="nav-challenges">Resolver um desafio</button></div></div>${heroBoard()}</section>
       <div class="feature-stats"><div class="feature-stat"><span class="stat-value">${esc(p.games)}</span><span class="stat-label">Partidas jogadas</span></div><div class="feature-stat"><span class="stat-value">${esc(p.w)}–${esc(p.d)}–${esc(p.l)}</span><span class="stat-label">Vitórias · empates · derrotas</span></div><div class="feature-stat"><span class="stat-value">${esc(p.rating)}</span><span class="stat-label">Rating nas batalhas · ${winRate}% vitórias</span>${sparkline(ratings)}</div><div class="feature-stat"><span class="stat-value">${esc(state.puzzles.rating)}</span><span class="stat-label">Rating de desafios · sequência ${esc(state.puzzles.streak || 0)}</span></div></div>
       <div class="home-columns"><section class="feature-section"><div class="section-heading"><h2>Partidas recentes</h2><button class="feature-link" data-fx="nav-play">Jogar agora</button></div><div class="game-history">${recentGamesHtml(6)}</div></section>
       <section class="feature-section"><div class="section-heading"><h2>Escolha seu próximo passo</h2></div>${lesson ? `<button class="next-lesson" data-fx="start-lesson" data-lesson-id="${esc(lesson.id)}" data-side="${esc(lesson.s)}"><span class="mode-icon">${ICON.lessons}</span><span><small>Aula sugerida</small><b>${esc(lesson.t)}</b><em>${esc(lesson.i)}</em></span></button>` : ''}<div class="home-mode-grid">${modeCards.map(([title, id, text]) => `<button class="home-mode" data-fx="nav-${id}"><span class="mode-icon" aria-hidden="true">${ICON[id]}</span><span><b>${title}</b>${text ? `<small>${text}</small>` : ""}</span></button>`).join('')}</div><div class="subtle-box progress-line">Aulas concluídas: <b>${esc(state.lessons.completed)}</b> · Desafios resolvidos: <b>${esc(state.puzzles.solved)}</b></div></section></div>

@@ -1179,3 +1179,38 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 #dc-news .dcn-list small{display:block;opacity:.85;color:inherit;line-height:1.35}
 #dc-news .dcn-act{justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){#dc-news .dcn-cagnus{width:80px;top:-26px}#dc-news h2{font-size:20px;padding-right:80px}#dc-news .eyebrow{padding-right:80px}#dc-news .dcn-act button{flex:1}}
+
+/* entrar com Google */
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:4px 0 2px;border-radius:10px!important;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font:600 15px/1.2 Nunito,system-ui,sans-serif!important;box-shadow:0 1px 2px rgba(0,0,0,.25)!important;text-transform:none!important;letter-spacing:0!important}
+.google-btn:hover{background:#f7f8f8!important}
+.google-btn svg{flex:none}
+.gate-or{display:flex;align-items:center;gap:10px;margin:8px 0 2px;opacity:.75;font-size:13px}
+.gate-or::before,.gate-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+
+/* Arena online no início */
+.home-arena{position:relative;display:flex;align-items:center;gap:18px;margin:0 0 16px;padding:22px 24px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(120deg,#1b2a8f 0%,#5b2bb5 55%,#c2185b 100%);box-shadow:0 0 0 3px #0a1240,0 0 0 6px #ffd23f,8px 10px 0 4px rgba(8,12,40,.35)}
+.home-arena::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px);pointer-events:none}
+.home-arena .arena-copy{flex:1;min-width:0;position:relative;z-index:1}
+.home-arena .eyebrow{color:#ffd23f!important}
+.home-arena h2{font-size:clamp(24px,3.2vw,36px);margin:4px 0 8px;color:#fff;text-shadow:3px 3px 0 rgba(10,18,64,.6)}
+.home-arena .arena-live{margin:0 0 14px;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.home-arena .arena-live b{color:#ffd23f;font-family:Nunito,system-ui,sans-serif;font-size:18px}
+.home-arena .arena-actions{gap:10px;flex-wrap:wrap}
+.home-arena .arena-actions .pri{min-height:54px;padding:10px 26px;font-size:18px;animation:arenaglow 1.8s ease-in-out infinite}
+@keyframes arenaglow{50%{box-shadow:0 0 0 3px #ffd23f,0 0 22px rgba(255,210,63,.8)}}
+.home-arena .arena-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;align-self:flex-end;margin-bottom:-22px}
+.home-arena .arena-cagnus{display:block;width:170px;height:auto;margin:0}
+.home-arena .arena-faces{display:flex}
+.home-arena .arena-face .ol-face{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #fff;margin-left:-8px;background-color:#fff}
+@media(max-width:700px){.home-arena{flex-direction:column;align-items:stretch;text-align:center;padding:18px 16px 0}.home-arena .arena-live,.home-arena .arena-actions{justify-content:center}.home-arena .arena-side{align-self:center;margin:4px 0 0}.home-arena .arena-cagnus{width:130px}.home-arena .arena-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.home-arena .arena-actions .pri{animation:none}}
+
+/* item Online do menu em destaque */
+#appnav .nav-online:not([aria-current="page"]){color:#ffe066}
+#appnav .nav-online::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#3ddc6b;box-shadow:0 0 0 2px rgba(0,0,0,.3);animation:olpulse 1.4s ease-in-out infinite}
+
+/* mudar nome no perfil */
+.ol-edit{background:none!important;border:0!important;box-shadow:none!important;padding:2px 6px!important;min-height:0!important;font-size:20px;vertical-align:middle;cursor:pointer}
+.ol-nick-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
+.ol-nick-form input{flex:1;min-width:160px;max-width:300px;min-height:46px;font-size:20px;font-weight:700}
+.ol-nick-form .gate-err{width:100%;margin:0}

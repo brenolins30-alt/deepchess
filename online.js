@@ -52,7 +52,7 @@
       if (missing.length) remember(await c.profilesById(missing));
       data.loaded = true;
     } catch (e) { console.warn('DeepChess online:', e); data.err = c.errText(e); }
-    badge(); header();
+    badge(); header(); paintArena();
     if (onScreen() && view.name !== 'game') paint();
   }
   const myInvites = () => data.games.filter(g => g.status === 'waiting' && g.invited === meId());
@@ -175,6 +175,31 @@
   }
   addEventListener('pagehide', () => { if (search.on) stopSearch(); });
 
+  /* ------------------------------------------------------------------ chamada no início */
+  function arenaHtml() {
+    const c = C(); if (!c || !c.on || !c.me) return '';
+    const others = data.online.filter(p => p.id !== meId()), me = who(meId()) || c.me;
+    const faces = others.slice(0, 5).map(p => `<span class="arena-face" title="${esc(p.nick)}">${face(p, 'piscadinha')}</span>`).join('');
+    const n = others.length;
+    return `<section class="home-arena" id="home-arena"><div class="arena-copy"><p class="eyebrow">⚔ Arena online</p><h2>Jogue contra pessoas de verdade</h2>
+      <p class="arena-live"><span class="ol-live">AO VIVO</span> <span class="arena-count">${n ? `<b>${n}</b> ${n > 1 ? 'jogadores online agora' : 'jogador online agora'}` : 'Seja o primeiro a entrar na arena agora'}</span> · <span>seu rating online <b>${esc(me.online_rating)}</b></span></p>
+      <div class="row arena-actions"><button class="pri big" data-ol-home="search">⚔ Procurar partida</button><button data-ol-home="hub">Ver quem está online</button></div></div>
+      <div class="arena-side" aria-hidden="true">${faces ? `<div class="arena-faces">${faces}</div>` : ''}<img class="arena-cagnus" src="assets/cagnus/apontando.webp" alt="" width="150" height="150"></div></section>`;
+  }
+  function paintArena() {
+    const html = arenaHtml(); if (!html) return;
+    const el = document.getElementById('home-arena');
+    // o início pode ter sido desenhado antes da conta carregar: coloca a chamada no topo
+    if (!el) { if (FX() && FX().screen === 'home') { const fv = document.getElementById('feature-view'); if (fv && fv.firstElementChild) fv.insertAdjacentHTML('afterbegin', html); } return; }
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    const fresh = tmp.firstElementChild; if (fresh && fresh.innerHTML !== el.innerHTML) el.innerHTML = fresh.innerHTML;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-ol-home]'); if (!b) return;
+    e.preventDefault();
+    if (b.dataset.olHome === 'search') window.DCOnline.search(); else { view = { name: 'hub' }; FX().go('friends'); }
+  });
+
   function relation(p) {
     if (!p) return 'none';
     if (p.id === meId()) return 'me';
@@ -195,8 +220,8 @@
   }
   function profileHtml() {
     const p = view.p;
-    if (view.loading) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button><h1>Perfil</h1></div><div class="subtle-box">Carregando…</div>`;
-    if (!p) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button><h1>Perfil</h1></div><div class="subtle-box">Jogador não encontrado.</div>`;
+    if (view.loading) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Online</button><h1>Perfil</h1></div><div class="subtle-box">Carregando…</div>`;
+    if (!p) return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Online</button><h1>Perfil</h1></div><div class="subtle-box">Jogador não encontrado.</div>`;
     const since = p.created_at ? new Date(p.created_at).toLocaleDateString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR', { month: 'long', year: 'numeric' }) : '';
     const r = relation(p);
     const games = view.games || [];
@@ -206,10 +231,10 @@
       const [lab, cls] = { win: ['Vitória', 'win'], loss: ['Derrota', 'loss'], draw: ['Empate', 'draw'] }[res];
       return `<div class="history-row"><div class="history-main"><div class="history-title">vs ${esc(opp ? opp.nick : '?')} · ${mine === 'w' ? 'de brancas' : 'de pretas'}</div><div class="history-meta">${esc(new Date(g.updated_at).toLocaleDateString(({ en: 'en-US', es: 'es' })[window.DCI18N && DCI18N.lang] || 'pt-BR', { day: '2-digit', month: 'short' }))} · ${Math.ceil((g.moves || []).length / 2)} lances · ${esc(g.reason || '')}</div></div><div class="history-side"><span class="history-result ${cls}">${lab}</span><button class="feature-link" data-ol="review" data-g="${g.id}">Revisar</button></div></div>`;
     };
-    return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Amigos</button></div>
+    return `<div class="ol-head"><button class="feature-link" data-ol="hub">◀ Online</button></div>
       <section class="feature-section ol-profile">
         <div class="ol-prof-top"><img class="ol-prof-av" src="${cast() && p.char ? cast().avatarUrl(p.char) : ''}" alt="" width="180" height="180">
-          <div class="ol-prof-id"><p class="eyebrow">${r === 'me' ? 'Seu perfil' : r === 'friend' ? 'Amigo' : 'Jogador'}${isOnline(p) && r !== 'me' ? ' · <span class="ol-on">online agora</span>' : ''}</p><h1>${esc(p.nick)}</h1><p class="mu">@${esc(p.username)}${charName(p) ? ' · joga como <b>' + esc(charName(p)) + '</b>' : ''}${since ? ' · no DeepChess desde ' + esc(since) : ''}</p>
+          <div class="ol-prof-id"><p class="eyebrow">${r === 'me' ? 'Seu perfil' : r === 'friend' ? 'Amigo' : 'Jogador'}${isOnline(p) && r !== 'me' ? ' · <span class="ol-on">online agora</span>' : ''}</p>${r === 'me' && view.editNick ? `<form class="ol-nick-form" data-ol-form="nick"><input id="ol-nick" name="nick" maxlength="16" value="${esc(view.nickDraft != null ? view.nickDraft : p.nick)}" aria-label="Novo nome" autocomplete="nickname"><button class="pri" type="submit" ${view.nickBusy ? 'disabled' : ''}>${view.nickBusy ? 'Salvando…' : 'Salvar'}</button><button type="button" data-ol="nick-cancel">Cancelar</button><p class="gate-err" role="alert">${esc(view.nickErr || '')}</p></form>` : `<h1>${esc(p.nick)}${r === 'me' ? ' <button class="ol-edit" data-ol="edit-nick" title="Mudar nome" aria-label="Mudar nome">✏️</button>' : ''}</h1>`}<p class="mu">@${esc(p.username)}${charName(p) ? ' · joga como <b>' + esc(charName(p)) + '</b>' : ''}${since ? ' · no DeepChess desde ' + esc(since) : ''}</p>
           <div class="ol-faces">${p.char ? ['risada', 'oculos-escuros', 'travessura', 'carinho'].map(x => face(p, x)).join('') : ''}</div>
           <div class="row ol-prof-act">${relationButtons(p, true)}</div></div></div>
         ${statChips(p)}
@@ -520,6 +545,8 @@
         case 'add-friend': b.disabled = true; await c.requestFriend(b.dataset.u); toast('Pedido de amizade enviado!'); await refresh(); return view.name === 'profile' ? paint() : null;
         case 'accept-friend': b.disabled = true; await c.acceptFriend(+b.dataset.f); toast('Agora vocês são amigos!'); await refresh(); return paint();
         case 'remove-friend': b.disabled = true; await c.removeFriend(+b.dataset.f); await refresh(); return paint();
+        case 'edit-nick': view.editNick = true; view.nickErr = ''; view.nickDraft = null; paint(); { const i = root.querySelector('#ol-nick'); if (i) { i.focus(); i.select(); } } return;
+        case 'nick-cancel': view.editNick = false; return paint();
         case 'unfriend':
           if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tem certeza? Toque de novo'; return; }
           await c.removeFriend(+b.dataset.f); toast('Amizade desfeita.'); await refresh(); return paint();
@@ -586,6 +613,17 @@
     if (b && b.dataset.ol !== 'close-bg') { e.preventDefault(); return act(b.dataset.ol, b); }
     const sq = t.closest('#ol-bd .sq');
     if (sq && !dragged) tapSquare(sq.dataset.s);
+  });
+  document.addEventListener('submit', async e => {
+    const f = e.target; if (!f.matches || !f.matches('[data-ol-form="nick"]')) return;
+    e.preventDefault();
+    const nick = String(new FormData(f).get('nick') || '').trim();
+    view.nickDraft = nick; view.nickBusy = true; view.nickErr = ''; paint();
+    const r = await C().changeNick(nick);
+    view.nickBusy = false;
+    if (r.error) { view.nickErr = r.error; paint(); const i = root.querySelector('#ol-nick'); if (i) i.focus(); return; }
+    toast('Nome alterado!'); remember([r.me]); view.p = r.me; view.editNick = false; paint(); header();
+    try { window.DeepchessProfile && window.DeepchessProfile.refresh && window.DeepchessProfile.refresh(); } catch (_) {}
   });
   document.addEventListener('input', e => { if (game && e.target.closest && e.target.closest('.ol-chat-form')) game.draft = e.target.value; });
   document.addEventListener('submit', async e => {
@@ -687,7 +725,7 @@
   }
   let lastUser = null;
   function onCloud() {
-    header();
+    header(); try { paintArena(); } catch (_) {}
     const id = meId();
     if (id === lastUser) return; lastUser = id;
     data.fs = { friends: [], incoming: [], outgoing: [] }; data.games = []; data.results = null;
@@ -695,7 +733,7 @@
     startWatching();
   }
   let ticks = 0;
-  setInterval(() => { ticks++; if (!meId() || document.visibilityState !== 'visible') return; if ((onScreen() && view.name === 'hub') || ticks % 3 === 0) refresh(); }, 8000);
+  setInterval(() => { ticks++; if (!meId() || document.visibilityState !== 'visible') return; if ((onScreen() && view.name === 'hub') || (FX() && FX().screen === 'home') || ticks % 3 === 0) refresh(); }, 8000);
 
   /* ------------------------------------------------------------------ cabeçalho: rating online em destaque */
   function header() {
@@ -718,8 +756,11 @@
       if (C() && C().on && C().me) refresh();
     },
     playing: () => !!(game && game.color && game.row.status === 'active'),
+    arenaHtml,
+    search: clock => { if (clock != null) search.clock = clock; view = { name: 'hub' }; if (FX().screen !== 'friends') FX().go('friends'); startSearch(); },
     header,
     openGame, openProfile: u => { FX().go('friends'); return openProfile(u); },
+    editName: () => { const c = C(); if (!c || !c.me) return; FX().go('friends'); openProfile(c.me.username).then(() => { view.editNick = true; paint(); const i = root && root.querySelector('#ol-nick'); if (i) { i.focus(); i.select(); } }); },
     get game() { return game; }
   };
   function boot() {

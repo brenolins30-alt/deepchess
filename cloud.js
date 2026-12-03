@@ -96,8 +96,10 @@
     const uid = session && session.user && session.user.id; if (!uid) { me = null; return null; }
     me = must(await sb.from('profiles').select(PROFILE_COLS).eq('id', uid).maybeSingle());
     if (!me) {
-      // a conta existe mas o perfil não foi criado (ex.: caiu a internet no cadastro): cria agora
       const md = (session.user.user_metadata) || {};
+      // entrou com o Google e ainda não escolheu nickname e usuário: o profile.js mostra o formulário
+      if (!md.username) { api.needsProfile = { name: md.full_name || md.name || '', email: session.user.email || '' }; return null; }
+      // a conta existe mas o perfil não foi criado (ex.: caiu a internet no cadastro): cria agora
       const username = md.username || String(session.user.email || '').split('@')[0];
       me = must(await sb.from('profiles').insert({ id: uid, username, nick: (meta && meta.nick) || md.nick || username, ...statsFromLocal() }).select(PROFILE_COLS).single());
     }
@@ -117,8 +119,9 @@
     async signUp(username, pass, nick) {
       const u = String(username).trim().toLowerCase();
       try {
-        const taken = must(await sb.from('profiles').select('id').eq('username', u).maybeSingle());
-        if (taken) return { error: 'Esse usuário já existe. Escolha outro ou entre com ele.' };
+        const taken = await api.nameTaken(nick, u);
+        if (taken === 'user') return { error: 'Esse usuário já existe. Escolha outro ou entre com ele.' };
+        if (taken === 'nick') return { error: 'Esse nickname já está sendo usado. Escolha outro.' };
         const d = must(await sb.auth.signUp({ email: MAIL(u), password: pass, options: { data: { username: u, nick } } }));
         session = d.session;
         if (!session) { const s = await sb.auth.signInWithPassword({ email: MAIL(u), password: pass }); if (s.error) return { error: err(s.error) }; session = s.data.session; }
@@ -141,10 +144,53 @@
         return { me, reload };
       } catch (e) { return { error: err(e) }; }
     },
+    // login com o Google (configurado no Supabase em Authentication → Providers → Google)
+    google: false,
+    needsProfile: null,
+    async signInGoogle() {
+      try { sessionStorage.setItem('dc-skip-intro', '1'); } catch (_) {}
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      if (error) { try { sessionStorage.removeItem('dc-skip-intro'); } catch (_) {} return { error: err(error, 'Não deu para entrar com o Google agora.') }; }
+      return {};
+    },
+    // conta do Google: escolhe nickname e usuário e cria o perfil
+    async finishProfile(username, nick) {
+      const u = String(username).trim().toLowerCase();
+      try {
+        const taken = await api.nameTaken(nick, u);
+        if (taken === 'user') return { error: 'Esse usuário já existe. Escolha outro.' };
+        if (taken === 'nick') return { error: 'Esse nickname já está sendo usado. Escolha outro.' };
+        me = must(await sb.from('profiles').insert({ id: session.user.id, username: u, nick, ...statsFromLocal() }).select(PROFILE_COLS).single());
+        api.needsProfile = null; cacheProfile();
+        const reload = await pullProgress(true);
+        startSync(); emit();
+        return { me, reload };
+      } catch (e) { return { error: err(e) }; }
+    },
     async signOut() {
       try { await pushProgress(true); } catch (_) {}
       try { await sb.auth.signOut(); } catch (_) {}
-      me = null; session = null; ls.set('xr_session', null); stopSync(); emit();
+      me = null; session = null; api.needsProfile = null; ls.set('xr_session', null); stopSync(); emit();
+    },
+    // o nome que aparece no perfil: 3 a 16 caracteres e ninguém mais pode estar usando
+    // usa a função check_names do servidor (atualização 4); sem ela, confere direto na tabela
+    async nameTaken(nick, user) {
+      const r = await sb.rpc('check_names', { n: nick || null, u: user || null });
+      if (!r.error) return r.data || null;
+      if (user && must(await sb.from('profiles').select('id').eq('username', String(user).toLowerCase()).maybeSingle())) return 'user';
+      if (nick) { const q = String(nick).replace(/[\\%_]/g, m => '\\' + m); const rows = must(await sb.from('profiles').select('id').ilike('nick', q).limit(5)) || []; if (rows.some(x => !me || x.id !== me.id)) return 'nick'; }
+      return null;
+    },
+    async nickTaken(nick) { return (await api.nameTaken(nick, null)) === 'nick'; },
+    async changeNick(nick) {
+      nick = String(nick || '').replace(/\s+/g, ' ').trim();
+      if (nick.length < 3 || nick.length > 16) return { error: 'O nome precisa ter de 3 a 16 caracteres.' };
+      if (me && nick === me.nick) return { me };
+      try {
+        if (await api.nickTaken(nick)) return { error: 'Esse nome já está sendo usado. Escolha outro.' };
+        me = must(await sb.from('profiles').update({ nick }).eq('id', me.id).select(PROFILE_COLS).single());
+        cacheProfile(); emit(); return { me };
+      } catch (e) { return { error: err(e) }; }
     },
     async setChar(c) {
       try { me = must(await sb.from('profiles').update({ char: c }).eq('id', me.id).select(PROFILE_COLS).single()); cacheProfile(); emit(); return { me }; }
@@ -248,6 +294,9 @@
       if (!(await reachable())) return api;
       sb = window.__dcFakeSupabase ? window.__dcFakeSupabase() : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'dc-auth' } });
       api.on = true;
+      // o botão do Google só aparece quando o provedor está ligado no Supabase
+      if (window.__dcFakeSupabase) api.google = !!window.__dcFakeGoogle;
+      else { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000); try { const j = await (await fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_ANON_KEY }, signal: ctl.signal })).json(); api.google = !!(j && j.external && j.external.google); } catch (_) {} clearTimeout(t); }
       const s = await sb.auth.getSession();
       session = s && s.data && s.data.session;
       if (session) {

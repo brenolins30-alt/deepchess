@@ -18,6 +18,12 @@ CONTAS NA NUVEM (SUPABASE)
   e senha; por baixo, cada conta usa o e-mail interno <usuario>@users.deepchess.app).
 - Quem já tinha perfil só no aparelho vê "Leve seu perfil para a nuvem": cria uma senha
   e o perfil, o personagem e o progresso vão para a conta.
+- Login com Google: botão "Entrar com Google" aparece sozinho quando o provedor Google está
+  ligado no Supabase (Authentication → Providers → Google). Na primeira vez a pessoa escolhe
+  nickname e usuário.
+- Nomes únicos: supabase/deepchess-v4-nomes.sql (função check_names). O nome do perfil pode ser
+  trocado em Meu perfil (✏️) ou no menu do avatar → "Mudar nome".
+- Prévia do link (WhatsApp, redes): og-image.jpg + tags og:/twitter: no index.html.
 - Entrar em outro aparelho traz o progresso da conta (a página recarrega uma vez).
 
 COMO TESTAR NO SEU COMPUTADOR
