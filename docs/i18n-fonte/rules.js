@@ -15,6 +15,8 @@ module.exports = String.raw`[
  [/^casa vazia, casa ([a-h][1-8])$/, m=>'empty square, square '+m[1], m=>'casilla vacía, casilla '+m[1]],
  [/^\/(\d+) estrelas$/, m=>'/'+m[1]+' stars', m=>'/'+m[1]+' estrellas'],
  [/^por (xeque-mate|desistência|afogamento|material insuficiente|repetição|regra dos 50 lances|tempo esgotado|tempo)$/, (m,t)=>'by '+t(m[1]), (m,t)=>'por '+t(m[1])],
+ [/^Capítulo (\d+)$/, m=>'Chapter '+m[1], m=>'Capítulo '+m[1]],
+ [/^Rating (\d+)$/, m=>'Rating '+m[1], m=>'Rating '+m[1]],
  [/^Área (\d)$/, m=>'Area '+m[1], m=>'Área '+m[1]],
  [/^Continuar história · (.+)$/, (m,t)=>'Continue story · '+t(m[1]), (m,t)=>'Continuar historia · '+t(m[1])],
  [/^📖 Modo História · (.+)$/, (m,t)=>'📖 Story Mode · '+t(m[1]), (m,t)=>'📖 Modo Historia · '+t(m[1])],
