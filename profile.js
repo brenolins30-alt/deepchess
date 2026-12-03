@@ -5,13 +5,494 @@
      neste aparelho cria uma senha e leva o perfil (e o personagem) para a nuvem.
    - Sem servidor (ex.: versão de teste no Claude), o perfil fica NESTE aparelho
      (localStorage "xr_profile", senha só como hash SHA-256 com sal).
-   - Depois do cadastro, o Cagnus apresenta os 13 personagens e o jogador escolhe
+   - Depois do cadastro, o Cagnus apresenta os 14 personagens e o jogador escolhe
      um (escolha definitiva). Sem perfil completo, o site fica bloqueado.
    - window.DeepchessCast expõe o elenco para o jogo (expressões e falas).
    ========================================================================== */
 (function () {
   'use strict';
-  const DATA = {"ordem": ["muralha", "byte", "brisa", "grave", "corvo", "rumo", "faisca", "cometa", "porca", "prisma", "hera", "dama-de-ferro", "reflexo"], "expr": ["risada", "confusao", "choro", "oculos-escuros", "desanimo", "travessura", "piscadinha", "carinho", "irritacao", "susto", "raiva", "nervosismo"], "cast": {"muralha": {"nome": "Tonhão", "tipo": "Fortão abobalhado", "reacoes": {"inicio_partida": "risada", "deu_xeque": "susto", "recebeu_xeque": "susto", "capturou_peca": "risada", "perdeu_peca": "confusao", "perdeu_peca_importante": "choro", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "risada", "derrota": "desanimo", "empate": "carinho"}, "falas": {"inicio_partida": "Bora! Deixa eu levantar esse peão primeiro.", "deu_xeque": "Xeque? Fui eu mesmo?", "recebeu_xeque": "Opa! Meu rei também entra no treino?", "capturou_peca": "Peguei! Essa nem pesou.", "perdeu_peca": "Ué. Tava aqui agora mesmo.", "perdeu_peca_importante": "Minha dama! Eu gostava dela.", "cometeu_erro": "Eu pensei. Só pensei pro outro lado.", "executou_tatica": "Viu? Essa aí eu pensei mesmo.", "vitoria": "Ganhei! Agora posso comer?", "derrota": "Perdi? Então a gente faz mais uma série.", "empate": "Empate! Dois fortes. Faz sentido."}, "intro": "Este é o <b>Tonhão</b>. Forte como uma torre e… rápido como uma torre também. Gentil, fala pouco e conta as peças no dedo. Ri das piadas dois segundos depois: contei uma em 2019 e ele ainda está rindo.", "pose": "explicando"}, "byte": {"nome": "Wesley", "tipo": "Nerdola desengonçado", "reacoes": {"inicio_partida": "nervosismo", "deu_xeque": "travessura", "recebeu_xeque": "nervosismo", "capturou_peca": "piscadinha", "perdeu_peca": "confusao", "perdeu_peca_importante": "choro", "cometeu_erro": "nervosismo", "executou_tatica": "travessura", "vitoria": "risada", "derrota": "desanimo", "empate": "confusao"}, "falas": {"inicio_partida": "Oi. Eu trouxe três aberturas e zero habilidade social.", "deu_xeque": "Xeque! Tá, essa parte rodou.", "recebeu_xeque": "Pera, pera. Eu não testei esse caso.", "capturou_peca": "Captura confirmada. Gente, funcionou mesmo!", "perdeu_peca": "Tem como desfazer só a parte humilhante?", "perdeu_peca_importante": "Perdi a dama. Essa falha é difícil de esconder.", "cometeu_erro": "Achei o bug. Era eu.", "executou_tatica": "Achei a tática! Eu treinei isso ontem. Quer dizer, hoje de madrugada.", "vitoria": "Vitória! Vou salvar o replay antes que alguém duvide.", "derrota": "Derrota registrada. O replay pode ficar só comigo?", "empate": "Empate. Eu tinha previsto tudo, menos o empate."}, "intro": "<b>Wesley</b>, nerd de carteirinha. Decora padrões, caça garfos e fala difícil quando fica nervoso, ou seja, sempre. Calcula tanto que às vezes esquece a ameaça na frente do nariz. Eu nunca esqueço. Só pra constar.", "pose": "apontando"}, "brisa": {"nome": "Tiziu", "tipo": "Maconheiro noiado", "reacoes": {"inicio_partida": "nervosismo", "deu_xeque": "confusao", "recebeu_xeque": "susto", "capturou_peca": "piscadinha", "perdeu_peca": "nervosismo", "perdeu_peca_importante": "susto", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "desanimo", "empate": "piscadinha"}, "falas": {"inicio_partida": "Suave. Só me diz se tu também ouviu esse clique.", "deu_xeque": "Foi xeque? Eu achei que o cavalo tava só passando.", "recebeu_xeque": "Pera. O rei tava ouvindo a gente?", "capturou_peca": "Peguei a peça. Ela pode voltar sozinha?", "perdeu_peca": "Eu sabia que tinha alguma coisa estranha nessa casa.", "perdeu_peca_importante": "A dama sumiu. Até agora eu achava que era distração minha.", "cometeu_erro": "Eu vi outra linha. Não sei de onde ela veio.", "executou_tatica": "Eu sabia que tinha uma pegadinha. Dessa vez era minha.", "vitoria": "Ganhei? Confere aí que eu confio em ti. Mais ou menos.", "derrota": "Perdi. Eu tava desconfiando da peça errada.", "empate": "Empate é bom. Ninguém precisa dar explicação."}, "intro": "<b>Tiziu</b>. Desconfiado, ouve barulho onde não tem e acha que todo lance é armadilha. Às vezes é mesmo! Quando uma jogada chama a atenção dele, improvisa como ninguém. Ninguém além de mim, claro.", "pose": "pensando"}, "grave": {"nome": "Kelvinho", "tipo": "DJ espalhafatoso", "reacoes": {"inicio_partida": "risada", "deu_xeque": "risada", "recebeu_xeque": "susto", "capturou_peca": "travessura", "perdeu_peca": "irritacao", "perdeu_peca_importante": "choro", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "choro", "empate": "carinho"}, "falas": {"inicio_partida": "Prepara o ouvido. Hoje o peão abre o show.", "deu_xeque": "Xeque! Solta o grave!", "recebeu_xeque": "Eita! Meu rei entrou fora do tempo.", "capturou_peca": "Capturei no contratempo. Escutou?", "perdeu_peca": "Opa. Cortaram meu solo.", "perdeu_peca_importante": "Minha dama saiu antes do bis. Desse jeito dói.", "cometeu_erro": "Foi mal. Essa mixagem saiu torta.", "executou_tatica": "Essa entrou no ritmo. Pode repetir no replay!", "vitoria": "Vitória! Essa merece um bis.", "derrota": "Perdi. Faz um silêncio aí de três segundos. Pronto, passou.", "empate": "Empate. A gente divide o palco."}, "intro": "<b>Kelvinho</b>, o DJ. Transforma cada lance num show e anuncia captura como se fosse o drop da música. Gosta de jogar em sequência e fechar a partida com estilo. Estilo ele tem. Terno dourado, não.", "pose": "aprovando"}, "corvo": {"nome": "Edgar", "tipo": "Gótico de mau humor", "reacoes": {"inicio_partida": "irritacao", "deu_xeque": "travessura", "recebeu_xeque": "irritacao", "capturou_peca": "irritacao", "perdeu_peca": "desanimo", "perdeu_peca_importante": "desanimo", "cometeu_erro": "desanimo", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "desanimo", "empate": "irritacao"}, "falas": {"inicio_partida": "O tabuleiro está pronto. Infelizmente, eu também.", "deu_xeque": "Xeque. A desgraça tem endereço.", "recebeu_xeque": "Xeque no meu rei. Que deselegante.", "capturou_peca": "Mais uma peça a menos neste mundo.", "perdeu_peca": "Outra ausência. Vou me acostumar.", "perdeu_peca_importante": "Minha dama se foi. Pelo menos entrou no clima.", "cometeu_erro": "Trágico. E pior: previsível.", "executou_tatica": "Uma armadilha. Sempre gostei de finais infelizes.", "vitoria": "Ganhei. Agora posso voltar ao silêncio.", "derrota": "Perdi. O figurino estava certo para a ocasião.", "empate": "Empate. Até o destino ficou sem opinião."}, "intro": "<b>Edgar</b>. Gótico, cansado e dramático: perder um peão, pra ele, é tragédia em três atos. Prefere posições fechadas e incomoda aos pouquinhos até a hora de abrir o jogo. Respeito o drama.", "pose": "corrigindo"}, "rumo": {"nome": "Josué", "tipo": "Aventureiro perdido", "reacoes": {"inicio_partida": "piscadinha", "deu_xeque": "risada", "recebeu_xeque": "susto", "capturou_peca": "piscadinha", "perdeu_peca": "confusao", "perdeu_peca_importante": "nervosismo", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "desanimo", "empate": "carinho"}, "falas": {"inicio_partida": "Eu trouxe mapa. Botar ele do lado certo já ajuda.", "deu_xeque": "Xeque! Eu disse que por aqui chegava.", "recebeu_xeque": "Opa, emboscada. Vou chamar de desvio.", "capturou_peca": "Achado na trilha. Posso ficar?", "perdeu_peca": "Minha peça pegou um atalho sem mim.", "perdeu_peca_importante": "Perdi a dama. Agora, sim, eu devia ter lido o mapa.", "cometeu_erro": "Era a outra esquerda.", "executou_tatica": "Viu? Esse caminho não tava nem no mapa.", "vitoria": "Vitória! Sabia exatamente onde tava indo. Quase.", "derrota": "Perdi. Cheguei no lugar errado com muita confiança.", "empate": "Empate. A volta é por conta de quem trouxe a bússola."}, "intro": "<b>Josué</b>, o aventureiro. Jura que conhece um atalho pra tudo e, quando se perde, diz que está descobrindo uma rota nova. Abre caminho pelas laterais. Ótimo pra quem gosta de improviso. Só não peça direções.", "pose": "apontando"}, "faisca": {"nome": "Rebeca", "tipo": "Punk de pavio curto", "reacoes": {"inicio_partida": "irritacao", "deu_xeque": "travessura", "recebeu_xeque": "irritacao", "capturou_peca": "travessura", "perdeu_peca": "irritacao", "perdeu_peca_importante": "raiva", "cometeu_erro": "irritacao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "raiva", "empate": "piscadinha"}, "falas": {"inicio_partida": "Pode jogar. Eu só tenho cara de impaciente porque eu sou.", "deu_xeque": "Xeque. Agora presta atenção.", "recebeu_xeque": "Tu deu xeque mesmo? Tá. Respeito.", "capturou_peca": "Peguei. Tava frouxa, eu só puxei.", "perdeu_peca": "Ô, larga essa peça. Ah, tarde.", "perdeu_peca_importante": "Minha dama?! Agora tu arrumou assunto.", "cometeu_erro": "Ficou torto. Eu mesma apertei o parafuso errado.", "executou_tatica": "Abriu uma brecha. Eu enfiei o pé na porta.", "vitoria": "Ganhei. Posso sorrir agora ou vai ter reclamação?", "derrota": "Perdi. Tô calma. Revanche.", "empate": "Empate. Tu deu trabalho. Isso foi elogio."}, "intro": "<b>Rebeca</b>! Punk de pavio curto: pressiona cedo, arrisca sacrifícios e não tem paciência com posição travada. Respeita quem banca a jogada. Ela quase me respeita. Quase.", "pose": "alerta"}, "cometa": {"nome": "Gisleine", "tipo": "Pilota afobada", "reacoes": {"inicio_partida": "nervosismo", "deu_xeque": "risada", "recebeu_xeque": "susto", "capturou_peca": "piscadinha", "perdeu_peca": "nervosismo", "perdeu_peca_importante": "susto", "cometeu_erro": "nervosismo", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "desanimo", "empate": "risada"}, "falas": {"inicio_partida": "Aperta o cinto. Eu já apertei todos os outros botões.", "deu_xeque": "Xeque! Esse botão era o certo!", "recebeu_xeque": "Turbulência! Atenção, passageiros!", "capturou_peca": "Peça recolhida. A coleta foi quase planejada.", "perdeu_peca": "Perdi uma peça. A cabine ainda tá sob controle.", "perdeu_peca_importante": "Mayday. A dama ficou lá atrás.", "cometeu_erro": "Eu acelerei antes de olhar o painel.", "executou_tatica": "Manobra concluída! Agora é só conseguir pousar.", "vitoria": "Vitória! Pouso lindo. Ninguém viu o começo, né?", "derrota": "Perdi. Pouso de emergência, sem feridos.", "empate": "Empate. O importante é que todo mundo pousou."}, "intro": "<b>Gisleine</b>, a pilota. Corajosa, acelerada e sempre jurando que o voo está sob controle. Adora ataque direto e às vezes esquece de proteger o próprio rei. Aperte o cinto.", "pose": "surpreso"}, "porca": {"nome": "Cleidinha", "tipo": "Inventora estabanada", "reacoes": {"inicio_partida": "risada", "deu_xeque": "susto", "recebeu_xeque": "susto", "capturou_peca": "risada", "perdeu_peca": "confusao", "perdeu_peca_importante": "choro", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "risada", "derrota": "desanimo", "empate": "carinho"}, "falas": {"inicio_partida": "Tá tudo montado. Sobrou uma pecinha, mas ignora.", "deu_xeque": "Deu xeque! Eu não sabia que fazia isso.", "recebeu_xeque": "Opa. Ligou a luz vermelha.", "capturou_peca": "Peça recolhida pra reaproveitamento.", "perdeu_peca": "Caiu uma peça. Será que era estrutural?", "perdeu_peca_importante": "Foi a dama. Era estrutural.", "cometeu_erro": "Eu inverti os fios. O lado que fumegou fui eu.", "executou_tatica": "A combinação funcionou! Essa engenhoca passou no teste.", "vitoria": "Funcionou! Ninguém mexe enquanto eu tiro uma foto.", "derrota": "O protótipo falhou. Pode trazer o próximo?", "empate": "Empatou. Dá pra chamar de teste bem-sucedido."}, "intro": "<b>Cleidinha</b>, a inventora. Vê uma engenhoca em cada posição e monta combinações com várias peças. Quando algo funciona por acidente, comemora ainda mais. Graxa na bochecha incluída.", "pose": "demonstrando"}, "prisma": {"nome": "Zuleica", "tipo": "Ilusionista canastrona", "reacoes": {"inicio_partida": "oculos-escuros", "deu_xeque": "travessura", "recebeu_xeque": "susto", "capturou_peca": "piscadinha", "perdeu_peca": "confusao", "perdeu_peca_importante": "choro", "cometeu_erro": "piscadinha", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "choro", "empate": "carinho"}, "falas": {"inicio_partida": "Escolha uma casa. Qualquer casa. Essa não, é minha.", "deu_xeque": "E agora, no centro do palco: xeque!", "recebeu_xeque": "O quê? Essa surpresa não tava no roteiro.", "capturou_peca": "Cadê a peça? Sumiu. Truque simples.", "perdeu_peca": "Calma, essa desaparição não era minha.", "perdeu_peca_importante": "A dama sumiu! Agora eu preciso do truque de trazer de volta.", "cometeu_erro": "Foi distração do público. Eu era o público.", "executou_tatica": "O truque tava bem na sua frente. Obrigada!", "vitoria": "Vitória! Aplausos de pé são opcionais. Só no papel.", "derrota": "Perdi! A tragédia de hoje foi improvisada.", "empate": "Empate. Dividimos os aplausos, mas eu faço a reverência primeiro."}, "intro": "<b>Zuleica</b>, a ilusionista. Faz suspense até pra mexer um peão, disfarça ameaças e adora lance intermediário. Errou? Era parte do show. Ela pede aplausos e eu aplaudo… por educação.", "pose": "dica"}, "hera": {"nome": "Iraci", "tipo": "Botânica distraída", "reacoes": {"inicio_partida": "carinho", "deu_xeque": "susto", "recebeu_xeque": "nervosismo", "capturou_peca": "risada", "perdeu_peca": "confusao", "perdeu_peca_importante": "choro", "cometeu_erro": "confusao", "executou_tatica": "piscadinha", "vitoria": "risada", "derrota": "desanimo", "empate": "carinho"}, "falas": {"inicio_partida": "Bora plantar uns peões? O meu já tá querendo sair.", "deu_xeque": "Xeque? Gente, cresceu mais do que eu esperava!", "recebeu_xeque": "Meu rei precisa de uma sombra. E de uma casa segura.", "capturou_peca": "Colhi uma! Fora de época, mas vale.", "perdeu_peca": "Essa peça não tinha criado raiz.", "perdeu_peca_importante": "A dama não resistiu, coitada. Eu devia ter protegido melhor.", "cometeu_erro": "Reguei a casa errada.", "executou_tatica": "Olha só, a ideia criou raiz!", "vitoria": "Deu flor! Quer dizer, deu vitória.", "derrota": "Perdi. Mas amanhã dá pra plantar de novo.", "empate": "Empate. A gente divide o canteiro."}, "intro": "<b>Iraci</b>, a botânica. Gentil e distraída, fala das peças como se fossem plantinhas e avança os peões com paciência, tudo bem conectado. Se você curte jogo tranquilo, ela floresce.", "pose": "explicando"}, "dama-de-ferro": {"nome": "Dona Helga", "tipo": "Estrategista rabugenta", "reacoes": {"inicio_partida": "irritacao", "deu_xeque": "oculos-escuros", "recebeu_xeque": "irritacao", "capturou_peca": "piscadinha", "perdeu_peca": "irritacao", "perdeu_peca_importante": "desanimo", "cometeu_erro": "irritacao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "desanimo", "empate": "piscadinha"}, "falas": {"inicio_partida": "Sente. E deixe o rei onde eu possa vê-lo.", "deu_xeque": "Xeque. Sim, eu já tinha visto.", "recebeu_xeque": "Finalmente. Uma ameaça de verdade.", "capturou_peca": "Captura limpa. Assim eu gosto.", "perdeu_peca": "Anotado. Essa peça vai fazer falta.", "perdeu_peca_importante": "Perder a dama assim é um desperdício. Principalmente a minha.", "cometeu_erro": "Foi um erro. Pode tirar essa cara de espanto.", "executou_tatica": "A armadilha estava pronta. Faltava você chegar.", "vitoria": "Vitória. Pode comemorar por mim.", "derrota": "Você venceu. Tire um minuto pra aproveitar.", "empate": "Empate justo. Não me faça repetir o elogio."}, "intro": "<b>Dona Helga</b>. Estrategista exigente, de poucas palavras e uma sobrancelha que fala por ela. Melhora as peças aos poucos e só ataca com a posição perfeita. Um elogio dela vale ouro. Quase o meu nível.", "pose": "preste-atencao"}, "reflexo": {"nome": "Raudinei", "tipo": "Cara de pôquer", "reacoes": {"inicio_partida": "oculos-escuros", "deu_xeque": "oculos-escuros", "recebeu_xeque": "irritacao", "capturou_peca": "piscadinha", "perdeu_peca": "irritacao", "perdeu_peca_importante": "desanimo", "cometeu_erro": "confusao", "executou_tatica": "travessura", "vitoria": "oculos-escuros", "derrota": "irritacao", "empate": "piscadinha"}, "falas": {"inicio_partida": "Pode jogar. Tô olhando.", "deu_xeque": "Xeque. Era isso.", "recebeu_xeque": "Tô vendo. Pelo reflexo, inclusive.", "capturou_peca": "Essa peça já tava olhando pra mim.", "perdeu_peca": "Perdi. Os óculos ficaram.", "perdeu_peca_importante": "A dama foi embora. Eu continuo aqui.", "cometeu_erro": "Foi sem querer. A cara foi de propósito.", "executou_tatica": "Deixei o brilho pros óculos. A jogada era simples.", "vitoria": "Ganhei. Por dentro eu fiz uma festa.", "derrota": "Perdi. A cara é a mesma.", "empate": "Empate. Quase sorri."}, "intro": "<b>Raudinei</b>, o cara de pôquer. Quase não muda de expressão, deixa você avançar e contra-ataca quando aparece espaço. Ninguém sabe o que ele está pensando. Nem ele. Brincadeira… acho.", "pose": "pensando"}}};
+  const DATA = {
+ "ordem": [
+  "muralha",
+  "byte",
+  "brisa",
+  "grave",
+  "corvo",
+  "rumo",
+  "faisca",
+  "cometa",
+  "porca",
+  "prisma",
+  "hera",
+  "dama-de-ferro",
+  "reflexo",
+  "breno"
+ ],
+ "expr": [
+  "risada",
+  "confusao",
+  "choro",
+  "oculos-escuros",
+  "desanimo",
+  "travessura",
+  "piscadinha",
+  "carinho",
+  "irritacao",
+  "susto",
+  "raiva",
+  "nervosismo"
+ ],
+ "cast": {
+  "muralha": {
+   "nome": "Tonhão",
+   "tipo": "Fortão abobalhado",
+   "reacoes": {
+    "inicio_partida": "risada",
+    "deu_xeque": "susto",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "risada",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "risada",
+    "derrota": "desanimo",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Bora! Deixa eu levantar esse peão primeiro.",
+    "deu_xeque": "Xeque? Fui eu mesmo?",
+    "recebeu_xeque": "Opa! Meu rei também entra no treino?",
+    "capturou_peca": "Peguei! Essa nem pesou.",
+    "perdeu_peca": "Ué. Tava aqui agora mesmo.",
+    "perdeu_peca_importante": "Minha dama! Eu gostava dela.",
+    "cometeu_erro": "Eu pensei. Só pensei pro outro lado.",
+    "executou_tatica": "Viu? Essa aí eu pensei mesmo.",
+    "vitoria": "Ganhei! Agora posso comer?",
+    "derrota": "Perdi? Então a gente faz mais uma série.",
+    "empate": "Empate! Dois fortes. Faz sentido."
+   },
+   "intro": "Este é o <b>Tonhão</b>. Forte como uma torre e… rápido como uma torre também. Gentil, fala pouco e conta as peças no dedo. Ri das piadas dois segundos depois: contei uma em 2019 e ele ainda está rindo.",
+   "pose": "explicando"
+  },
+  "byte": {
+   "nome": "Wesley",
+   "tipo": "Nerdola desengonçado",
+   "reacoes": {
+    "inicio_partida": "nervosismo",
+    "deu_xeque": "travessura",
+    "recebeu_xeque": "nervosismo",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "nervosismo",
+    "executou_tatica": "travessura",
+    "vitoria": "risada",
+    "derrota": "desanimo",
+    "empate": "confusao"
+   },
+   "falas": {
+    "inicio_partida": "Oi. Eu trouxe três aberturas e zero habilidade social.",
+    "deu_xeque": "Xeque! Tá, essa parte rodou.",
+    "recebeu_xeque": "Pera, pera. Eu não testei esse caso.",
+    "capturou_peca": "Captura confirmada. Gente, funcionou mesmo!",
+    "perdeu_peca": "Tem como desfazer só a parte humilhante?",
+    "perdeu_peca_importante": "Perdi a dama. Essa falha é difícil de esconder.",
+    "cometeu_erro": "Achei o bug. Era eu.",
+    "executou_tatica": "Achei a tática! Eu treinei isso ontem. Quer dizer, hoje de madrugada.",
+    "vitoria": "Vitória! Vou salvar o replay antes que alguém duvide.",
+    "derrota": "Derrota registrada. O replay pode ficar só comigo?",
+    "empate": "Empate. Eu tinha previsto tudo, menos o empate."
+   },
+   "intro": "<b>Wesley</b>, nerd de carteirinha. Decora padrões, caça garfos e fala difícil quando fica nervoso, ou seja, sempre. Calcula tanto que às vezes esquece a ameaça na frente do nariz. Eu nunca esqueço. Só pra constar.",
+   "pose": "apontando"
+  },
+  "brisa": {
+   "nome": "Tiziu",
+   "tipo": "Maconheiro noiado",
+   "reacoes": {
+    "inicio_partida": "nervosismo",
+    "deu_xeque": "confusao",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "nervosismo",
+    "perdeu_peca_importante": "susto",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "desanimo",
+    "empate": "piscadinha"
+   },
+   "falas": {
+    "inicio_partida": "Suave. Só me diz se tu também ouviu esse clique.",
+    "deu_xeque": "Foi xeque? Eu achei que o cavalo tava só passando.",
+    "recebeu_xeque": "Pera. O rei tava ouvindo a gente?",
+    "capturou_peca": "Peguei a peça. Ela pode voltar sozinha?",
+    "perdeu_peca": "Eu sabia que tinha alguma coisa estranha nessa casa.",
+    "perdeu_peca_importante": "A dama sumiu. Até agora eu achava que era distração minha.",
+    "cometeu_erro": "Eu vi outra linha. Não sei de onde ela veio.",
+    "executou_tatica": "Eu sabia que tinha uma pegadinha. Dessa vez era minha.",
+    "vitoria": "Ganhei? Confere aí que eu confio em ti. Mais ou menos.",
+    "derrota": "Perdi. Eu tava desconfiando da peça errada.",
+    "empate": "Empate é bom. Ninguém precisa dar explicação."
+   },
+   "intro": "<b>Tiziu</b>. Desconfiado, ouve barulho onde não tem e acha que todo lance é armadilha. Às vezes é mesmo! Quando uma jogada chama a atenção dele, improvisa como ninguém. Ninguém além de mim, claro.",
+   "pose": "pensando"
+  },
+  "grave": {
+   "nome": "Kelvinho",
+   "tipo": "DJ espalhafatoso",
+   "reacoes": {
+    "inicio_partida": "risada",
+    "deu_xeque": "risada",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "travessura",
+    "perdeu_peca": "irritacao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "choro",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Prepara o ouvido. Hoje o peão abre o show.",
+    "deu_xeque": "Xeque! Solta o grave!",
+    "recebeu_xeque": "Eita! Meu rei entrou fora do tempo.",
+    "capturou_peca": "Capturei no contratempo. Escutou?",
+    "perdeu_peca": "Opa. Cortaram meu solo.",
+    "perdeu_peca_importante": "Minha dama saiu antes do bis. Desse jeito dói.",
+    "cometeu_erro": "Foi mal. Essa mixagem saiu torta.",
+    "executou_tatica": "Essa entrou no ritmo. Pode repetir no replay!",
+    "vitoria": "Vitória! Essa merece um bis.",
+    "derrota": "Perdi. Faz um silêncio aí de três segundos. Pronto, passou.",
+    "empate": "Empate. A gente divide o palco."
+   },
+   "intro": "<b>Kelvinho</b>, o DJ. Transforma cada lance num show e anuncia captura como se fosse o drop da música. Gosta de jogar em sequência e fechar a partida com estilo. Estilo ele tem. Terno dourado, não.",
+   "pose": "aprovando"
+  },
+  "corvo": {
+   "nome": "Edgar",
+   "tipo": "Gótico de mau humor",
+   "reacoes": {
+    "inicio_partida": "irritacao",
+    "deu_xeque": "travessura",
+    "recebeu_xeque": "irritacao",
+    "capturou_peca": "irritacao",
+    "perdeu_peca": "desanimo",
+    "perdeu_peca_importante": "desanimo",
+    "cometeu_erro": "desanimo",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "desanimo",
+    "empate": "irritacao"
+   },
+   "falas": {
+    "inicio_partida": "O tabuleiro está pronto. Infelizmente, eu também.",
+    "deu_xeque": "Xeque. A desgraça tem endereço.",
+    "recebeu_xeque": "Xeque no meu rei. Que deselegante.",
+    "capturou_peca": "Mais uma peça a menos neste mundo.",
+    "perdeu_peca": "Outra ausência. Vou me acostumar.",
+    "perdeu_peca_importante": "Minha dama se foi. Pelo menos entrou no clima.",
+    "cometeu_erro": "Trágico. E pior: previsível.",
+    "executou_tatica": "Uma armadilha. Sempre gostei de finais infelizes.",
+    "vitoria": "Ganhei. Agora posso voltar ao silêncio.",
+    "derrota": "Perdi. O figurino estava certo para a ocasião.",
+    "empate": "Empate. Até o destino ficou sem opinião."
+   },
+   "intro": "<b>Edgar</b>. Gótico, cansado e dramático: perder um peão, pra ele, é tragédia em três atos. Prefere posições fechadas e incomoda aos pouquinhos até a hora de abrir o jogo. Respeito o drama.",
+   "pose": "corrigindo"
+  },
+  "rumo": {
+   "nome": "Josué",
+   "tipo": "Aventureiro perdido",
+   "reacoes": {
+    "inicio_partida": "piscadinha",
+    "deu_xeque": "risada",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "nervosismo",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "desanimo",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Eu trouxe mapa. Botar ele do lado certo já ajuda.",
+    "deu_xeque": "Xeque! Eu disse que por aqui chegava.",
+    "recebeu_xeque": "Opa, emboscada. Vou chamar de desvio.",
+    "capturou_peca": "Achado na trilha. Posso ficar?",
+    "perdeu_peca": "Minha peça pegou um atalho sem mim.",
+    "perdeu_peca_importante": "Perdi a dama. Agora, sim, eu devia ter lido o mapa.",
+    "cometeu_erro": "Era a outra esquerda.",
+    "executou_tatica": "Viu? Esse caminho não tava nem no mapa.",
+    "vitoria": "Vitória! Sabia exatamente onde tava indo. Quase.",
+    "derrota": "Perdi. Cheguei no lugar errado com muita confiança.",
+    "empate": "Empate. A volta é por conta de quem trouxe a bússola."
+   },
+   "intro": "<b>Josué</b>, o aventureiro. Jura que conhece um atalho pra tudo e, quando se perde, diz que está descobrindo uma rota nova. Abre caminho pelas laterais. Ótimo pra quem gosta de improviso. Só não peça direções.",
+   "pose": "apontando"
+  },
+  "faisca": {
+   "nome": "Rebeca",
+   "tipo": "Punk de pavio curto",
+   "reacoes": {
+    "inicio_partida": "irritacao",
+    "deu_xeque": "travessura",
+    "recebeu_xeque": "irritacao",
+    "capturou_peca": "travessura",
+    "perdeu_peca": "irritacao",
+    "perdeu_peca_importante": "raiva",
+    "cometeu_erro": "irritacao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "raiva",
+    "empate": "piscadinha"
+   },
+   "falas": {
+    "inicio_partida": "Pode jogar. Eu só tenho cara de impaciente porque eu sou.",
+    "deu_xeque": "Xeque. Agora presta atenção.",
+    "recebeu_xeque": "Tu deu xeque mesmo? Tá. Respeito.",
+    "capturou_peca": "Peguei. Tava frouxa, eu só puxei.",
+    "perdeu_peca": "Ô, larga essa peça. Ah, tarde.",
+    "perdeu_peca_importante": "Minha dama?! Agora tu arrumou assunto.",
+    "cometeu_erro": "Ficou torto. Eu mesma apertei o parafuso errado.",
+    "executou_tatica": "Abriu uma brecha. Eu enfiei o pé na porta.",
+    "vitoria": "Ganhei. Posso sorrir agora ou vai ter reclamação?",
+    "derrota": "Perdi. Tô calma. Revanche.",
+    "empate": "Empate. Tu deu trabalho. Isso foi elogio."
+   },
+   "intro": "<b>Rebeca</b>! Punk de pavio curto: pressiona cedo, arrisca sacrifícios e não tem paciência com posição travada. Respeita quem banca a jogada. Ela quase me respeita. Quase.",
+   "pose": "alerta"
+  },
+  "cometa": {
+   "nome": "Gisleine",
+   "tipo": "Pilota afobada",
+   "reacoes": {
+    "inicio_partida": "nervosismo",
+    "deu_xeque": "risada",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "nervosismo",
+    "perdeu_peca_importante": "susto",
+    "cometeu_erro": "nervosismo",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "desanimo",
+    "empate": "risada"
+   },
+   "falas": {
+    "inicio_partida": "Aperta o cinto. Eu já apertei todos os outros botões.",
+    "deu_xeque": "Xeque! Esse botão era o certo!",
+    "recebeu_xeque": "Turbulência! Atenção, passageiros!",
+    "capturou_peca": "Peça recolhida. A coleta foi quase planejada.",
+    "perdeu_peca": "Perdi uma peça. A cabine ainda tá sob controle.",
+    "perdeu_peca_importante": "Mayday. A dama ficou lá atrás.",
+    "cometeu_erro": "Eu acelerei antes de olhar o painel.",
+    "executou_tatica": "Manobra concluída! Agora é só conseguir pousar.",
+    "vitoria": "Vitória! Pouso lindo. Ninguém viu o começo, né?",
+    "derrota": "Perdi. Pouso de emergência, sem feridos.",
+    "empate": "Empate. O importante é que todo mundo pousou."
+   },
+   "intro": "<b>Gisleine</b>, a pilota. Corajosa, acelerada e sempre jurando que o voo está sob controle. Adora ataque direto e às vezes esquece de proteger o próprio rei. Aperte o cinto.",
+   "pose": "surpreso"
+  },
+  "porca": {
+   "nome": "Cleidinha",
+   "tipo": "Inventora estabanada",
+   "reacoes": {
+    "inicio_partida": "risada",
+    "deu_xeque": "susto",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "risada",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "risada",
+    "derrota": "desanimo",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Tá tudo montado. Sobrou uma pecinha, mas ignora.",
+    "deu_xeque": "Deu xeque! Eu não sabia que fazia isso.",
+    "recebeu_xeque": "Opa. Ligou a luz vermelha.",
+    "capturou_peca": "Peça recolhida pra reaproveitamento.",
+    "perdeu_peca": "Caiu uma peça. Será que era estrutural?",
+    "perdeu_peca_importante": "Foi a dama. Era estrutural.",
+    "cometeu_erro": "Eu inverti os fios. O lado que fumegou fui eu.",
+    "executou_tatica": "A combinação funcionou! Essa engenhoca passou no teste.",
+    "vitoria": "Funcionou! Ninguém mexe enquanto eu tiro uma foto.",
+    "derrota": "O protótipo falhou. Pode trazer o próximo?",
+    "empate": "Empatou. Dá pra chamar de teste bem-sucedido."
+   },
+   "intro": "<b>Cleidinha</b>, a inventora. Vê uma engenhoca em cada posição e monta combinações com várias peças. Quando algo funciona por acidente, comemora ainda mais. Graxa na bochecha incluída.",
+   "pose": "demonstrando"
+  },
+  "prisma": {
+   "nome": "Zuleica",
+   "tipo": "Ilusionista canastrona",
+   "reacoes": {
+    "inicio_partida": "oculos-escuros",
+    "deu_xeque": "travessura",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "piscadinha",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "choro",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Escolha uma casa. Qualquer casa. Essa não, é minha.",
+    "deu_xeque": "E agora, no centro do palco: xeque!",
+    "recebeu_xeque": "O quê? Essa surpresa não tava no roteiro.",
+    "capturou_peca": "Cadê a peça? Sumiu. Truque simples.",
+    "perdeu_peca": "Calma, essa desaparição não era minha.",
+    "perdeu_peca_importante": "A dama sumiu! Agora eu preciso do truque de trazer de volta.",
+    "cometeu_erro": "Foi distração do público. Eu era o público.",
+    "executou_tatica": "O truque tava bem na sua frente. Obrigada!",
+    "vitoria": "Vitória! Aplausos de pé são opcionais. Só no papel.",
+    "derrota": "Perdi! A tragédia de hoje foi improvisada.",
+    "empate": "Empate. Dividimos os aplausos, mas eu faço a reverência primeiro."
+   },
+   "intro": "<b>Zuleica</b>, a ilusionista. Faz suspense até pra mexer um peão, disfarça ameaças e adora lance intermediário. Errou? Era parte do show. Ela pede aplausos e eu aplaudo… por educação.",
+   "pose": "dica"
+  },
+  "hera": {
+   "nome": "Iraci",
+   "tipo": "Botânica distraída",
+   "reacoes": {
+    "inicio_partida": "carinho",
+    "deu_xeque": "susto",
+    "recebeu_xeque": "nervosismo",
+    "capturou_peca": "risada",
+    "perdeu_peca": "confusao",
+    "perdeu_peca_importante": "choro",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "piscadinha",
+    "vitoria": "risada",
+    "derrota": "desanimo",
+    "empate": "carinho"
+   },
+   "falas": {
+    "inicio_partida": "Bora plantar uns peões? O meu já tá querendo sair.",
+    "deu_xeque": "Xeque? Gente, cresceu mais do que eu esperava!",
+    "recebeu_xeque": "Meu rei precisa de uma sombra. E de uma casa segura.",
+    "capturou_peca": "Colhi uma! Fora de época, mas vale.",
+    "perdeu_peca": "Essa peça não tinha criado raiz.",
+    "perdeu_peca_importante": "A dama não resistiu, coitada. Eu devia ter protegido melhor.",
+    "cometeu_erro": "Reguei a casa errada.",
+    "executou_tatica": "Olha só, a ideia criou raiz!",
+    "vitoria": "Deu flor! Quer dizer, deu vitória.",
+    "derrota": "Perdi. Mas amanhã dá pra plantar de novo.",
+    "empate": "Empate. A gente divide o canteiro."
+   },
+   "intro": "<b>Iraci</b>, a botânica. Gentil e distraída, fala das peças como se fossem plantinhas e avança os peões com paciência, tudo bem conectado. Se você curte jogo tranquilo, ela floresce.",
+   "pose": "explicando"
+  },
+  "dama-de-ferro": {
+   "nome": "Dona Helga",
+   "tipo": "Estrategista rabugenta",
+   "reacoes": {
+    "inicio_partida": "irritacao",
+    "deu_xeque": "oculos-escuros",
+    "recebeu_xeque": "irritacao",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "irritacao",
+    "perdeu_peca_importante": "desanimo",
+    "cometeu_erro": "irritacao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "desanimo",
+    "empate": "piscadinha"
+   },
+   "falas": {
+    "inicio_partida": "Sente. E deixe o rei onde eu possa vê-lo.",
+    "deu_xeque": "Xeque. Sim, eu já tinha visto.",
+    "recebeu_xeque": "Finalmente. Uma ameaça de verdade.",
+    "capturou_peca": "Captura limpa. Assim eu gosto.",
+    "perdeu_peca": "Anotado. Essa peça vai fazer falta.",
+    "perdeu_peca_importante": "Perder a dama assim é um desperdício. Principalmente a minha.",
+    "cometeu_erro": "Foi um erro. Pode tirar essa cara de espanto.",
+    "executou_tatica": "A armadilha estava pronta. Faltava você chegar.",
+    "vitoria": "Vitória. Pode comemorar por mim.",
+    "derrota": "Você venceu. Tire um minuto pra aproveitar.",
+    "empate": "Empate justo. Não me faça repetir o elogio."
+   },
+   "intro": "<b>Dona Helga</b>. Estrategista exigente, de poucas palavras e uma sobrancelha que fala por ela. Melhora as peças aos poucos e só ataca com a posição perfeita. Um elogio dela vale ouro. Quase o meu nível.",
+   "pose": "preste-atencao"
+  },
+  "reflexo": {
+   "nome": "Raudinei",
+   "tipo": "Cara de pôquer",
+   "reacoes": {
+    "inicio_partida": "oculos-escuros",
+    "deu_xeque": "oculos-escuros",
+    "recebeu_xeque": "irritacao",
+    "capturou_peca": "piscadinha",
+    "perdeu_peca": "irritacao",
+    "perdeu_peca_importante": "desanimo",
+    "cometeu_erro": "confusao",
+    "executou_tatica": "travessura",
+    "vitoria": "oculos-escuros",
+    "derrota": "irritacao",
+    "empate": "piscadinha"
+   },
+   "falas": {
+    "inicio_partida": "Pode jogar. Tô olhando.",
+    "deu_xeque": "Xeque. Era isso.",
+    "recebeu_xeque": "Tô vendo. Pelo reflexo, inclusive.",
+    "capturou_peca": "Essa peça já tava olhando pra mim.",
+    "perdeu_peca": "Perdi. Os óculos ficaram.",
+    "perdeu_peca_importante": "A dama foi embora. Eu continuo aqui.",
+    "cometeu_erro": "Foi sem querer. A cara foi de propósito.",
+    "executou_tatica": "Deixei o brilho pros óculos. A jogada era simples.",
+    "vitoria": "Ganhei. Por dentro eu fiz uma festa.",
+    "derrota": "Perdi. A cara é a mesma.",
+    "empate": "Empate. Quase sorri."
+   },
+   "intro": "<b>Raudinei</b>, o cara de pôquer. Quase não muda de expressão, deixa você avançar e contra-ataca quando aparece espaço. Ninguém sabe o que ele está pensando. Nem ele. Brincadeira… acho.",
+   "pose": "pensando"
+  },
+  "breno": {
+   "nome": "Breno Lins",
+   "tipo": "O criador e seus gatos",
+   "reacoes": {
+    "inicio_partida": "risada",
+    "deu_xeque": "oculos-escuros",
+    "recebeu_xeque": "susto",
+    "capturou_peca": "travessura",
+    "perdeu_peca": "choro",
+    "perdeu_peca_importante": "desanimo",
+    "cometeu_erro": "nervosismo",
+    "executou_tatica": "oculos-escuros",
+    "vitoria": "carinho",
+    "derrota": "choro",
+    "empate": "piscadinha"
+   },
+   "falas": {
+    "inicio_partida": "Bora jogar! Os gatos tão de olho no tabuleiro.",
+    "deu_xeque": "Xeque! Até o gato preto aprovou.",
+    "recebeu_xeque": "Opa! Quem deixou esse xeque passar? Foi o gato.",
+    "capturou_peca": "Essa peça agora é brinquedo dos gatos.",
+    "perdeu_peca": "Ai… o gato branco derrubou essa.",
+    "perdeu_peca_importante": "A dama… eu programei esse jogo e mesmo assim caí nessa.",
+    "cometeu_erro": "Foi o gato que andou no teclado, juro.",
+    "executou_tatica": "Essa eu ensaiei de madrugada, entre um beat e outro.",
+    "vitoria": "Ganhei! Hoje tem sachê extra pros gatos.",
+    "derrota": "Perdi. Os gatos vão fingir que não viram.",
+    "empate": "Empate. Os gatos dividiram o tabuleiro."
+   },
+   "intro": "<b>Breno Lins</b>, o criador do DeepChess, sempre com seus dois gatos, um preto e um branco. Faz música de dia, programa xadrez de madrugada e joga com calma… até um gato subir no tabuleiro. Dizem que metade das jogadas é deles.",
+   "pose": "aprovando"
+  }
+ }
+};
   const PKEY = 'xr_profile', SKEY = 'xr_session';
   const ORDER = DATA.ordem, CAST = DATA.cast, EXPR = DATA.expr;
   const POSE = p => `assets/cagnus/${p}.webp`;
@@ -198,7 +679,7 @@
       ? (s.change ? `Trocando de visual? Então agora você vai ser <b>${esc(c.nome)}</b>?` : `Então é isso: você vai ser <b>${esc(c.nome)}</b>? Se um dia enjoar, dá pra trocar nas Configurações.`)
       : same ? `Esse é você hoje: <b>${esc(c.nome)}</b>. Passe pelos outros com as setas e escolha quem você quer ser agora.`
       : cur ? c.intro
-      : `Muito prazer, <b>${esc(p.nick || 'desafiante')}</b>! Agora a parte divertida: escolher quem vai ser VOCÊ no DeepChess. São 13 personagens, cada um com seu jeito. Vou apresentar todos. Se mudar de ideia depois, dá pra trocar nas Configurações.`;
+      : `Muito prazer, <b>${esc(p.nick || 'desafiante')}</b>! Agora a parte divertida: escolher quem vai ser VOCÊ no DeepChess. São 14 personagens, cada um com seu jeito. Vou apresentar todos. Se mudar de ideia depois, dá pra trocar nas Configurações.`;
     const pose = s.confirm ? 'alerta' : cur ? c.pose : 'boas-vindas';
     gateEl();
     gate.classList.add('cast-mode');
