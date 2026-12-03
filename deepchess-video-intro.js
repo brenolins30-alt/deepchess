@@ -17,7 +17,7 @@
   const srcFor = l => (l === 'en' || l === 'es') ? `abertura/deepchess-abertura-cenas-${l}.mp4?v=3` : SRC;
   const curLang = () => (window.DCI18N && window.DCI18N.lang) || 'pt';
   const BG = 'abertura/deepchess-abertura-fundo.jpg';
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // o vídeo só começa quando a pessoa toca em iniciar, então toca mesmo com "reduzir animações" ligado (comum no Android)
   const prefs = () => { try { return (JSON.parse(localStorage.getItem('xadrezpro_features_v1') || '{}').preferences) || {}; } catch { return {}; } };
   const muted = () => !!prefs().muteAll;
 
@@ -122,7 +122,6 @@
 
     const playVideo = () => {
       box.classList.remove('title'); box.replaceChildren();
-      if (reduced) return toLogo();
       v.muted = muted();
       const actions = document.createElement('div'); actions.className = 'dcv-actions';
       const mute = window.dcSpeakerButton(m => { v.muted = m; if (!m) v.play().catch(() => {}); });
