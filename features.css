@@ -1109,7 +1109,7 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 @media(prefers-reduced-motion:reduce){.ol-say-stk{animation:none}}
 
 /* 6 itens no menu: em telas médias usa os nomes curtos */
-@media(min-width:760px) and (max-width:1400px){#appnav .lbl-long{display:none}#appnav .lbl-short{display:inline}}
+@media(min-width:760px){#appnav .lbl-long{display:none}#appnav .lbl-short{display:inline}}
 
 /* área Online: procurar partida + jogadores online */
 .ol-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin:0 0 14px;align-items:start}
