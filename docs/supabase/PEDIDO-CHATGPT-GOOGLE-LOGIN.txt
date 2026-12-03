@@ -1,0 +1,61 @@
+=====================================================================
+PEDIDO PARA O CHATGPT — ligar o "Entrar com Google" no DeepChess
+(copie TUDO e cole no ChatGPT que tem acesso ao Google Cloud e ao Supabase)
+=====================================================================
+
+Pode fazer agora, sem me perguntar de novo, e me mostre o resultado de cada passo.
+O site (https://playdeepchess.com) já tem o botão "Entrar com Google" pronto: ele
+aparece sozinho quando o provedor Google estiver ligado no Supabase.
+
+Dados do projeto:
+  Site:                  https://playdeepchess.com
+  Projeto Supabase (ref): cbtbygiuhefwfmamaglk
+  Callback do Supabase:  https://cbtbygiuhefwfmamaglk.supabase.co/auth/v1/callback
+
+PASSO 1 — Google Cloud (console.cloud.google.com)
+  a) Crie (ou use) um projeto chamado "DeepChess".
+  b) Google Auth Platform → Branding (tela de consentimento OAuth):
+       - Nome do app: DeepChess
+       - E-mail de suporte: o e-mail da minha conta
+       - Logo: pode deixar sem (não precisa de verificação)
+       - Domínio do app / página inicial: https://playdeepchess.com
+       - Domínios autorizados: playdeepchess.com
+       - E-mail do desenvolvedor: o e-mail da minha conta
+  c) Audience: tipo "External". Depois clique em "Publish app" (status "In production"),
+     para que QUALQUER pessoa consiga entrar (em modo "Testing" só entram usuários de teste).
+     Escopos: só os básicos (openid, email, profile). Não adicione escopos sensíveis.
+  d) Clients → Create client:
+       - Tipo: Web application
+       - Nome: DeepChess Supabase
+       - Authorized JavaScript origins: https://playdeepchess.com
+       - Authorized redirect URIs: https://cbtbygiuhefwfmamaglk.supabase.co/auth/v1/callback
+     Guarde o Client ID e o Client secret (o secret vai SÓ para o Supabase, não precisa
+     me mostrar nem colocar em nenhum outro lugar).
+
+PASSO 2 — Supabase, projeto cbtbygiuhefwfmamaglk
+  a) Authentication → Sign In / Providers → Google: ligar, colar o Client ID e o
+     Client secret do passo 1, salvar. (Deixe "Skip nonce checks" desligado.)
+  b) Authentication → URL Configuration:
+       - Site URL: https://playdeepchess.com
+       - Redirect URLs: adicionar https://playdeepchess.com/**
+  c) NÃO mexa em mais nada do Auth: o login com usuário e senha continua igual
+     (provedor Email ligado e "Confirm email" DESLIGADO).
+
+  Se você usa a Management API em vez do painel, o equivalente do passo 2 é:
+  PATCH https://api.supabase.com/v1/projects/cbtbygiuhefwfmamaglk/config/auth
+  {
+    "external_google_enabled": true,
+    "external_google_client_id": "<CLIENT ID DO PASSO 1>",
+    "external_google_secret": "<CLIENT SECRET DO PASSO 1>",
+    "site_url": "https://playdeepchess.com",
+    "uri_allow_list": "https://playdeepchess.com/**"
+  }
+  (se uri_allow_list já tiver outros endereços, mantenha-os e acrescente este, separado por vírgula)
+
+PASSO 3 — Conferência
+  a) Abra https://cbtbygiuhefwfmamaglk.supabase.co/auth/v1/settings com o cabeçalho
+     apikey = chave anon do projeto e confirme que "external" → "google" está true
+     e "email" continua true.
+  b) Confirme que "mailer_autoconfirm" continua true (Confirm email desligado).
+  c) Me diga: status do app no Google (deve ser "In production"), o redirect URI
+     cadastrado e qualquer erro com a mensagem completa.
