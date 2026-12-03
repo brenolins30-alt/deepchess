@@ -461,30 +461,9 @@
   }
   /* ------------------------------------------------------------------ Modo História */
   function renderStory() {
-    const S = window.DCStory;
-    if (!S) return '<section class="feature-page"><p>Carregando…</p></section>';
-    const slugs = S.slugs, total = S.total(), cnt = S.count, nx = S.next();
-    const idx = id => slugs.indexOf(id);
-    const nxt = nx >= 0 ? S.info(nx) : null, nxArea = nx >= 0 ? S.areas.find(a => a.ids.includes(slugs[nx])) : null;
-    const areas = S.areas.map((a, k) => {
-      const ii = a.ids.map(idx), won = ii.filter(i => S.won(slugs[i])).length, open = S.avail(ii[0]), all = won === ii.length;
-      const st = all ? 'won' : open ? 'open' : 'locked', label = all ? 'Vencida' : open ? 'Disponível' : 'Bloqueada';
-      const prevArea = k > 0 ? S.areas[k - 1] : null, prevBoss = prevArea ? S.info(idx(prevArea.ids[prevArea.ids.length - 1])).n : '';
-      const rows = ii.map(i => {
-        const f = S.info(i), w = S.won(f.id), av = S.avail(i), cur = i === nx;
-        const cls = w ? 'won' : av ? 'open' : 'locked', tag = w ? 'Vencido' : av ? 'Disponível' : 'Bloqueado';
-        const inner = `<span class="st-av"><img src="${esc(f.img)}" alt="" width="64" height="64" loading="lazy">${av || w ? '' : '<i aria-hidden="true">🔒</i>'}</span><span class="st-nm"><b>${esc(f.n)}</b><small>${f.boss ? '≈' : ''}${f.r} · <span class="st-tag">${tag}</span></small></span>`;
-        return av || w ? `<button class="st-bot ${cls}${cur ? ' cur' : ''}" data-a="sto" data-i="${i}" aria-label="${esc(f.n)}, ${tag}">${inner}</button>` : `<div class="st-bot ${cls}" aria-label="${esc(f.n)}, ${tag}">${inner}</div>`;
-      }).join('');
-      return `<section class="st-area ${st}" data-area="${a.id}"><div class="st-ahead"><span class="st-aico" aria-hidden="true">${a.ic}</span><div><p class="eyebrow"><span>Área ${k + 1}</span> · <span>${esc(a.e || '')}</span></p><h2>${esc(a.n)}</h2></div>${open || all ? `<button type="button" class="st-replay" data-a="stoint" data-r="${k}">▶ Ver abertura</button>` : ''}<span class="st-count">${won}/${ii.length}</span><span class="st-state">${label}</span></div>
-        <p class="st-desc">${open || all ? esc(a.d) : `🔒 Vença ${esc(prevBoss)} para abrir esta área.`}</p><div class="st-bots">${rows}</div></section>`;
-    }).join('');
-    const pct = Math.round(cnt / Math.max(1, total) * 100);
-    const cta = nxt ? `<button class="pri st-go" data-a="sto" data-i="${nx}"><img src="${esc(nxt.img)}" alt="" width="48" height="48"><span><small>Continuar história · ${esc(nxArea ? nxArea.n : '')}</small><b>${esc(nxt.n)} · ${nxt.boss ? '≈' : ''}${nxt.r}</b></span><span aria-hidden="true">▶</span></button>`
-      : `<div class="st-done">🏆 Campanha concluída! Todos os desafiantes estão liberados em Encontre um desafiante. Pode rejogar qualquer partida da história.</div>`;
-    return `<section class="feature-page story-page"><div class="st-hero"><div><p class="eyebrow">Modo História</p><h1>Rumo ao Mundial</h1>${S.done ? '<p class="st-champ">🏆 Campeão Mundial</p>' : ''}
-      <p>Você sonha em ser o melhor jogador de xadrez do mundo. Do parque do bairro ao Mundial do Coliseu, vença cada desafiante para seguir na história e liberar a revanche em Encontre um desafiante.</p>
-      <div class="st-total"><span>Desafiantes vencidos: <b>${cnt}/${total}</b></span><span class="st-bar" aria-hidden="true"><i style="width:${pct}%"></i></span></div></div>${cta}</div>${areas}</section>`;
+    return `<section class="feature-page story-page"><div class="st-hero"><div><p class="eyebrow">Modo História</p><h1>Rumo ao Mundial</h1>
+      <p>Você sonha em ser o melhor jogador de xadrez do mundo. A jornada começa agora.</p></div>
+      <button class="pri st-go" data-fx="story-open"><span><b>Abrir o Modo História</b></span><span aria-hidden="true">▶</span></button></div></section>`;
   }
   function storyEnd() {
     if (document.getElementById('dc-story-end')) return;
@@ -1139,7 +1118,10 @@
   function showHome() { leaveTraining(); setScreen('home'); renderFeature(); }
   function showLessons() { leaveTraining(); setScreen('lesson'); renderFeature(); }
   function showSettings() { leaveTraining(); setScreen('settings'); renderFeature(); }
-  function showStory() { leaveTraining(); setScreen('story'); renderFeature(); }
+  function showStory() {
+    leaveTraining(); setScreen('story'); renderFeature();
+    let n = 0; const t = () => { if (screen !== 'story') return; if (window.DCScene) window.DCScene.home(); else if (++n < 60) setTimeout(t, 100); }; t();
+  }
   function showFriends() { leaveTraining(); featureView.innerHTML = ''; setScreen('friends'); renderFeature(); }
   function openChallenges() {
     leaveTraining(); setScreen('puzzle'); renderFeature();
@@ -1241,6 +1223,7 @@
         playIn(cur(), +button.dataset.i); return renderFeature(); }
       case 'music-next': music.touched = true; playIn(cur(), nextIndex(cur())); return;
       case 'music-prev': { music.touched = true; const pl = cur(); playIn(pl, (pl.i + pl.list.length - 1) % pl.list.length); return; }
+      case 'story-open': if (window.DCScene) window.DCScene.home(); return;
       case 'change-char': if (window.DeepchessProfile) DeepchessProfile.changeChar(); return;
       case 'set-lang': if (window.DCI18N) DCI18N.set(button.dataset.value).then(() => renderFeature()); return;
       case 'set-theme': state.preferences.theme = button.dataset.value; applyPreferences(); persist(); return renderFeature();

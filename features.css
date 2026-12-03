@@ -1349,3 +1349,5 @@ html.dc-scene-open{overflow:hidden}
 /* mapa da história: botão rever abertura e título */
 .st-replay{margin-left:auto}
 .st-champ{display:inline-block;margin:6px 0 0;padding:4px 10px;border-radius:20px;background:#ffd35a;color:#2a1d00;font-weight:800}
+.bot-card.locked .bot-img img{filter:brightness(0) opacity(.55)!important}
+#lv .pl.lk img{filter:brightness(0) opacity(.6)}

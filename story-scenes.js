@@ -30,7 +30,7 @@
       <img class="scn-bg" alt="">
       <div class="scn-shade"></div>
       <div class="scn-loc"><span class="scn-chap"></span><span class="scn-place"></span></div>
-      <button class="scn-close" type="button" data-s="map">✕ Mapa</button>
+      <button class="scn-close" type="button" data-s="exit">✕ Sair</button>
       <div class="scn-pw"><img class="scn-portrait" alt=""></div>
       <section class="scn-box" aria-label="Diálogo">
         <div class="scn-speaker"><span class="scn-mark" aria-hidden="true"></span><strong class="scn-name"></strong><small class="scn-rating"></small></div>
@@ -43,7 +43,7 @@
         <h2 class="scn-champ-n"></h2>
         <p>Do parque do bairro ao Coliseu: você venceu os 22 desafiantes e o Cagnus Marlsen. O título é seu.</p>
         <p>Todos os desafiantes estão liberados em Encontre um desafiante.</p>
-        <div class="scn-btns"><button type="button" data-s="map">Ver a campanha</button><button type="button" class="scn-main" data-s="play">Encontre um desafiante ▶</button></div>
+        <div class="scn-btns"><button type="button" data-s="exit">Início</button><button type="button" class="scn-main" data-s="play">Encontre um desafiante ▶</button></div>
       </section>
       <video class="scn-intro" playsinline preload="none" hidden></video>
       <section class="scn-letter" aria-hidden="true"><p class="scn-lab"></p><h2 class="scn-tit"></h2></section>
@@ -57,7 +57,7 @@
       vid: q('.scn-intro'), letter: q('.scn-letter'), lab: q('.scn-lab'), tit: q('.scn-tit'), skip: q('.scn-skip'), tap: q('.scn-tap'), close: q('.scn-close') };
     root.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) act(b.dataset.s); });
     root.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { e.preventDefault(); if (!el.vid.hidden) el.skip.click(); else act('map'); }
+      if (e.key === 'Escape') { e.preventDefault(); if (!el.vid.hidden) el.skip.click(); else act('exit'); }
       else if (e.key === 'Tab') trap(e);
     });
   }
@@ -131,7 +131,40 @@
   }
 
   /* ---------------- diálogo ---------------- */
+  // Cagnus apresenta o Modo História (sem contar quem vem pela frente)
+  const CAG = 'cagnus-marlsen';
+  const HOME_NEW = [
+    ['saudacao', 'Ah, você chegou. Eu sou Cagnus Marlsen, o melhor jogador de xadrez do mundo. Atual campeão. Invicto. E bonito, se você reparou.'],
+    ['confianca', 'E você? Você é só um jogador com um sonho: virar o melhor do mundo. Ser campeão. Tirar o meu título. Que fofo.'],
+    ['provocacao', 'Então é assim: você vai se aventurar pelo mundo atrás desse sonho. Em cada lugar tem gente esperando pra jogar contra você, e cada vitória abre o caminho pro próximo.'],
+    ['pensando', 'Quem você vai enfrentar? Onde? Surpresa. Vai descobrindo no caminho. E quem você vencer fica liberado pra revanche em Encontre um desafiante.'],
+    ['desafio', 'Se chegar até o fim… eu vou estar lá. Esperando. De óculos escuros.']];
+  const HOME_BACK = [['provocacao', 'Voltou? Achei que tinha desistido do sonho. A jornada continua de onde você parou. Ou quer começar tudo de novo?']];
+  const HOME_DONE = [['respeito', 'Campeão Mundial… é, você conseguiu. Não vou repetir isso. Quer fazer a jornada toda de novo?']];
+  const CONFIRM = [['surpresa', 'Começar do zero? Isso apaga o seu progresso no Modo História, e quem você liberou em Encontre um desafiante volta a ficar trancado. Tem certeza?']];
   const STEP = { entrada: 'Antes da partida', jogador_venceu: 'Você venceu', jogador_perdeu: 'O desafiante venceu', empate: 'Empate' };
+  function homeScene(kind, arrive) {
+    const cnt = S().count, done = S().done;
+    const beats = kind === 'confirm' ? CONFIRM : done ? HOME_DONE : cnt > 0 ? HOME_BACK : HOME_NEW;
+    st = { i: -1, id: CAG, kind, k: 0, beats };
+    const reg = D.regioes[D.regioes.length - 1];
+    root.style.setProperty('--acc', reg.cor);
+    if (el.bg.getAttribute('src') !== reg.fundo) el.bg.src = reg.fundo;
+    el.chap.textContent = '♞'; el.place.textContent = 'Modo História';
+    el.champ.hidden = true; el.box.hidden = false; el.pw.hidden = false;
+    el.name.textContent = 'Cagnus Marlsen'; el.rating.textContent = 'Campeão Mundial';
+    el.por.classList.remove('arrive', 'leave');
+    if (arrive && !reduced()) { void el.por.offsetWidth; el.por.classList.add('arrive'); }
+    beat();
+  }
+  // começa (ou continua) a jornada: toca a abertura da área atual e entra no desafiante pendente
+  function begin() {
+    const i = S().next(); if (i < 0) return homeScene('home');
+    tok++;
+    const reg = regOf(S().slugs[i]);
+    el.por.removeAttribute('src');
+    intro(reg, () => enter(i, 'entrada', true));
+  }
   function enter(i, kind, arrive) {
     const id = S().slugs[i], npc = D.npc[id], reg = regOf(id);
     if (!npc) return;
@@ -163,10 +196,15 @@
     if (s.kind === 'jogador_venceu') { const n = S().slugs[s.i + 1]; if (n) nx.push([n, 'saudacao']); }
     preload(nx);
     let h = '';
-    if (!last) h = `<button type="button" class="scn-main" data-s="next">Continuar <span aria-hidden="true">▸</span></button>`;
+    const hasSave = S().count > 0, done = S().done;
+    if (s.kind === 'home' && last) h = done ? `<button type="button" class="scn-main" data-s="new">Nova jornada <span aria-hidden="true">▸</span></button>`
+      : hasSave ? `<button type="button" data-s="new">Iniciar história</button><button type="button" class="scn-main" data-s="cont">Continuar história <span aria-hidden="true">▸</span></button>`
+      : `<button type="button" class="scn-main" data-s="cont">Iniciar história <span aria-hidden="true">▸</span></button>`;
+    else if (s.kind === 'confirm') h = `<button type="button" data-s="home">Cancelar</button><button type="button" class="scn-main" data-s="reset">Sim, recomeçar</button>`;
+    else if (!last) h = `<button type="button" class="scn-main" data-s="next">Continuar <span aria-hidden="true">▸</span></button>`;
     else if (s.kind === 'entrada') h = `<span class="scn-col"><button type="button" class="scn-alt" data-s="start-w" aria-label="Jogar de brancas" title="Jogar de brancas">♔</button><button type="button" class="scn-alt" data-s="start-b" aria-label="Jogar de pretas" title="Jogar de pretas">♚</button></span><button type="button" class="scn-main" data-s="start-r">Iniciar partida <span aria-hidden="true">▸</span></button>`;
     else if (s.kind === 'jogador_venceu') h = `<button type="button" class="scn-main" data-s="after-win">Continuar <span aria-hidden="true">▸</span></button>`;
-    else h = `<button type="button" data-s="board">Ver partida</button><button type="button" data-s="map">Mapa da campanha</button><button type="button" class="scn-main" data-s="again">Jogar novamente <span aria-hidden="true">▸</span></button>`;
+    else h = `<button type="button" data-s="board">Ver partida</button><button type="button" data-s="exit">Sair da história</button><button type="button" class="scn-main" data-s="again">Jogar novamente <span aria-hidden="true">▸</span></button>`;
     el.btns.innerHTML = h;
     const main = el.btns.querySelector('.scn-main');
     if (main) setTimeout(() => main.focus({ preventScroll: true }), 20);
@@ -187,10 +225,15 @@
   }
   function act(a) {
     const s = st;
-    if (a === 'map') { hide(); try { window.dcOvClose && window.dcOvClose(); window.XadrezFeature.go('story'); } catch (_) {} return; }
+    if (a === 'exit' || a === 'map') { hide(); try { window.dcOvClose && window.dcOvClose(); window.XadrezFeature.go('home'); } catch (_) {} return; }
+    if (a === 'story') { tok++; homeScene('home', true); return; }
     if (a === 'play') { hide(); try { window.dcOvClose && window.dcOvClose(); window.XadrezFeature.go('play'); } catch (_) {} return; }
     if (a === 'board') { hide(); return; }
     if (!s) return;
+    if (a === 'cont') { begin(); return; }
+    if (a === 'new') { if (S().count > 0) { tok++; homeScene('confirm', false); } else begin(); return; }
+    if (a === 'home') { tok++; homeScene('home', false); return; }
+    if (a === 'reset') { S().reset(); begin(); return; }
     if (a === 'next') { s.k = Math.min(s.k + 1, s.beats.length - 1); beat(); return; }
     if (a.startsWith('start-')) { const i = s.i, c = a.slice(6); hide(); window.DCStoryStart && window.DCStoryStart(i, c); return; }
     if (a === 'again') { tok++; enter(s.i, 'entrada', true); return; }
@@ -208,6 +251,8 @@
 
   /* ---------------- API ---------------- */
   window.DCScene = {
+    // tela inicial do Modo História: o Cagnus explica a jornada
+    home() { show(); tok++; stopVideo(); el.por.removeAttribute('src'); homeScene('home', true); },
     // abre a cena do desafiante i (entrada). Se a região ainda não foi vista, toca a abertura antes.
     open(i) {
       const id = S().slugs[i]; if (!id || !D.npc[id]) return;
@@ -224,7 +269,7 @@
       enter(i, outcome, false);
     },
     // rever a abertura de uma região (pelo mapa)
-    replay(k) { const reg = D.regioes[k]; if (!reg) return; show(); tok++; el.por.removeAttribute('src'); intro(reg, () => act('map')); },
+    replay(k) { const reg = D.regioes[k]; if (!reg) return; show(); tok++; el.por.removeAttribute('src'); intro(reg, () => homeScene('home', true)); },
     close: hide,
     get open_() { return !!root && !root.hidden; }
   };

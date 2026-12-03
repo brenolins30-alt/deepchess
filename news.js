@@ -10,8 +10,8 @@
   const NEWS_ID = '2026-12-historia';
   const KEY = 'dc-news-seen';
   const ITEMS = [
-    ['📖', 'Modo História', 'Uma jornada em 4 áreas, do Parque do Bairro ao Campeonato do Coliseu, até a final contra o Cagnus. Cada desafiante vencido na história fica liberado em Encontre um desafiante.'],
-    ['⚔', '15 novos desafiantes', 'De Pingo (200) até Áurea Xeque (2775): agora são 22 adversários, cada um com seu jeito de jogar, falas e expressões. O Cagnus continua sendo o chefe final.'],
+    ['📖', 'Modo História', 'Você é um jogador com um sonho: virar o melhor do mundo. Saia em jornada, vença quem aparecer no caminho e libere cada um em Encontre um desafiante.'],
+    ['⚔', '15 novos desafiantes', 'Agora são 22 adversários, cada um com seu jeito de jogar, falas e expressões. Quem são? Descubra no Modo História.'],
     ['🎬', 'Nova abertura animada', 'Uma abertura novinha, com música, pra começar o jogo em grande estilo.'],
     ['🎭', 'Troque de personagem', 'Enjoou do seu visual? Agora dá pra trocar quantas vezes quiser em Configurações.'],
     ['🤫', 'Um segredo no elenco', 'Tem um personagem escondido na escolha de personagem. Como liberar? Descubra sozinho.'],
