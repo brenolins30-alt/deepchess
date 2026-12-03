@@ -12,9 +12,8 @@
   'use strict';
   if (window.DeepChessVideoIntro) return;
   const root = document.documentElement;
-  const SRC = 'abertura/deepchess-abertura-cenas.mp4?v=3';
-  // o vídeo tem os nomes dos personagens escritos: uma versão por idioma
-  const srcFor = l => (l === 'en' || l === 'es') ? `abertura/deepchess-abertura-cenas-${l}.mp4?v=3` : SRC;
+  const SRC = 'abertura/deepchess-abertura.mp4?v=1';
+  const srcFor = () => SRC; // um vídeo só, sem textos: serve para todos os idiomas
   const curLang = () => (window.DCI18N && window.DCI18N.lang) || 'pt';
   const BG = 'abertura/deepchess-abertura-fundo.jpg';
   // o vídeo só começa quando a pessoa toca em iniciar, então toca mesmo com "reduzir animações" ligado (comum no Android)

@@ -499,7 +499,7 @@
       if (!data || data.app !== 'professor-de-xadrez' || !data.features) throw new Error('arquivo inválido');
       if (data.rating && Number.isFinite(+data.rating.rating)) localStorage.setItem('xr1', JSON.stringify({ rating: +data.rating.rating, games: +data.rating.games || 0, w: +data.rating.w || 0, d: +data.rating.d || 0, l: +data.rating.l || 0 }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data.features));
-      if (data.bots && Array.isArray(data.bots.best)) localStorage.setItem('xr_bots', JSON.stringify({ best: data.bots.best }));
+      if (data.bots && Array.isArray(data.bots.best)) localStorage.setItem('xr_bots', JSON.stringify({ best: data.bots.best, v: data.bots.v }));
       toast('Backup importado. Recarregando…');
       setTimeout(() => location.reload(), 700);
     } catch (_) { toast('Não consegui ler esse arquivo de backup.'); }

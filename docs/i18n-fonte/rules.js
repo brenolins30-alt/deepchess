@@ -13,6 +13,7 @@ module.exports = String.raw`[
  [/^vs (.+) · (de brancas|de pretas)$/, (m,t)=>'vs '+m[1]+' · '+t(m[2]), (m,t)=>'vs '+m[1]+' · '+t(m[2])],
  [/^peça (branca|preta) (peão|cavalo|bispo|torre|dama|rei), casa ([a-h][1-8])$/, (m)=>({branca:'white',preta:'black'}[m[1]])+' '+({peão:'pawn',cavalo:'knight',bispo:'bishop',torre:'rook',dama:'queen',rei:'king'}[m[2]])+', square '+m[3], (m)=>({peão:'peón',cavalo:'caballo',bispo:'alfil',torre:'torre',dama:'dama',rei:'rey'}[m[2]])+' '+({branca:'blanco',preta:'negro'}[m[1]])+', casilla '+m[3]],
  [/^casa vazia, casa ([a-h][1-8])$/, m=>'empty square, square '+m[1], m=>'casilla vacía, casilla '+m[1]],
+ [/^\/(\d+) estrelas$/, m=>'/'+m[1]+' stars', m=>'/'+m[1]+' estrellas'],
  [/^(.+) está pensando…$/, (m,t)=>t(m[1])+' is thinking…', (m,t)=>t(m[1])+' está pensando…'],
  [/^(.+) pensando…$/, (m,t)=>t(m[1])+' thinking…', (m,t)=>t(m[1])+' pensando…'],
  [/^(.+) sugere:$/, (m,t)=>t(m[1])+' suggests:', (m,t)=>t(m[1])+' sugiere:'],

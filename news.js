@@ -7,17 +7,14 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const NEWS_ID = '2026-12-online';
+  const NEWS_ID = '2026-12-desafiantes';
   const KEY = 'dc-news-seen';
   const ITEMS = [
-    ['⚔', 'Área Online', 'Procure partida e o jogo encontra alguém do seu nível, ou desafie quem estiver online.'],
-    ['👥', 'Amigos e ranking', 'Adicione amigos, veja o ranking entre vocês e o perfil de cada jogador.'],
-    ['📺', 'Partidas ao vivo', 'Jogue em tempo real com relógio, revanche e revisão, e assista às partidas dos amigos.'],
-    ['💬', 'Chat e figurinhas', 'O que você escreve aparece no balão do seu personagem, e as expressões viram figurinhas.'],
-    ['☁', 'Conta na nuvem', 'Entre de qualquer aparelho com usuário e senha: seu progresso vai junto.'],
-    ['🏆', 'Rating online', 'Agora são 3 ratings: online (o principal), desafiantes e desafios.'],
-    ['📚', 'Aulas por nível', 'Iniciante, intermediário e avançado, com as aulas certas para o seu rating em destaque.'],
-    ['🌎', 'Idiomas', 'Português, English e Español: escolha na tela inicial ou nas configurações.']
+    ['⚔', '15 novos desafiantes', 'De Pingo (200) até Áurea Xeque (2775): agora são 22 adversários, cada um com seu jeito de jogar, falas e expressões. O Cagnus continua sendo o chefe final.'],
+    ['🎬', 'Nova abertura animada', 'Uma abertura novinha, com música, pra começar o jogo em grande estilo.'],
+    ['🎭', 'Troque de personagem', 'Enjoou do seu visual? Agora dá pra trocar quantas vezes quiser em Configurações.'],
+    ['🤫', 'Um segredo no elenco', 'Tem um personagem escondido na escolha de personagem. Como liberar? Descubra sozinho.'],
+    ['📱', 'Celular mais redondo', 'O layout no celular ficou mais leve e a área Online abre direitinho.']
   ];
   const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
@@ -41,9 +38,9 @@
     box.id = 'dc-news';
     box.innerHTML = `<div class="dcn-card card" role="dialog" aria-modal="true" aria-labelledby="dcn-t">
       <img class="dcn-cagnus" src="assets/cagnus/demonstrando.webp" alt="" width="150" height="150">
-      <p class="eyebrow">Novidades no DeepChess</p><h2 id="dcn-t">Chegou a área Online!</h2>
+      <p class="eyebrow">Novidades no DeepChess</p><h2 id="dcn-t">Grande atualização!</h2>
       <div class="dcn-scroll"><ul class="dcn-list">${ITEMS.map(([i, t, d]) => `<li><span class="dcn-ico" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('')}</ul></div>
-      <div class="row dcn-act"><button data-n="close">Fechar</button><button class="pri" data-n="online">Ir para a área Online ▶</button></div></div>`;
+      <div class="row dcn-act"><button data-n="close">Fechar</button><button class="pri" data-n="online">Ver os desafiantes ▶</button></div></div>`;
     document.body.appendChild(box);
     const done = to => {
       set(KEY, NEWS_ID);
@@ -55,7 +52,7 @@
     addEventListener('keydown', onKey, true);
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-n]');
-      if (b) return done(b.dataset.n === 'online' ? 'friends' : null);
+      if (b) return done(b.dataset.n === 'online' ? 'play' : null);
       if (e.target === box) done();
     });
     setTimeout(() => { const b = box.querySelector('.pri'); if (b) b.focus({ preventScroll: true }); }, 50);

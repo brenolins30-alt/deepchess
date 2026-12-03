@@ -670,7 +670,8 @@
   const botsWon = () => { try { const b = JSON.parse(localStorage.getItem('xr_bots') || 'null'); return (b && Array.isArray(b.best) ? b.best.slice(0, 7) : []).filter(x => +x > 0).length; } catch (_) { return 0; } };
   // e todas as aulas concluídas (o jogo não conta isso pra ninguém)
   const lessonsDone = () => { try { const L = window.XADREZ_LESSONS || [], st = JSON.parse(localStorage.getItem('xadrezpro_features_v1') || 'null'), ids = new Set((st && st.lessons && st.lessons.completedIds) || []); return L.length > 0 && L.every(l => ids.has(l.id)); } catch (_) { return false; } };
-  const isLocked = id => !!SECRET[id] && !(botsWon() >= 7 && lessonsDone()) && !(castState && castState.from === id);
+  const allBots = () => { try { const d = window.DCBots && window.DCBots(); return d ? d.won >= d.total : false; } catch (_) { return false; } };
+  const isLocked = id => !!SECRET[id] && !(allBots() && lessonsDone()) && !(castState && castState.from === id);
   function openCast(change) {
     const cur = change && (read() || {}).char;
     castState = { i: change ? Math.max(0, ORDER.indexOf(cur)) : -1, confirm: false, change: !!change, from: cur || null };
