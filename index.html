@@ -321,7 +321,7 @@ $('bd').addEventListener('keydown',e=>{const q=e.target.closest('.sq');if(!q)ret
  else if(a==='flip'){flipA^=1;render()}
  else if(a==='rst'){gA=new Chess();fut=[];editing=0;reset();askHint()}
  else if(a==='fen'){const v=$('fen').value.trim(),t=new Chess();if(v&&t.load(v)){gA=t;fut=[];editing=0;reset();askHint()}else{note='Posição (FEN) inválida.';render()}}
- else if(a==='go'){gStory=botStory;start(b.dataset.c)}  else if(a==='sto'){storyPlay(+b.dataset.i)}  else if(a==='stoint'){window.DCScene&&DCScene.replay(+b.dataset.r)}  else if(a==='stoend'||a==='stomap'){ovOpen=0;closeBot();render();XadrezFeature.go('story');if(a==='stoend')setTimeout(()=>window.dispatchEvent(new Event('dc-story-end')),60)}
+ else if(a==='go'){gStory=botStory;start(b.dataset.c)}  else if(a==='sto'){storyPlay(+b.dataset.i)}  else if(a==='stoint'){window.DCScene&&DCScene.replay(+b.dataset.r)}  else if(a==='stoscene'){const x=res&&res.story;if(x&&window.DCScene){ovOpen=0;render();DCScene.result(x.i,x.o)}}  else if(a==='stoend'||a==='stomap'){ovOpen=0;closeBot();render();XadrezFeature.go('story');if(a==='stoend')setTimeout(()=>window.dispatchEvent(new Event('dc-story-end')),60)}
  else if(a==='bot')openBot(+b.dataset.i)
  else if(a==='bx')closeBot()
  else if(a==='res'){if(active)fin(0,'desistência')}
@@ -612,9 +612,9 @@ const storyArea=i=>STORY_AREAS.find(a=>a.ids.includes(BOT_SLUG[i]))||STORY_AREAS
 let gStory=false,botStory=false;
 function storyPlay(i){if(!storyAvail(i))return;if(window.DCScene){closeBot();ovOpen=0;render();DCScene.open(i);return}closeBot();ovOpen=0;if(!(window.XadrezFeature&&XadrezFeature.screen==='core'&&mode==='p'))XadrezFeature.go('play');openBot(i,true)}
 function storyExtra(){const x=res&&res.story;if(!x)return'';const c=CH[x.i];let h='<div class="ov-story"><div class="ov-story-t">📖 Modo História</div>';
- if(x.win){if(x.first)h+='<div class="ov-unlock"><img src="'+botImg(x.i)+'" alt="" width="44" height="44"><span>Liberado em Encontre um desafiante:<b>'+c.n+'</b></span></div>';
-  if(x.done)h+='<div class="row"><button class="pri" data-a="stoend">Concluir campanha</button></div>';
-  else h+='<div class="row"><button class="pri" data-a="sto" data-i="'+x.next+'">Continuar história</button></div>'}
+ if(x.win&&x.first)h+='<div class="ov-unlock"><img src="'+botImg(x.i)+'" alt="" width="44" height="44"><span>Liberado em Encontre um desafiante:<b>'+c.n+'</b></span></div>';
+ if(window.DCScene)h+='<div class="row"><button class="pri" data-a="stoscene">Continuar história ▸</button></div>';
+ else if(x.win)h+=x.done?'<div class="row"><button class="pri" data-a="stoend">Concluir campanha</button></div>':'<div class="row"><button class="pri" data-a="sto" data-i="'+x.next+'">Continuar história</button></div>';
  else h+='<div class="row"><button class="pri" data-a="sto" data-i="'+x.i+'">Tentar de novo</button></div>';
  return h+'</div>'}
 function storyReset(){STORY.won={};STORY.seen={};STORY.done=false;saveStory();render()}
@@ -626,7 +626,7 @@ window.dcOvClose=()=>{ovOpen=0;closeBot();render()};
 const saveBots=()=>{try{localStorage.setItem('xr_bots',JSON.stringify(BOTS))}catch(e){}};
 const botUnlocked=i=>storyWon(i);
 const starsHTML=(n,cls)=>'<span class="stars '+(cls||'')+'" aria-label="'+n+' de 3 estrelas">'+[0,1,2].map(k=>'<i class="'+(k<n?'on':'')+'">★</i>').join('')+'</span>';
-function botResult(s){if(!res)return;if(gStory){const id=BOT_SLUG[lv];if(s===1){const first=!STORY.won[id],last=lv===LV.length-1;STORY.won[id]=1;if(last)STORY.done=true;saveStory();const nx=last?-1:lv+1,na=first&&nx>=0&&storyArea(nx)!==storyArea(lv)?storyArea(nx).n:'';res.story={i:lv,win:1,first,done:last,next:nx,area:na}}else res.story={i:lv,win:0};if(window.DCScene){const o=s===1?'jogador_venceu':s===0?'jogador_perdeu':'empate',ii=lv;setTimeout(()=>{try{DCScene.result(ii,o)}catch(e){}},1300)}}if(s!==1)return;const st=gHelp.hint?1:gHelp.tb?2:3;BOTS.best[lv]=Math.max(BOTS.best[lv],st);saveBots();res.stars=st;res.unlock=-1}
+function botResult(s){if(!res)return;if(gStory){const id=BOT_SLUG[lv];if(s===1){const first=!STORY.won[id],last=lv===LV.length-1;STORY.won[id]=1;if(last)STORY.done=true;saveStory();const nx=last?-1:lv+1,na=first&&nx>=0&&storyArea(nx)!==storyArea(lv)?storyArea(nx).n:'';res.story={i:lv,win:1,first,done:last,next:nx,area:na}}else res.story={i:lv,win:0};res.story.o=s===1?'jogador_venceu':s===0?'jogador_perdeu':'empate';}if(s!==1)return;const st=gHelp.hint?1:gHelp.tb?2:3;BOTS.best[lv]=Math.max(BOTS.best[lv],st);saveBots();res.stars=st;res.unlock=-1}
 function ovExtra(){return storyExtra()+ovStars()}function ovStars(){if(!res||!res.stars)return'';const msg=res.stars===3?'Vitória perfeita: sem dicas e sem voltar lances!':res.stars===2?'Você voltou lance. Vença sem voltar para levar 3 estrelas.':'Você usou dica. Vença sozinho para levar mais estrelas.';
  return'<div class="ov-stars">'+starsHTML(res.stars,'big')+'</div><div class="ovs">'+msg+'</div>'+(res.unlock>=0?'<div class="ov-unlock"><img src="'+botImg(res.unlock)+'" alt="" width="44" height="44"><span>Novo desafiante desbloqueado:<b>'+CH[res.unlock].n+'</b></span></div><div class="row"><button class="pri" data-a="bot" data-i="'+res.unlock+'">Enfrentar '+CH[res.unlock].n+'</button></div>':'')}
 function faceStart(){{const id=meChar();if(id){MEFACE=DeepchessCast.CAST[id].reacoes.inicio_partida;meEv='inicio_partida';mePly=0;setTimeout(()=>{if(active)sayIn(me,DeepchessCast.CAST[id].falas.inicio_partida)},1600)}}const r=BOT_REACT[BOT_SLUG[lv]];FACE=r.inicio_partida;faceEv='inicio_partida';facePly=0;hev={};for(const x of new Set(Object.values(r)))new Image().src=faceImg(lv,x)}
