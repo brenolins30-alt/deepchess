@@ -103,7 +103,7 @@
     el.tit.textContent = reg.cap;
     el.letter.classList.remove('on');
     v.hidden = false; el.skip.hidden = false; el.tap.hidden = true;
-    html.classList.add('deepchess-video-active');
+    html.classList.add('dc-scene-video');
     v.muted = muted();
     v.src = reg.video;
     const sync = () => { const t = v.currentTime || 0; el.letter.classList.toggle('on', t >= reg.ini && t < reg.fim); };
@@ -124,7 +124,7 @@
       v.removeAttribute('src'); try { v.load(); } catch (_) {}
       v.hidden = true; el.skip.hidden = true; el.tap.hidden = true; el.unmute.hidden = true; el.letter.classList.remove('on');
       el.box.hidden = false; el.box.removeAttribute('inert');
-      html.classList.remove('deepchess-video-active');
+      html.classList.remove('dc-scene-video');
     };
     // tenta tocar com som; se o navegador bloquear, toca sem som e oferece "Ativar som";
     // se nem assim tocar, mostra o botão para tocar com um toque (ou pular direto)

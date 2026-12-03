@@ -26,7 +26,7 @@
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const busy = () => {
     const h = document.documentElement.className;
-    if (/deepchess-(video|intro)-(active|pending)/.test(h)) return true;
+    if (/deepchess-(video|intro)-(active|pending)|dc-scene-open/.test(h)) return true;
     const gate = document.getElementById('gate'); if (gate && !gate.hidden) return true;
     if (document.getElementById('tut') || document.querySelector('.tut-layer,.tut-root')) return true;
     if (window.DeepchessProfile && !window.DeepchessProfile.complete()) return true;

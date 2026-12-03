@@ -152,14 +152,14 @@
     const v = musicVolume(), pl = cur();
     ['menu', 'battle'].forEach(k => { if (music[k].el) music[k].el.volume = v; });
     // durante o vídeo da abertura a música do site fica parada: o vídeo já tem a trilha dele
-    const video = document.documentElement.classList.contains('deepchess-video-active');
+    const video = /deepchess-video-active|dc-scene-video/.test(document.documentElement.className);
     if (!pl.el) { if (v > 0 && music.touched && !video) playIn(pl, pl.i); return; }
     if (v === 0 || video) pl.el.pause(); else if (pl.el.paused && music.started) pl.el.play().catch(() => {});
   }
   // tenta tocar assim que o site abre; se o navegador bloquear o autoplay, tenta de novo a cada toque/clique/tecla
   function kickMusic() {
     music.touched = true;
-    if (document.documentElement.classList.contains('deepchess-video-active')) return; // o vídeo de abertura tem a própria música
+    if (/deepchess-video-active|dc-scene-video/.test(document.documentElement.className)) return; // o vídeo de abertura tem a própria música
     if (musicVolume() <= 0) return;
     const pl = cur();
     if (!pl.el || !pl.el.dataset.loaded) { playIn(pl, pl === music.menu && !introOn() ? randomMenu() : pl.i); return; }
@@ -181,7 +181,7 @@
   setTimeout(prepareBattle, 2500);
   // a música do menu já começa durante a abertura
   const introOn = () => /deepchess-intro-(active|pending)/.test(document.documentElement.className);
-  const videoOn = () => document.documentElement.classList.contains('deepchess-video-active');
+  const videoOn = () => /deepchess-video-active|dc-scene-video/.test(document.documentElement.className);
   // menu: na abertura da logo toca The Box (como sempre); quando o jogo começa de fato, as faixas do menu vão em ordem aleatória
   const randomMenu = () => { const pl = music.menu; pl.order = shuffled(TRACKS.length); pl.pos = 0; return pl.order[0]; };
   let introTrack = false;
