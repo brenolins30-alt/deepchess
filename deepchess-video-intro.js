@@ -13,6 +13,9 @@
   if (window.DeepChessVideoIntro) return;
   const root = document.documentElement;
   const SRC = 'abertura/deepchess-abertura-cenas.mp4';
+  // o vídeo tem os nomes dos personagens escritos: uma versão por idioma
+  const srcFor = l => (l === 'en' || l === 'es') ? `abertura/deepchess-abertura-cenas-${l}.mp4` : SRC;
+  const curLang = () => (window.DCI18N && window.DCI18N.lang) || 'pt';
   const BG = 'abertura/deepchess-abertura-fundo.jpg';
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const prefs = () => { try { return (JSON.parse(localStorage.getItem('xadrezpro_features_v1') || '{}').preferences) || {}; } catch { return {}; } };
@@ -105,7 +108,7 @@
     document.body.append(box);
     // pré-carrega o vídeo enquanto a tela de título está aberta
     const v = document.createElement('video');
-    v.src = SRC; v.preload = 'auto'; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.src = srcFor(curLang()); v.preload = 'auto'; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     let done = false;
 
     const toLogo = () => {
@@ -144,12 +147,13 @@
       Object.entries(I.LANGS).forEach(([id, label]) => {
         const b = document.createElement('div'); b.className = 'dcv-lang'; b.dataset.l = id; b.setAttribute('role', 'radio'); b.tabIndex = 0;
         b.innerHTML = `<span aria-hidden="true">${flags[id] || ''}</span>${label}`;
-        const pick = e => { e.stopPropagation(); window.dcClickSound(); I.set(id).then(paint); paint(); };
+        const pick = e => { e.stopPropagation(); window.dcClickSound(); I.set(id).then(paint); paint(); const ns = srcFor(id); if (!v.src.endsWith(ns)) { v.src = ns; v.load(); } };
         b.addEventListener('click', pick);
         b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
         langs.append(b);
       });
       paint(); box.append(langs);
+      if (!v.src.endsWith(srcFor(I.lang))) v.src = srcFor(I.lang);
     }
     box.append(startButton('Pressione para iniciar', playVideo));
     setTimeout(() => { const b = box.querySelector('.dcv-start'); if (b) b.focus({ preventScroll: true }); }, 50);
