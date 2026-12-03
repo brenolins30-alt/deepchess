@@ -45,7 +45,8 @@
         <p>Todos os desafiantes estão liberados em Encontre um desafiante.</p>
         <div class="scn-btns"><button type="button" data-s="exit">Início</button><button type="button" class="scn-main" data-s="play">Encontre um desafiante ▶</button></div>
       </section>
-      <video class="scn-intro" playsinline preload="none" hidden></video>
+      <video class="scn-intro" playsinline webkit-playsinline preload="auto" hidden></video>
+      <button class="scn-unmute" type="button" hidden>🔊 Ativar som</button>
       <section class="scn-letter" aria-hidden="true"><p class="scn-lab"></p><h2 class="scn-tit"></h2></section>
       <button class="scn-skip" type="button" hidden>Pular abertura ▸▸</button>
       <button class="scn-tap" type="button" hidden>▶ Tocar abertura</button>
@@ -54,7 +55,7 @@
     const q = s => root.querySelector(s);
     el = { stage: q('.scn-stage'), bg: q('.scn-bg'), chap: q('.scn-chap'), place: q('.scn-place'), pw: q('.scn-pw'), por: q('.scn-portrait'), box: q('.scn-box'),
       name: q('.scn-name'), rating: q('.scn-rating'), line: q('.scn-line'), step: q('.scn-step'), btns: q('.scn-box .scn-btns'), champ: q('.scn-champ'), champN: q('.scn-champ-n'),
-      vid: q('.scn-intro'), letter: q('.scn-letter'), lab: q('.scn-lab'), tit: q('.scn-tit'), skip: q('.scn-skip'), tap: q('.scn-tap'), close: q('.scn-close') };
+      vid: q('.scn-intro'), letter: q('.scn-letter'), lab: q('.scn-lab'), tit: q('.scn-tit'), skip: q('.scn-skip'), tap: q('.scn-tap'), unmute: q('.scn-unmute'), close: q('.scn-close') };
     root.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) act(b.dataset.s); });
     root.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.preventDefault(); if (!el.vid.hidden) el.skip.click(); else act('exit'); }
@@ -121,12 +122,23 @@
       v.removeEventListener('timeupdate', sync); v.removeEventListener('seeked', sync); v.removeEventListener('ended', finish); v.removeEventListener('error', onErr);
       try { v.pause(); } catch (_) {}
       v.removeAttribute('src'); try { v.load(); } catch (_) {}
-      v.hidden = true; el.skip.hidden = true; el.tap.hidden = true; el.letter.classList.remove('on');
+      v.hidden = true; el.skip.hidden = true; el.tap.hidden = true; el.unmute.hidden = true; el.letter.classList.remove('on');
       el.box.hidden = false; el.box.removeAttribute('inert');
       html.classList.remove('deepchess-video-active');
     };
-    const p = v.play();
-    if (p && p.catch) p.catch(() => { if (my !== tok || done) return; el.tap.hidden = false; el.tap.focus(); });
+    // tenta tocar com som; se o navegador bloquear, toca sem som e oferece "Ativar som";
+    // se nem assim tocar, mostra o botão para tocar com um toque (ou pular direto)
+    const blocked = () => { if (my !== tok || done) return; el.tap.hidden = false; el.tap.focus(); };
+    const tryPlay = () => { try { const p = v.play(); return p && p.then ? p : Promise.resolve(); } catch (e) { return Promise.reject(e); } };
+    tryPlay().catch(() => {
+      if (my !== tok || done) return;
+      if (v.muted) return blocked();
+      v.muted = true;
+      tryPlay().then(() => { if (my !== tok || done) return; el.unmute.hidden = false; }).catch(blocked);
+    });
+    el.unmute.onclick = () => { v.muted = false; el.unmute.hidden = true; v.play().catch(() => {}); };
+    // se travar carregando, depois de alguns segundos oferece tocar de novo
+    setTimeout(() => { if (my === tok && !done && v.paused && (v.currentTime || 0) < 0.1) blocked(); }, 4000);
     setTimeout(() => { if (my === tok && !done) el.skip.focus({ preventScroll: true }); }, 30);
   }
 
@@ -242,10 +254,8 @@
       if (last) { leaveThen(champion); return; }
       const n = s.i + 1, rNow = regOf(s.id), rNext = regOf(S().slugs[n]);
       tok++;
-      leaveThen(() => {
-        if (rNext.id !== rNow.id && !S().seen(rNext.id)) intro(rNext, () => enter(n, 'entrada', true));
-        else enter(n, 'entrada', true);
-      });
+      if (rNext.id !== rNow.id && !S().seen(rNext.id)) intro(rNext, () => enter(n, 'entrada', true));
+      else leaveThen(() => enter(n, 'entrada', true));
     }
   }
 
