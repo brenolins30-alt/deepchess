@@ -476,19 +476,19 @@
     "empate": "piscadinha"
    },
    "falas": {
-    "inicio_partida": "Bora jogar! Os gatos tão de olho no tabuleiro.",
-    "deu_xeque": "Xeque! Até o gato preto aprovou.",
-    "recebeu_xeque": "Opa! Quem deixou esse xeque passar? Foi o gato.",
-    "capturou_peca": "Essa peça agora é brinquedo dos gatos.",
-    "perdeu_peca": "Ai… o gato branco derrubou essa.",
+    "inicio_partida": "Bora jogar! Chico e João Grilo tão de olho no tabuleiro.",
+    "deu_xeque": "Xeque! Até o Chico aprovou.",
+    "recebeu_xeque": "Opa! Quem deixou esse xeque passar? Foi o João Grilo.",
+    "capturou_peca": "Essa peça agora é brinquedo do Chico.",
+    "perdeu_peca": "Ai… o João Grilo derrubou essa.",
     "perdeu_peca_importante": "A dama… eu programei esse jogo e mesmo assim caí nessa.",
-    "cometeu_erro": "Foi o gato que andou no teclado, juro.",
-    "executou_tatica": "Essa eu ensaiei de madrugada, entre um beat e outro.",
-    "vitoria": "Ganhei! Hoje tem sachê extra pros gatos.",
-    "derrota": "Perdi. Os gatos vão fingir que não viram.",
-    "empate": "Empate. Os gatos dividiram o tabuleiro."
+    "cometeu_erro": "Foi o Chico que andou no teclado, juro.",
+    "executou_tatica": "Essa foi ideia do João Grilo. Ele é esperto demais.",
+    "vitoria": "Ganhei! Hoje tem sachê extra pro Chico e pro João Grilo.",
+    "derrota": "Perdi. Chico e João Grilo vão fingir que não viram.",
+    "empate": "Empate. Chico e João Grilo dividiram o tabuleiro."
    },
-   "intro": "<b>Breno Lins</b>, o criador do DeepChess, sempre com seus dois gatos, um preto e um branco. Faz música de dia, programa xadrez de madrugada e joga com calma… até um gato subir no tabuleiro. Dizem que metade das jogadas é deles.",
+   "intro": "<b>Breno Lins</b>, o criador do DeepChess, sempre com seus gatos: o Chico, todo preto, e o João Grilo, todo branco. Faz música de dia, programa xadrez de madrugada e joga com calma… até um dos dois subir no tabuleiro. Dizem que metade das jogadas é deles.",
    "pose": "aprovando"
   }
  }
