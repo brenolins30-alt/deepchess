@@ -190,7 +190,7 @@
     const html = arenaHtml(); if (!html) return;
     const el = document.getElementById('home-arena');
     // o início pode ter sido desenhado antes da conta carregar: coloca a chamada no topo
-    if (!el) { if (FX() && FX().screen === 'home') { const fv = document.getElementById('feature-view'); if (fv && fv.firstElementChild) fv.insertAdjacentHTML('afterbegin', html); } return; }
+    if (!el) { if (FX() && FX().screen === 'home') { const fv = document.getElementById('feature-view'), hero = fv && fv.querySelector('.home-hero'); if (hero) hero.insertAdjacentHTML('afterend', html); else if (fv && fv.firstElementChild) fv.insertAdjacentHTML('afterbegin', html); } return; }
     const tmp = document.createElement('div'); tmp.innerHTML = html;
     const fresh = tmp.firstElementChild; if (fresh && fresh.innerHTML !== el.innerHTML) el.innerHTML = fresh.innerHTML;
   }
@@ -724,7 +724,13 @@
     refresh();
   }
   let lastUser = null;
+  // a tela Online pode ter sido aberta antes deste arquivo ou da conta carregarem: monta/repinta
+  function remount() {
+    const el = document.getElementById('ol-root');
+    if (el && FX() && FX().screen === 'friends' && (root !== el || !el.firstElementChild)) window.DCOnline.mount(el);
+  }
   function onCloud() {
+    try { remount(); } catch (_) {}
     header(); try { paintArena(); } catch (_) {}
     const id = meId();
     if (id === lastUser) return; lastUser = id;
@@ -733,7 +739,7 @@
     startWatching();
   }
   let ticks = 0;
-  setInterval(() => { ticks++; if (!meId() || document.visibilityState !== 'visible') return; if ((onScreen() && view.name === 'hub') || (FX() && FX().screen === 'home') || ticks % 3 === 0) refresh(); }, 8000);
+  setInterval(() => { ticks++; try { remount(); } catch (_) {} if (!meId() || document.visibilityState !== 'visible') return; if ((onScreen() && view.name === 'hub') || (FX() && FX().screen === 'home') || ticks % 3 === 0) refresh(); }, 8000);
 
   /* ------------------------------------------------------------------ cabeçalho: rating online em destaque */
   function header() {
@@ -767,6 +773,7 @@
     const c = C(); if (!c) return;
     c.subscribe(onCloud);
     c.ready.then(onCloud);
+    let n = 0; const t = setInterval(() => { try { remount(); } catch (_) {} if (++n > 20) clearInterval(t); }, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

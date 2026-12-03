@@ -429,7 +429,7 @@
     ];
     // chamada da Arena online no topo do início (desenhada pelo online.js)
     let arena = ''; try { arena = window.DCOnline && window.DCOnline.arenaHtml ? window.DCOnline.arenaHtml() : ''; } catch (_) {}
-    return arena + `<section class="feature-page home-hero"><div class="hero-copy"><p class="eyebrow">Seu clube de xadrez</p><h1>Treine. Jogue. Evolua.</h1><p>Pratique táticas, aprenda aberturas jogando e acompanhe suas partidas, no seu ritmo.</p><div class="row hero-actions"><button class="pri" data-fx="nav-lessons">Continuar aprendendo</button><button data-fx="nav-challenges">Resolver um desafio</button></div></div>${heroBoard()}</section>
+    return `<section class="feature-page home-hero"><div class="hero-copy"><p class="eyebrow">Seu clube de xadrez</p><h1>Treine. Jogue. Evolua.</h1><p>Pratique táticas, aprenda aberturas jogando e acompanhe suas partidas, no seu ritmo.</p><div class="row hero-actions"><button class="pri" data-fx="nav-lessons">Continuar aprendendo</button><button data-fx="nav-challenges">Resolver um desafio</button></div></div>${heroBoard()}</section>${arena}
       <div class="feature-stats"><div class="feature-stat"><span class="stat-value">${esc(p.games)}</span><span class="stat-label">Partidas jogadas</span></div><div class="feature-stat"><span class="stat-value">${esc(p.w)}–${esc(p.d)}–${esc(p.l)}</span><span class="stat-label">Vitórias · empates · derrotas</span></div><div class="feature-stat"><span class="stat-value">${esc(p.rating)}</span><span class="stat-label">Rating nas batalhas · ${winRate}% vitórias</span>${sparkline(ratings)}</div><div class="feature-stat"><span class="stat-value">${esc(state.puzzles.rating)}</span><span class="stat-label">Rating de desafios · sequência ${esc(state.puzzles.streak || 0)}</span></div></div>
       <div class="home-columns"><section class="feature-section"><div class="section-heading"><h2>Partidas recentes</h2><button class="feature-link" data-fx="nav-play">Jogar agora</button></div><div class="game-history">${recentGamesHtml(6)}</div></section>
       <section class="feature-section"><div class="section-heading"><h2>Escolha seu próximo passo</h2></div>${lesson ? `<button class="next-lesson" data-fx="start-lesson" data-lesson-id="${esc(lesson.id)}" data-side="${esc(lesson.s)}"><span class="mode-icon">${ICON.lessons}</span><span><small>Aula sugerida</small><b>${esc(lesson.t)}</b><em>${esc(lesson.i)}</em></span></button>` : ''}<div class="home-mode-grid">${modeCards.map(([title, id, text]) => `<button class="home-mode" data-fx="nav-${id}"><span class="mode-icon" aria-hidden="true">${ICON[id]}</span><span><b>${title}</b>${text ? `<small>${text}</small>` : ""}</span></button>`).join('')}</div><div class="subtle-box progress-line">Aulas concluídas: <b>${esc(state.lessons.completed)}</b> · Desafios resolvidos: <b>${esc(state.puzzles.solved)}</b></div></section></div>
@@ -451,6 +451,12 @@
   }
   const pieceThumb = id => `<span class="piece-preview" aria-hidden="true"><img src="pieces/${id}/wN.webp" alt="" width="48" height="48"><img src="pieces/${id}/bN.webp" alt="" width="48" height="48"></span>`;
   const toggleRow = (key, title, text) => `<label class="toggle-row"><span><b>${title}</b>${text ? `<small>${text}</small>` : ""}</span><input type="checkbox" role="switch" data-fx-toggle="${key}" ${state.preferences[key] ? 'checked' : ''}></label>`;
+  function charBlock() {
+    const P = window.DeepchessProfile, C = window.DeepchessCast;
+    if (!P || !C || !P.complete()) return '';
+    const me = P.read() || {}, c = C.CAST[me.char]; if (!c) return '';
+    return `<div class="settings-block char-block"><h2>Personagem</h2><div class="char-row"><img src="${C.avatarUrl(me.char)}" alt="" width="72" height="72"><div><b>${esc(c.nome)}</b><small>${esc(c.tipo)}</small></div><button class="pri" data-fx="change-char">🎭 Trocar personagem</button></div><p class="muted">Pode trocar quantas vezes quiser. Seu rating e seu progresso continuam iguais.</p></div>`;
+  }
   function renderSettings() {
     const p = state.preferences;
     queueMicrotask(renderNowPlaying);
@@ -461,6 +467,7 @@
       <div class="settings-layout"><div class="settings-main">
         <div class="settings-block"><h2>Cores do tabuleiro</h2><div class="swatch-row">${boardButtons}</div><div class="custom-colors ${p.board === 'custom' ? 'on' : ''}"><label>Casas claras <input type="color" data-fx-color="customLight" value="${esc(p.customLight)}"></label><label>Casas escuras <input type="color" data-fx-color="customDark" value="${esc(p.customDark)}"></label></div></div>
         <div class="settings-block"><h2>Modelo das peças</h2><div class="swatch-row">${pieceButtons}</div></div>
+        ${charBlock()}
         <div class="settings-block"><h2>Idioma · Language · Idioma</h2><div class="swatch-row" translate="no">${Object.entries((window.DCI18N && DCI18N.LANGS) || { pt: 'Português' }).map(([id, label]) => `<button class="swatch ${(window.DCI18N ? DCI18N.lang : 'pt') === id ? 'selected' : ''}" data-fx="set-lang" data-value="${id}" aria-pressed="${(window.DCI18N ? DCI18N.lang : 'pt') === id}">${{ pt: '🇧🇷', en: '🇺🇸', es: '🇪🇸' }[id] || ''} ${label}</button>`).join('')}</div></div>
         <div class="settings-block"><h2>Aparência do site</h2><div class="swatch-row">${THEMES.map(([id, label]) => `<button class="swatch ${p.theme === id ? 'selected' : ''}" data-fx="set-theme" data-value="${id}" aria-pressed="${p.theme === id}">${label}</button>`).join('')}</div></div>
         <div class="settings-block" id="fx-music"><h2>Som e música</h2>${toggleRow('muteAll', 'Silenciar tudo', 'Desliga música e efeitos de uma vez (o mesmo do alto-falante no topo).')}
@@ -1185,6 +1192,7 @@
         playIn(cur(), +button.dataset.i); return renderFeature(); }
       case 'music-next': music.touched = true; playIn(cur(), nextIndex(cur())); return;
       case 'music-prev': { music.touched = true; const pl = cur(); playIn(pl, (pl.i + pl.list.length - 1) % pl.list.length); return; }
+      case 'change-char': if (window.DeepchessProfile) DeepchessProfile.changeChar(); return;
       case 'set-lang': if (window.DCI18N) DCI18N.set(button.dataset.value).then(() => renderFeature()); return;
       case 'set-theme': state.preferences.theme = button.dataset.value; applyPreferences(); persist(); return renderFeature();
       case 'reset-prefs': state.preferences = { ...clone(DEFAULTS.preferences), levels: state.preferences.levels }; applyPreferences(); persist(); return renderFeature();

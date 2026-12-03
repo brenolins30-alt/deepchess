@@ -1216,3 +1216,10 @@ body[data-pieces="horta-encantada"] .wr{background-image:url(pieces/horta-encant
 .ol-nick-form .gate-err{width:100%;margin:0}
 
 .dc-credit a{color:inherit;text-decoration:underline}
+/* trocar personagem (configurações) */
+.char-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.char-row img{width:72px;height:72px;border-radius:16px;object-fit:cover;background:var(--panel2,rgba(0,0,0,.08))}
+.char-row>div{display:flex;flex-direction:column;flex:1;min-width:120px}
+.char-row small{opacity:.75}
+.char-block .muted{margin:10px 0 0;font-size:.9em;opacity:.75}
+.home-hero+.home-arena{margin-top:24px;margin-bottom:24px}

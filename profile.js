@@ -184,18 +184,21 @@
 
   /* ---------- escolha de personagem com o Cagnus ---------- */
   let castState = null;
-  function openCast() {
-    castState = { i: -1, confirm: false };
+  function openCast(change) {
+    const cur = change && (read() || {}).char;
+    castState = { i: change ? Math.max(0, ORDER.indexOf(cur)) : -1, confirm: false, change: !!change, from: cur || null };
     ORDER.forEach(id => { const im = new Image(); im.src = avatarUrl(id); });
     renderCast();
   }
   function renderCast() {
     const s = castState, cur = s.i >= 0 ? ORDER[s.i] : null, c = cur ? CAST[cur] : null;
     const p = read() || {};
+    const same = s.change && cur === s.from;
     const text = s.confirm
-      ? `Então é isso: você vai ser <b>${esc(c.nome)}</b>? Pensa bem… essa escolha não pode ser desfeita. Nem eu desfaço. E eu posso tudo.`
+      ? (s.change ? `Trocando de visual? Então agora você vai ser <b>${esc(c.nome)}</b>?` : `Então é isso: você vai ser <b>${esc(c.nome)}</b>? Se um dia enjoar, dá pra trocar nas Configurações.`)
+      : same ? `Esse é você hoje: <b>${esc(c.nome)}</b>. Passe pelos outros com as setas e escolha quem você quer ser agora.`
       : cur ? c.intro
-      : `Muito prazer, <b>${esc(p.nick || 'desafiante')}</b>! Agora a parte divertida: escolher quem vai ser VOCÊ no DeepChess. São 13 personagens, cada um com seu jeito. Vou apresentar todos. Escolha com carinho: é para sempre.`;
+      : `Muito prazer, <b>${esc(p.nick || 'desafiante')}</b>! Agora a parte divertida: escolher quem vai ser VOCÊ no DeepChess. São 13 personagens, cada um com seu jeito. Vou apresentar todos. Se mudar de ideia depois, dá pra trocar nas Configurações.`;
     const pose = s.confirm ? 'alerta' : cur ? c.pose : 'boas-vindas';
     gateEl();
     gate.classList.add('cast-mode');
@@ -206,7 +209,7 @@
       <div class="tut-bubble cast-bubble"><div class="tut-name">Cagnus Marlsen</div><div class="tut-text">${text}</div>
         <div class="tut-ctl">${s.confirm
           ? `<button data-c="back">Voltar</button><span class="tut-count"></span><button class="pri" data-c="pick">Sim, sou ${esc(c.nome)}!</button>`
-          : `<button data-c="prev" aria-label="Anterior" ${s.i < 0 ? 'disabled' : ''}>◀</button><span class="tut-count">${s.i < 0 ? 'Apresentação' : (s.i + 1) + '/' + ORDER.length}</span>${cur ? `<button class="pri" data-c="choose">Escolher ${esc(c.nome)}</button>` : ''}<button ${cur ? '' : 'class="pri"'} data-c="next" aria-label="Próximo">${cur ? '▶' : 'Conhecer o elenco ▶'}</button>`}</div></div></div>`);
+          : `<button data-c="prev" aria-label="Anterior" ${s.i < 0 ? 'disabled' : ''}>◀</button><span class="tut-count">${s.i < 0 ? 'Apresentação' : (s.i + 1) + '/' + ORDER.length}</span>${s.change ? '<button data-c="cancel">Cancelar</button>' : ''}${same ? '<button class="pri" disabled>Personagem atual</button>' : cur ? `<button class="pri" data-c="choose">Escolher ${esc(c.nome)}</button>` : ''}<button ${cur ? '' : 'class="pri"'} data-c="next" aria-label="Próximo">${cur ? '▶' : 'Conhecer o elenco ▶'}</button>`}</div></div></div>`);
     const on = gate.querySelector('.cast-tile.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }
   function castAction(a, b) {
@@ -216,7 +219,12 @@
     else if (a === 'prev') { s.i = Math.max(0, s.i - 1); s.confirm = false; }
     else if (a === 'choose') s.confirm = true;
     else if (a === 'back') s.confirm = false;
+    else if (a === 'cancel') {
+      castState = null; gate.classList.remove('cast-mode'); hideGate(); return;
+    }
     else if (a === 'done') {
+      const ch = s.change; castState = null;
+      if (ch) { gate.classList.remove('cast-mode'); hideGate(); refreshChip(); rerender(); try { const X = window.XadrezFeature; if (X && X.screen === 'settings') X.go('settings'); } catch (_) {} return; }
       gate.classList.remove('cast-mode'); hideGate(); refreshChip(); rerender();
       try { window.XadrezFeature && XadrezFeature.go('home'); } catch (_) {}
       return;
@@ -226,14 +234,13 @@
       const c = cloud();
       if (c) { b.disabled = true; c.setChar(ORDER[s.i]).then(r => { if (r.error) { b.disabled = false; b.textContent = r.error; return; } castAction('done'); }); return; }
       p.char = ORDER[s.i]; p.pickedAt = new Date().toISOString(); write(p); setLogged(true);
-      gate.classList.remove('cast-mode'); hideGate(); refreshChip(); rerender();
-      try { window.XadrezFeature && XadrezFeature.go('home'); } catch (_) {}
-      return;
+      return castAction('done');
     }
     renderCast();
   }
   function onKey(e) {
     if (!castState || gate.hidden) return;
+    if (e.key === 'Escape' && castState.change) { e.preventDefault(); castAction('cancel'); return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); castAction('next'); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); castAction('prev'); }
   }
@@ -254,13 +261,14 @@
     if (m) { m.remove(); return; }
     const p = read(); if (!p) return;
     m = document.createElement('div'); m.id = 'me-menu'; m.className = 'card';
-    m.innerHTML = `<div class="me-head"><img src="${avatarUrl(p.char)}" alt="" width="64" height="64"><div><b>${esc(p.nick)}</b><small>@${esc(p.user || p.email || '')}</small><small>Personagem: ${esc(CAST[p.char].nome)}</small>${cloud() ? '<small>Conta na nuvem ☁</small>' : ''}</div></div>${cloud() ? '<button data-me="profile">Meu perfil</button><button data-me="rename">✏️ Mudar nome</button><button data-me="friends">Amigos</button>' : ''}<button data-me="logout">Sair do perfil</button>`;
+    m.innerHTML = `<div class="me-head"><img src="${avatarUrl(p.char)}" alt="" width="64" height="64"><div><b>${esc(p.nick)}</b><small>@${esc(p.user || p.email || '')}</small><small>Personagem: ${esc(CAST[p.char].nome)}</small>${cloud() ? '<small>Conta na nuvem ☁</small>' : ''}</div></div>${cloud() ? '<button data-me="profile">Meu perfil</button><button data-me="rename">✏️ Mudar nome</button><button data-me="friends">Amigos</button>' : ''}<button data-me="char">🎭 Trocar personagem</button><button data-me="logout">Sair do perfil</button>`;
     document.body.appendChild(m);
     m.addEventListener('click', async e => {
       const b = e.target.closest('[data-me]'); if (!b) return;
       const a = b.dataset.me; m.remove();
       if (a === 'profile') { try { window.DCOnline.openProfile(p.user); } catch (_) {} return; }
       if (a === 'friends') { try { XadrezFeature.go('friends'); } catch (_) {} return; }
+      if (a === 'char') return changeChar();
       if (a === 'rename') { try { window.DCOnline.editName(); } catch (_) {} return; }
       if (a === 'logout') { const c = cloud(); if (c) await c.signOut(); setLogged(false); refreshChip(); ensure(); }
     });
@@ -293,6 +301,7 @@
     const go = () => /deepchess-(intro-active|intro-pending|video-active)/.test(document.documentElement.className) ? setTimeout(go, 150) : ensure(); go();
   }
   window.DeepchessCast = { CAST, ORDER, EXPR, faceStyle, avatarUrl, profile: read, complete };
-  window.DeepchessProfile = { ensure, after: () => setTimeout(ensure, 250), read, complete, refresh: () => refreshChip() };
+  function changeChar() { if (complete()) openCast(true); }
+  window.DeepchessProfile = { changeChar, ensure, after: () => setTimeout(ensure, 250), read, complete, refresh: () => refreshChip() };
   if (document.readyState === 'complete') setTimeout(boot, 500); else addEventListener('load', () => setTimeout(boot, 500));
 })();
